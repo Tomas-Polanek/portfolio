@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/icon.png" alt="Portfolio" width="112" />
+</p>
+
 # Tomáš Polánek – Portfolio
 
 Personal portfolio of a Software Development student in Prague: projects pulled from GitHub, a self-hosted homelab and a contact form, in Czech and English.
