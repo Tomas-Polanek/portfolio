@@ -92,6 +92,16 @@ export const cs = {
     wip: "Work in progress",
     teamProject: "Týmový školní projekt",
     items: {
+      knihoteka: {
+        title: "Knihotéka",
+        description:
+          "Knižní obdoba Filmotéky: soukromý čtenářský deník a seznam „Chci číst“ jako PWA. Sleduje průběh čtení ve stranách, hodnocení, kalendář a roční statistiky; knihy lze přidat vyhledáním (Knihovny.cz, Apple Books), skenem ISBN kamerou nebo importem z Kindle a Goodreads. Next.js a TypeScript nad Supabase s RLS, offline podpora přes Service Worker.",
+      },
+      "hw3-pantry-agent": {
+        title: "Pantry Agent",
+        description:
+          "Školní úkol z předmětu AI pro vývojáře: MCP server se zásobami ze spižírny a agent s vlastní smyčkou nad Gemini function calling, který naplánuje večeře, vypíše jen chybějící položky a po „uvaření“ upraví zásoby. Strukturované výstupy přes Pydantic, ověření proti stavu MCP serveru a testy. Navíc mobilní PWA v Next.js.",
+      },
       "Sport-slot": {
         title: "SportSlot",
         description:

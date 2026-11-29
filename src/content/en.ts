@@ -77,6 +77,16 @@ export const en: Dictionary = {
     wip: "Work in progress",
     teamProject: "Team school project",
     items: {
+      knihoteka: {
+        title: "Knihotéka",
+        description:
+          "The book counterpart of Filmotéka: a private reading diary and a “Want to read” list as a PWA. It tracks reading progress in pages, ratings, a calendar and yearly statistics; books can be added by search (Knihovny.cz, Apple Books), by scanning the ISBN with the camera or by importing from Kindle and Goodreads. Next.js and TypeScript on Supabase with RLS, offline support via a Service Worker.",
+      },
+      "hw3-pantry-agent": {
+        title: "Pantry Agent",
+        description:
+          "A school assignment for the AI for Software Developers course: an MCP server holding pantry inventory and an agent with its own loop on Gemini function calling that plans dinners, lists only the missing items and updates the inventory after the week is “cooked”. Structured outputs via Pydantic, verification against the MCP server state and tests. Plus a mobile PWA in Next.js.",
+      },
       "Sport-slot": {
         title: "SportSlot",
         description:
