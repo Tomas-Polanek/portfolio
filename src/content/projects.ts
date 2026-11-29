@@ -21,6 +21,16 @@ type ProjectEntry = {
  */
 const list = [
   {
+    repo: "hw3-pantry-agent",
+    icon: "fridge",
+    tags: ["Python", "MCP", "Gemini", "Pydantic", "Next.js", "PWA"],
+  },
+  {
+    repo: "knihoteka",
+    icon: "code",
+    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "PWA"],
+  },
+  {
     repo: "filmoteka",
     icon: "code",
     tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "PWA", "TMDB API"],
@@ -51,6 +61,7 @@ export const projects: readonly (ProjectEntry & { repo: ProjectRepo })[] = list;
 
 /** Screenshots in public/projects/, opened from the card's "Preview" button. */
 export const projectImages: Partial<Record<ProjectRepo, string>> = {
+  knihoteka: "https://raw.githubusercontent.com/Tomas-Polanek/knihoteka/main/docs/screenshots/desktop-knihovna.webp",
   filmoteka: "https://raw.githubusercontent.com/Tomas-Polanek/filmoteka/main/docs/screenshots/desktop-denik.webp",
   "Sport-slot": "/projects/Sport-slot.webp",
   "The-Fridge-Notebook": "/projects/The-Fridge-Notebook.webp",
