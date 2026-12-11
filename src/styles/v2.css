@@ -760,8 +760,9 @@
   font-weight: 600;
   line-height: 0.85;
   letter-spacing: -0.06em;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--line-strong);
+  /* Half-filled letters with a strong edge; --fg flips with the theme. */
+  color: color-mix(in srgb, var(--fg) 50%, transparent);
+  -webkit-text-stroke: 2px var(--fg);
   white-space: nowrap;
 }
 
