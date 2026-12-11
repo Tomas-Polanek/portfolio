@@ -1,22 +1,24 @@
-import { Backdrop } from "@/components/backdrop";
-import { bs, s } from "@/components/classes";
-import { GitSide } from "@/components/git-side";
-import { PiSide } from "@/components/pi-model/pi-side";
-import { CompactBar } from "@/components/panel/compact-bar";
-import { SitePanel } from "@/components/panel/site-panel";
-import { Contact } from "@/components/sections/contact";
-import { Education } from "@/components/sections/education";
-import { Homelab } from "@/components/sections/homelab";
-import { Overview } from "@/components/sections/overview";
-import { Projects } from "@/components/sections/projects";
-import { SiteFooter } from "@/components/site-footer";
-import { site } from "@/content/site";
+import { About } from "@/components/v2/about";
+import { Contact } from "@/components/v2/contact";
+import { Education } from "@/components/v2/education";
+import { Footer } from "@/components/v2/footer";
+import { Hero } from "@/components/v2/hero";
+import { Homelab } from "@/components/v2/homelab";
+import { Nav } from "@/components/v2/nav";
+import { Projects } from "@/components/v2/projects";
+import { getRepoInfo } from "@/lib/github";
 import { getDictionary, getLocale } from "@/lib/i18n";
+import { getProjects } from "@/lib/projects";
 
 const END_ID = "page-end";
 
+/** Experimental redesign: pill nav, Waves hero, one column of sections, framed viewport. */
 export default async function Home() {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
+  const projects = await getProjects(locale, t.projects);
+  const infos = await Promise.all(projects.map((p) => getRepoInfo(p.repo, p.owner)));
+  const stars = infos.reduce((sum, info) => sum + (info?.stars ?? 0), 0);
+  const [, city] = t.education.items[0].place.split(",").map((part) => part.trim());
   const nav = [
     { id: "about", label: t.nav.about },
     { id: "projects", label: t.nav.projects },
@@ -26,39 +28,27 @@ export default async function Home() {
   ];
 
   return (
-    <div className={s.root} id="top">
-      <Backdrop />
-      <GitSide />
-      <PiSide />
-      <div className={bs.layout}>
-        <SitePanel t={t} locale={locale} nav={nav} endId={END_ID} />
-        <CompactBar
-          name={site.name}
-          items={nav}
-          navLabel={t.nav.sections}
-          themeLabel={t.theme.toggle}
-          menuLabels={{ open: t.nav.openMenu, close: t.nav.closeMenu }}
-          language={{
-            target: locale === "cs" ? "en" : "cs",
-            label: t.language.switchLabel,
-            short: t.language.switchShort,
-          }}
-          watchId="intro"
-          endId={END_ID}
-        />
-
-        <div className={bs.content}>
-          <main>
-            <Overview t={t} locale={locale} />
-            <Projects t={t.projects} nav={t.nav.projects} locale={locale} />
-            <Homelab t={t.homelab} nav={t.nav.homelab} servicesCount={t.overview.servicesCount} />
-            <div className="grid gap-4 pt-20 sm:gap-5 sm:pt-28 xl:grid-cols-12">
-              <Education t={t.education} />
-              <Contact t={t.contact} nav={t.nav.contact} locale={locale} />
-            </div>
-          </main>
-          <SiteFooter t={t.footer} id={END_ID} />
+    <div className="bn-root v2-root" id="top">
+      <div className="v2-frame" aria-hidden="true" />
+      <Nav
+        items={nav}
+        label={t.nav.sections}
+        themeLabel={t.theme.toggle}
+        language={{ target: locale === "cs" ? "en" : "cs", label: t.language.switchLabel, short: t.language.switchShort }}
+        endId={END_ID}
+      />
+      <main>
+        <Hero t={t} city={city} projectCount={projects.length} stars={stars} />
+        <div className="v2-container">
+          <About t={t} />
+          <Projects t={t.projects} nav={t.nav.projects} locale={locale} projects={projects} infos={infos} />
+          <Homelab t={t.homelab} nav={t.nav.homelab} explodeLabel={t.overview.explodeBuild} />
+          <Education t={t.education} nav={t.nav.education} />
+          <Contact t={t.contact} nav={t.nav.contact} locale={locale} />
         </div>
+      </main>
+      <div className="v2-container">
+        <Footer t={t.footer} id={END_ID} />
       </div>
     </div>
   );
