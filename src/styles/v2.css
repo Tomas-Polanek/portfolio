@@ -707,6 +707,71 @@
   margin-top: 2rem;
 }
 
+/* ---------- Subpages ---------- */
+.v2-pageHero {
+  padding-block: clamp(8rem, 16vw, 11rem) clamp(2.5rem, 6vw, 4rem);
+}
+
+.v2-pageTitle {
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.v2-pageTitle .v2-serif {
+  font-size: 1.06em;
+}
+
+.v2-detailShot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--shot-bg);
+}
+
+/* The project title's link covers the whole card; the buttons sit above it. */
+.v2-project {
+  position: relative;
+}
+
+.v2-projectLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.v2-projectLink:focus-visible {
+  outline: none;
+}
+
+.v2-project:has(.v2-projectLink:focus-visible) {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.v2-nextProject {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  transition: border-color 0.3s ease;
+}
+
+.v2-nextProject:hover {
+  border-color: var(--line-strong);
+}
+
+.v2-nextTitle {
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   .v2-project:hover,
   .v2-btn:hover {

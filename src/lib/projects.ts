@@ -157,3 +157,8 @@ export async function getProjects(locale: Locale, t: Dictionary["projects"]): Pr
     }));
   return [...curated, ...tagged];
 }
+
+/** URL segment of a project's page: /<locale>/projects/<slug>. */
+export function projectSlug(project: { repo: string }) {
+  return project.repo.toLowerCase();
+}

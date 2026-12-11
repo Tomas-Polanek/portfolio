@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 import { formatMonthYear } from "@/lib/dates";
 import type { RepoInfo } from "@/lib/github";
 import type { Locale } from "@/lib/locales";
-import type { Project } from "@/lib/projects";
+import { type Project, projectSlug } from "@/lib/projects";
 import { SectionTitle } from "./section-title";
 
 /** Project grid: screenshot (or glyph) on top, text below, links and repo stats at the bottom. */
@@ -53,7 +53,11 @@ export function Projects({
                 </span>
               </div>
               <article className="flex flex-1 flex-col p-6 sm:p-7">
-                <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
+                <h3 className="text-xl font-semibold tracking-tight">
+                  <a href={`/${locale}/projects/${projectSlug(project)}`} className="v2-projectLink">
+                    {project.title}
+                  </a>
+                </h3>
                 {project.team && <p className="v2-faint mt-1 text-xs">{t.teamProject}</p>}
                 {info?.forkOf && (
                   <p className="v2-faint mt-1 inline-flex items-center gap-1.5 text-xs">
@@ -69,7 +73,10 @@ export function Projects({
                   ))}
                 </ul>
                 <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 pt-6">
-                  <div className="flex flex-wrap gap-2">
+                  <div className="relative z-10 flex flex-wrap gap-2">
+                    <a href={`/${locale}/projects/${projectSlug(project)}`} className="v2-btn v2-btnSm v2-btnSolid">
+                      {t.detail} <span aria-hidden="true">→</span>
+                    </a>
                     <a href={codeUrl} target="_blank" rel="noopener noreferrer" className="v2-btn v2-btnSm">
                       <GitHubIcon width={14} height={14} /> {t.code}
                     </a>
@@ -78,7 +85,7 @@ export function Projects({
                         href={info.homepage}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="v2-btn v2-btnSm v2-btnSolid"
+                        className="v2-btn v2-btnSm"
                       >
                         {t.live} <ExternalIcon width={13} height={13} />
                       </a>
