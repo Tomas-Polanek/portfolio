@@ -31,9 +31,9 @@ export type PiScene = {
 };
 
 const PALETTES = {
-  // Same colours as the Waves hero: ink fading into its accent.
-  dark: { a: "#ffffff", b: "#8fc8ff", accent: "#8fc8ff" },
-  light: { a: "#18181b", b: "#7a2fe0", accent: "#7a2fe0" },
+  // Monochrome lines; only the BCM2712 SoC in Raspberry Pi red.
+  dark: { a: "#fafafa", b: "#71717a", accent: "#c51a4a" },
+  light: { a: "#18181b", b: "#71717a", accent: "#c51a4a" },
 } as const;
 
 const DURATION = 600;

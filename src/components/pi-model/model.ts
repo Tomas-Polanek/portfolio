@@ -25,7 +25,13 @@ const SSD_BOTTOM = HAT_TOP + 2.2;
 const SSD_TOP = SSD_BOTTOM + 0.8;
 
 /** Vertical offsets of each layer in the fully exploded state. */
-export const LIFT = { pi: 0, cooler: 9, standoffs: 13, hat: 25, ssd: 36 } as const;
+export const LIFT = {
+  pi: 0,
+  cooler: 9,
+  standoffs: 13,
+  hat: 25,
+  ssd: 36,
+} as const;
 export type LayerId = keyof typeof LIFT;
 
 /** FFC: Pi PCIe connector → X1001 FFC connector, both centred on this plan y. */
@@ -40,10 +46,18 @@ const PI_HOLES = [
 /** The X1001 only uses three of them (no hole near the GPIO end). */
 const HAT_HOLES = [PI_HOLES[0], PI_HOLES[2], PI_HOLES[3]] as const;
 
-const v3 = (x: number, y: number, h: number) => new THREE.Vector3(x - OX, h, y - OZ);
+const v3 = (x: number, y: number, h: number) =>
+  new THREE.Vector3(x - OX, h, y - OZ);
 const v2 = (x: number, y: number) => new THREE.Vector2(x - OX, OZ - y);
 
-function arc(cx: number, cy: number, r: number, a0: number, a1: number, n = 10) {
+function arc(
+  cx: number,
+  cy: number,
+  r: number,
+  a0: number,
+  a1: number,
+  n = 10,
+) {
   return Array.from({ length: n + 1 }, (_, i) => {
     const a = a0 + ((a1 - a0) * i) / n;
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)] as const;
@@ -65,7 +79,9 @@ function roundRect(x: number, y: number, w: number, d: number, r: number) {
 }
 
 function circlePath(cx: number, cy: number, r: number, n = 20) {
-  return new THREE.Path(arc(cx, cy, r, 0, Math.PI * 2, n).map(([x, y]) => v2(x, y)));
+  return new THREE.Path(
+    arc(cx, cy, r, 0, Math.PI * 2, n).map(([x, y]) => v2(x, y)),
+  );
 }
 
 /** Collects one rigid part: solids (edges + occluder) and line-only details. */
@@ -81,27 +97,50 @@ class Part {
     this.solids.push(g);
   }
 
-  box(x: number, y: number, w: number, d: number, h: number, ht: number) {
+  box(
+    x: number,
+    y: number,
+    w: number,
+    d: number,
+    h: number,
+    ht: number,
+    accent = false,
+  ) {
     const g = new THREE.BoxGeometry(w, ht, d);
     g.translate(x + w / 2 - OX, h + ht / 2, y + d / 2 - OZ);
-    this.solid(g);
+    this.solid(g, accent);
   }
 
-  cyl(cx: number, cy: number, r: number, h: number, ht: number, seg = 24, open = false) {
+  cyl(
+    cx: number,
+    cy: number,
+    r: number,
+    h: number,
+    ht: number,
+    seg = 24,
+    open = false,
+  ) {
     const g = new THREE.CylinderGeometry(r, r, ht, seg, 1, open);
     g.translate(cx - OX, h + ht / 2, cy - OZ);
     this.solid(g);
   }
 
   slab(shape: THREE.Shape, h: number, ht: number, accent = false) {
-    const g = new THREE.ExtrudeGeometry(shape, { depth: ht, bevelEnabled: false, curveSegments: 6 });
+    const g = new THREE.ExtrudeGeometry(shape, {
+      depth: ht,
+      bevelEnabled: false,
+      curveSegments: 6,
+    });
     g.rotateX(-Math.PI / 2);
     g.translate(0, h, 0);
     this.solid(g, accent);
   }
 
   /** Line-only segment pairs in plan coordinates. */
-  lines(segments: [number, number, number, number, number, number][], accent = false) {
+  lines(
+    segments: [number, number, number, number, number, number][],
+    accent = false,
+  ) {
     const out: number[] = [];
     for (const [x0, y0, h0, x1, y1, h1] of segments) {
       out.push(x0 - OX, h0, y0 - OZ, x1 - OX, h1, y1 - OZ);
@@ -109,7 +148,14 @@ class Part {
     this.pushLines(out, accent);
   }
 
-  rectLines(x: number, y: number, w: number, d: number, h: number, accent = false) {
+  rectLines(
+    x: number,
+    y: number,
+    w: number,
+    d: number,
+    h: number,
+    accent = false,
+  ) {
     this.lines(
       [
         [x, y, h, x + w, y, h],
@@ -133,12 +179,16 @@ class Part {
 
   private pushLines(src: ArrayLike<number>, accent: boolean) {
     for (let i = 0; i < src.length; i++) this.linePos.push(src[i]);
-    for (let i = 0; i < src.length / 3; i++) this.lineAccent.push(accent ? 1 : 0);
+    for (let i = 0; i < src.length / 3; i++)
+      this.lineAccent.push(accent ? 1 : 0);
   }
 
   build(): PartGeometry {
     const parts = this.solids.map((g) => (g.index ? g.toNonIndexed() : g));
-    const size = parts.reduce((n, g) => n + g.getAttribute("position").count * 3, 0);
+    const size = parts.reduce(
+      (n, g) => n + g.getAttribute("position").count * 3,
+      0,
+    );
     const occ = new Float32Array(size);
     let offset = 0;
     for (const g of parts) {
@@ -155,7 +205,10 @@ class Part {
     const edges = new THREE.BufferGeometry();
     const pos = new Float32Array(this.linePos);
     edges.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    edges.setAttribute("color", new THREE.BufferAttribute(new Float32Array(pos.length), 3));
+    edges.setAttribute(
+      "color",
+      new THREE.BufferAttribute(new Float32Array(pos.length), 3),
+    );
     return { occluder, edges, accent: Uint8Array.from(this.lineAccent) };
   }
 }
@@ -186,8 +239,8 @@ function piBoard(): PartGeometry {
 
   // Fan header, BCM2712 SoC (+ heat spreader), LPDDR4X, RP1.
   p.box(58.6, 7.4, 6, 2.2, t, 2.8);
-  p.box(23, 18, 17, 17, t, 1.2);
-  p.rectLines(25.2, 20.2, 12.6, 12.6, t + 1.21);
+  p.box(23, 18, 17, 17, t, 1.2, true);
+  p.rectLines(25.2, 20.2, 12.6, 12.6, t + 1.21, true);
   p.box(43, 19.5, 10, 13.5, t, 1);
   p.box(56, 24, 7.5, 7.5, t, 0.9);
 
@@ -286,7 +339,8 @@ function x1001(): PartGeometry {
   p.lines([[82, 28, t + 1.4, 82, 46.5, t + 1.4]]);
   p.cyl(3.6, 37.25, 2.4, t, 2.2, 6);
   p.lines([22.7, 40.9, 52.9].map((x) => [x, 26, t + 0.02, x, 47, t + 0.02]));
-  for (const x of [22.7, 40.9, 52.9]) p.rectLines(x - 1.4, 39.5, 2.8, 2.8, t + 0.02);
+  for (const x of [22.7, 40.9, 52.9])
+    p.rectLines(x - 1.4, 39.5, 2.8, 2.8, t + 0.02);
 
   // FFC connector, buck inductor, XH2.54 2-pin 5 V input, ACT LED.
   p.box(9.5, FFC.y - 6.5, 4, 13, t, 1.9);
@@ -331,17 +385,14 @@ function ssd(): PartGeometry {
     fingers.push([80.6, y, t + 0.01, 83.3, y, t + 0.01]);
   }
   p.lines(fingers);
-  // Label area (subtle accent): outline + a few "text" strokes.
-  p.rectLines(6.6, 28, 10.4, 18.5, t + 0.01, true);
-  p.lines(
-    [
-      [8.2, 31, t + 0.01, 15.4, 31, t + 0.01],
-      [8.2, 33.4, t + 0.01, 13.6, 33.4, t + 0.01],
-      [8.2, 40.6, t + 0.01, 15.4, 40.6, t + 0.01],
-      [8.2, 43, t + 0.01, 12, 43, t + 0.01],
-    ],
-    true,
-  );
+  // Label area: outline + a few "text" strokes.
+  p.rectLines(6.6, 28, 10.4, 18.5, t + 0.01);
+  p.lines([
+    [8.2, 31, t + 0.01, 15.4, 31, t + 0.01],
+    [8.2, 33.4, t + 0.01, 13.6, 33.4, t + 0.01],
+    [8.2, 40.6, t + 0.01, 15.4, 40.6, t + 0.01],
+    [8.2, 43, t + 0.01, 12, 43, t + 0.01],
+  ]);
   p.cyl(3.6, 37.25, 2, t, 1.3, 12);
   return p.build();
 }
@@ -387,12 +438,16 @@ export function gradientT(x: number, y: number) {
 
 export type Palette = { a: THREE.Color; b: THREE.Color; accent: THREE.Color };
 
-export function paintEdges(g: THREE.BufferGeometry, accent: Uint8Array | null, pal: Palette) {
+export function paintEdges(
+  g: THREE.BufferGeometry,
+  accent: Uint8Array | null,
+  pal: Palette,
+) {
   const pos = g.getAttribute("position");
   const col = g.getAttribute("color") as THREE.BufferAttribute;
   for (let i = 0; i < pos.count; i++) {
     tmp.lerpColors(pal.a, pal.b, gradientT(pos.getX(i), pos.getY(i)));
-    if (accent?.[i]) tmp.lerp(pal.accent, 0.55);
+    if (accent?.[i]) tmp.copy(pal.accent);
     col.setXYZ(i, tmp.r, tmp.g, tmp.b);
   }
   col.needsUpdate = true;
