@@ -15,7 +15,7 @@ Personal portfolio of a Software Development student in Prague: projects pulled 
 - **One-page CV** with a floating nav pill, in a single dark theme.
 - **Dune waves with a cobalt accent** – an amber WebGL line field ([React Bits](https://reactbits.dev) Waves) fixed behind the home page that turns cobalt around the cursor, a matching fluid trail (Splash Cursor) and a cobalt surname in the hero. Both effects switch off with `prefers-reduced-motion` and the trail only runs with a mouse.
 - **Two languages** – `/cs` and `/en`, the root redirects by the saved choice or the browser language.
-- **Projects from GitHub** – curated list plus any repository with the `portfolio` topic; language, last push and the homepage link refresh daily. A daily GitHub Action proposes new projects as a pull request.
+- **Projects from GitHub** – curated list plus any repository with the `portfolio` topic; language, last push and the homepage link refresh daily.
 - **Project popup** – a project link opens the full detail (screenshots, why / how / role, stack, links) in a dialog over the page while the URL changes to `/…/projects/<slug>`; Esc or Back closes it. A direct visit or refresh shows the same detail as a full page, so links stay shareable.
 - **Private projects** – MED and Subly live in private repositories; they get a "Private repository" badge, no code link and a short landing (why, how, my role) with screenshots of a local copy filled with made-up demo data, marked as such.
 - **Skills** – logo loop and blur-in headings, both from React Bits. Each skill links to a project where it was used (or to the homelab / history page).
@@ -44,7 +44,6 @@ Personal portfolio of a Software Development student in Prague: projects pulled 
 | E-mail | Resend |
 | Data | GitHub REST API, cached daily |
 | Hosting | Vercel |
-| Automation | GitHub Actions + Claude Code (Project watch) |
 
 ## Getting started
 
@@ -82,10 +81,9 @@ Put them in `.env.local` locally and in Vercel → Project → Settings → Envi
 
 ### Adding a project
 
-Three ways, from least to most hands-on:
+Two ways:
 
-1. **Do nothing** – the daily *Project watch* (below) notices a new or changed repository and opens a pull request with the entry and CZ / EN texts for you to review.
-2. **Opt the repository in** – give it the `portfolio` topic and commit a `portfolio.json` to its root. The site picks it up within a day (`src/lib/projects.ts`, cached daily) and shows it after the curated projects:
+1. **Opt the repository in** – give it the `portfolio` topic and commit a `portfolio.json` to its root. The site picks it up within a day (`src/lib/projects.ts`, cached daily) and shows it after the curated projects:
 
    ```json
    {
@@ -100,15 +98,9 @@ Three ways, from least to most hands-on:
    ```
 
    `cs` and `en` are required; `icon` is one of `projectIcons` in `src/content/projects.ts` (default `code`), `image` a path inside the repository, `inProgress` shows the "Work in progress" badge, `team` the "team school project" line. A file that doesn't parse is skipped with a warning in the server log.
-3. **By hand** – add `{ repo, icon, tags }` to `projects.ts` (plus `owner` for repos outside `Tomas-Polanek`, `teamInProgress: true` for the badge and team line), then a `title` + `description` under `projects.items` in both `cs.ts` and `en.ts`.
+2. **By hand** – add `{ repo, icon, tags }` to `projects.ts` (plus `owner` for repos outside `Tomas-Polanek`, `teamInProgress: true` for the badge and team line), then a `title` + `description` under `projects.items` in both `cs.ts` and `en.ts`.
 
 **A private project** is added by hand the same way with `private: true`: the site then never calls the GitHub API for it and shows the private badge instead of code links. Give it a landing (why, how, role, private note) in both dictionaries, and only screenshots of a copy with made-up data – the popup prints the demo-data note under them.
-
-### Project watch
-
-`.github/workflows/project-watch.yml` runs every morning (and on demand: Actions → *Project watch* → *Run workflow*). A gate without AI goes first (`.github/scripts/project-watch-gate.sh`): Claude only starts when one of the watched repositories (his own, minus `ignore`, plus `extraRepos` in `.github/project-watch.json`) was pushed since the last run in which Claude ran, and no proposal is waiting, so quiet days cost no tokens; *Run workflow* with **force** skips the gate. Claude Code then runs the `project-watch` skill (`.claude/skills/project-watch/SKILL.md`) over the changed repositories, and when a project is new, changed or finished it opens **one** pull request labelled `project-watch`, mentioning @Tomas-Polanek, with texts taken only from the repository. Nothing reaches the site until the pull request is merged; a closed proposal is not offered again until that repository changes. Commits and pull requests are made under the `Tomas-Polanek` account without Claude co-author lines (`bot_id` / `bot_name` and `settings` in the workflow).
-
-One-time setup: run `claude setup-token` locally and save the printed token as the repository secret `CLAUDE_CODE_OAUTH_TOKEN` (`gh secret set CLAUDE_CODE_OAUTH_TOKEN -R Tomas-Polanek/portfolio`, then paste). Runs use the Claude subscription, not API billing. GitHub pauses scheduled workflows after 60 days without activity in a public repository; merging a proposal or any push keeps it running.
 
 ## How it works
 
