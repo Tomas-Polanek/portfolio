@@ -24,7 +24,7 @@ export function CursorSplash() {
   if (!on) return null;
   return (
     <SplashCursor
-      colors={light ? ["#0369a1", "#075985"] : ["#0ea5e9", "#0284c7"]}
+      colors={light ? ["#2c5a75", "#24495f"] : ["#3b6e8f", "#2c5a75"]}
       theme={light ? "light" : "dark"}
       rainbow={false}
       intensity={0.35}

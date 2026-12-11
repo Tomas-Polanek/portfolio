@@ -70,16 +70,16 @@
 
 /* Surname in the Pi model's amber, with a crisp outline so the letters keep a hard edge. */
 .v2-amberName {
-  background: linear-gradient(100deg, #38bdf8, #0ea5e9 55%, #0284c7);
+  background: linear-gradient(100deg, #4f86a8, #4a7fa3 55%, #43779a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1.5px #0369a1;
+  -webkit-text-stroke: 1.5px #2c5a75;
   padding-bottom: 0.06em;
 }
 [data-theme="light"] .v2-amberName {
-  background-image: linear-gradient(100deg, #0284c7, #0369a1 55%, #075985);
-  -webkit-text-stroke-color: #0c4a6e;
+  background-image: linear-gradient(100deg, #2f5f7c, #2c5a75 55%, #28526b);
+  -webkit-text-stroke-color: #1e3d50;
 }
 
 .v2-h2 {
@@ -737,7 +737,7 @@
 }
 /* Light: grey fill looks muddy on sand, so the letters fill with a wash of the dune amber. */
 [data-theme="light"] .v2-footName {
-  color: rgb(3 105 161 / 0.2);
+  color: rgb(44 90 117 / 0.2);
 }
 
 /* The pill logo loop inside the skills card sits a little lower. */
@@ -1032,7 +1032,7 @@
 .bn-btn {
   border: 1px solid var(--line-strong);
   background:
-    linear-gradient(135deg, rgb(2 132 199 / 0.16), rgb(14 165 233 / 0.16)),
+    linear-gradient(135deg, rgb(44 90 117 / 0.16), rgb(59 110 143 / 0.16)),
     var(--tile-2);
   color: var(--fg);
   padding: 0.7rem 1.25rem;
@@ -1041,9 +1041,9 @@
 .bn-btn:hover {
   transform: translateY(-1px);
   background:
-    linear-gradient(135deg, rgb(2 132 199 / 0.26), rgb(14 165 233 / 0.26)),
+    linear-gradient(135deg, rgb(44 90 117 / 0.26), rgb(59 110 143 / 0.26)),
     var(--tile-2);
-  box-shadow: 0 0 0 4px rgb(14 165 233 / 0.2);
+  box-shadow: 0 0 0 4px rgb(59 110 143 / 0.2);
 }
 
 .bn-iconBtn:hover,
