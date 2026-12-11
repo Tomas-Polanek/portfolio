@@ -524,3 +524,66 @@
     transform: none;
   }
 }
+
+/* ---------- Skill stack ---------- */
+.v2-stack {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  gap: 0.5rem;
+  height: 17rem;
+  margin-top: 1rem;
+  padding: 0.9rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--v2-radius) - 0.5rem);
+  background: color-mix(in srgb, var(--fg) 2.5%, var(--page));
+  user-select: none;
+}
+
+.v2-stack[data-physics] {
+  cursor: grab;
+}
+
+.v2-stack[data-physics]:active {
+  cursor: grabbing;
+}
+
+.v2-stackChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.95rem 0.3rem 0.3rem;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--page);
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+/* Under physics the chips are placed by transform only; they start above the box. */
+.v2-stack[data-physics] .v2-stackChip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-200%);
+  pointer-events: none;
+}
+
+.v2-stackIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  background: #fff;
+}
+
+@media (max-width: 639px) {
+  .v2-stack {
+    height: 21rem;
+  }
+}

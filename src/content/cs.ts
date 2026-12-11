@@ -51,6 +51,7 @@ export const cs = {
       "Hledám příležitosti, kde se mohu **dál se učit**, růst a postupně přebírat větší odpovědnost.",
     ],
     skillsTitle: "Dovednosti",
+    skillsReset: "Znovu shodit",
     skills: [
       "JavaScript",
       "TypeScript",
