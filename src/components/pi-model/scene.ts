@@ -31,8 +31,9 @@ export type PiScene = {
 };
 
 const PALETTES = {
-  dark: { a: "#a050ff", b: "#50b4ff", accent: "#ffffff" },
-  light: { a: "#8434f0", b: "#1f86d6", accent: "#09090b" },
+  // Same colours as the Waves hero: ink fading into its accent.
+  dark: { a: "#ffffff", b: "#8fc8ff", accent: "#8fc8ff" },
+  light: { a: "#18181b", b: "#7a2fe0", accent: "#7a2fe0" },
 } as const;
 
 const DURATION = 600;

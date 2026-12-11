@@ -54,8 +54,8 @@ export function Pi5Sketch() {
         <svg viewBox={viewBox} className={bs.piTop}>
           <defs>
             <linearGradient id="bs-pi-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#a050ff" />
-              <stop offset="1" stopColor="#50b4ff" />
+              <stop offset="0" stopColor="#8fc8ff" />
+              <stop offset="1" stopColor="#7a2fe0" />
             </linearGradient>
           </defs>
           <path d={board} className={bs.piBoard} />

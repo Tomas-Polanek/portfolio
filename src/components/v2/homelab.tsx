@@ -22,7 +22,7 @@ export function Homelab({
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="v2-card flex flex-col p-6 sm:p-8">
           <p className="v2-muted leading-relaxed">{t.intro}</p>
-          <div className="my-auto py-6">
+          <div className="my-auto py-2">
             <PiModel label={explodeLabel} />
           </div>
           <p className="v2-faint font-mono text-xs" aria-hidden="true">
