@@ -228,7 +228,7 @@ export const cs = {
           "items": [
             {
               "name": "uptime-kuma",
-              "image": "louislam/uptime-kuma:2",
+              "image": "louislam/uptime-kuma",
               "text": "Hlídá dostupnost služeb a ukazuje historii výpadků."
             }
           ]
@@ -238,7 +238,7 @@ export const cs = {
           "items": [
             {
               "name": "portainer",
-              "image": "portainer/portainer-ce:lts",
+              "image": "portainer/portainer-ce",
               "text": "Webová správa kontejnerů, image a volumes."
             }
           ]
@@ -285,36 +285,6 @@ export const cs = {
               "name": "usage-dashboard",
               "image": "",
               "text": "Spotřeba tokenů AI modelů, Next.js a SQLite."
-            }
-          ]
-        },
-        {
-          "project": "paperclip",
-          "items": [
-            {
-              "name": "paperclip",
-              "image": "ghcr.io/paperclipai/paperclip",
-              "text": "Orchestrace mých AI agentů."
-            }
-          ]
-        },
-        {
-          "project": "honor-mirror",
-          "items": [
-            {
-              "name": "honor-caddy",
-              "image": "caddy:2-alpine",
-              "text": "Reverzní proxy s HTTPS."
-            },
-            {
-              "name": "honor-authelia",
-              "image": "authelia/authelia:4.39",
-              "text": "Přihlášení před službou."
-            },
-            {
-              "name": "honor-ws-scrcpy",
-              "image": "",
-              "text": "Zrcadlení starého telefonu Honor 10 do prohlížeče."
             }
           ]
         }

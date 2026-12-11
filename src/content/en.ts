@@ -213,7 +213,7 @@ export const en: Dictionary = {
           "items": [
             {
               "name": "uptime-kuma",
-              "image": "louislam/uptime-kuma:2",
+              "image": "louislam/uptime-kuma",
               "text": "Watches service availability and keeps an outage history."
             }
           ]
@@ -223,7 +223,7 @@ export const en: Dictionary = {
           "items": [
             {
               "name": "portainer",
-              "image": "portainer/portainer-ce:lts",
+              "image": "portainer/portainer-ce",
               "text": "Web UI for containers, images and volumes."
             }
           ]
@@ -270,36 +270,6 @@ export const en: Dictionary = {
               "name": "usage-dashboard",
               "image": "",
               "text": "Token usage of AI models, Next.js and SQLite."
-            }
-          ]
-        },
-        {
-          "project": "paperclip",
-          "items": [
-            {
-              "name": "paperclip",
-              "image": "ghcr.io/paperclipai/paperclip",
-              "text": "Orchestrates my AI agents."
-            }
-          ]
-        },
-        {
-          "project": "honor-mirror",
-          "items": [
-            {
-              "name": "honor-caddy",
-              "image": "caddy:2-alpine",
-              "text": "Reverse proxy with HTTPS."
-            },
-            {
-              "name": "honor-authelia",
-              "image": "authelia/authelia:4.39",
-              "text": "Login in front of the service."
-            },
-            {
-              "name": "honor-ws-scrcpy",
-              "image": "",
-              "text": "Mirrors my old Honor 10 phone into the browser."
             }
           ]
         }
