@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ExternalIcon, ForkIcon, GitHubIcon, ProjectGlyph, StarIcon } from "@/components/icons";
+import { ExternalIcon, ForkIcon, GitHubIcon, ProjectGlyph } from "@/components/icons";
 import { ScreenshotDialog } from "@/components/projects/screenshot-dialog";
 import type { Dictionary } from "@/content/cs";
 import { site } from "@/content/site";
@@ -97,12 +97,6 @@ export function Projects({
                   </div>
                   {info && (
                     <p className="v2-faint ml-auto flex items-center gap-3 font-mono text-[0.72rem]">
-                      {info.stars > 0 && (
-                        <span className="inline-flex items-center gap-1" title={t.stars}>
-                          <StarIcon width={12} height={12} />
-                          <span className="sr-only">{t.stars}:</span> {info.stars}
-                        </span>
-                      )}
                       <span>
                         {t.updated} {formatMonthYear(locale, info.pushedAt)}
                       </span>

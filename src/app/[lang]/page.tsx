@@ -17,8 +17,6 @@ export default async function Home() {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
   const projects = await getProjects(locale, t.projects);
   const infos = await Promise.all(projects.map((p) => getRepoInfo(p.repo, p.owner)));
-  const stars = infos.reduce((sum, info) => sum + (info?.stars ?? 0), 0);
-  const [, city] = t.education.items[0].place.split(",").map((part) => part.trim());
   const nav = [
     { id: "about", label: t.nav.about },
     { id: "projects", label: t.nav.projects },
@@ -38,7 +36,7 @@ export default async function Home() {
         endId={END_ID}
       />
       <main>
-        <Hero t={t} city={city} projectCount={projects.length} stars={stars} />
+        <Hero t={t} projectCount={projects.length} />
         <div className="v2-container">
           <About t={t} />
           <Projects t={t.projects} nav={t.nav.projects} locale={locale} projects={projects} infos={infos} />

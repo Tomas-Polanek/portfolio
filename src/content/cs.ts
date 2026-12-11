@@ -145,7 +145,7 @@ export const cs = {
       {
         icon: "storage" as HomelabIcon,
         label: "Úložiště",
-        value: "NVMe SSD Samsung 990 PRO 1 TB · microSD 32 GB (systém)",
+        value: "NVMe SSD Samsung 990 PRO 1 TB",
       },
       { icon: "terminal" as HomelabIcon, label: "Správa", value: "Headless, jen SSH a terminál" },
       { icon: "docker" as HomelabIcon, label: "Kontejnery", value: "Docker" },
