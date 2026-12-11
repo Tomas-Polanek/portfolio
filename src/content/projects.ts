@@ -87,7 +87,6 @@ export const projectImages: Partial<Record<ProjectRepo, string>> = {
 /** More screenshots shown as a gallery under the main one on the project's page. */
 export const projectGallery: Partial<Record<ProjectRepo, readonly string[]>> = {
   "my-everything-dashboard": [
-    "/projects/my-everything-dashboard-deployments.webp",
     "/projects/my-everything-dashboard-usage.webp",
     "/projects/my-everything-dashboard-phone.webp",
   ],
