@@ -19,6 +19,10 @@ export const cs = {
     description:
       "Student softwarového vývoje v Praze. Webový vývoj, Python, Linux a homelab.",
   },
+  boot: {
+    command: "./portfolio --start",
+    lines: ["načítám projekty", "spouštím kontejnery", "připraveno"],
+  },
   nav: {
     sections: "Sekce stránky",
     about: "O mně",
