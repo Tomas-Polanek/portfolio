@@ -79,7 +79,21 @@ export const en: Dictionary = {
     stack: "Stack",
     language: "Language",
     repository: "Repository",
+    privateRepo: "Private repository",
+    why: "Why I built it",
+    how: "How it works",
+    role: "My role",
     items: {
+      "my-everything-dashboard": {
+        title: "My Everything Dashboard (MED)",
+        description:
+          "My personal overview of everything I run: the Raspberry Pi homelab, deployed projects, devices and AI tool usage on one page. Next.js on Vercel, data in Supabase, and the Pi pushes the state of home services from inside the network, so nothing at home is exposed to the internet.",
+      },
+      subly: {
+        title: "Subly",
+        description:
+          "A subscription tracker that finds them on its own: connect Gmail and it goes through receipts, suggests subscriptions to confirm and sends a phone notification before a payment. Next.js and TypeScript on Postgres, deployed on Vercel with Supabase.",
+      },
       "Sport-slot": {
         title: "SportSlot",
         description:
@@ -109,6 +123,32 @@ export const en: Dictionary = {
         title: "Pantry Agent",
         description:
           "An MCP server that manages a home pantry, plus an agent with its own loop over Gemini function calling: it plans a week of dinners, writes a shopping list of only the missing items and deducts stock once cooked. Pydantic validates the structured output against the real server state; tests and a Next.js PWA included.",
+      },
+    },
+    landing: {
+      "my-everything-dashboard": {
+        why: "I run a homelab, several deployed apps and more than one AI tool, and I checked each of them somewhere else. I wanted one page that shows at a glance what is running, what needs attention and how much I have used. MED is where my interests meet: Linux and the homelab, web development and AI.",
+        how: [
+          "The main instance runs on Vercel, data lives in Supabase.",
+          "The Raspberry Pi collects the state of home services (Uptime Kuma, AdGuard, Jellyfin, containers, Watchtower) and pushes it to the web every minute. The home network stays closed.",
+          "A collector on my PC sends AI tool usage and limits.",
+          "Docker is read only through a read-only proxy; the app never gets direct access to Docker.",
+          "Black and white interface: status reads from shape and fill, not colour. Also installable as a phone home-screen app.",
+        ],
+        role: "I build the whole thing on my own: design, frontend and backend, deployment and running it on my own homelab.",
+        privateNote: "The repository is private because it describes my home network and devices. Happy to walk through it in an interview.",
+      },
+      subly: {
+        why: "Subscriptions add up quietly and you only notice a payment on the bank statement. I wanted them in one place with a monthly total, without typing them in by hand, so I let the app read receipts. It joins what I enjoy: the web, automation and working with third-party APIs.",
+        how: [
+          "Adding a subscription by hand works without a Google account; Gmail is optional.",
+          "Gmail access is read-only through OAuth, and access tokens are stored encrypted.",
+          "A scheduled daily scan finds new receipts; a subscription is only added after I confirm it.",
+          "A Web Push notification arrives before each payment, on iPhone too as a home-screen app.",
+          "Overview with totals, filters and CSV export, light and dark theme.",
+        ],
+        role: "Solo from idea to deployment: data model, Gmail API integration, notifications and interface.",
+        privateNote: "The repository is private because it works with e-mails and payments. Happy to walk through it in an interview.",
       },
     },
   },

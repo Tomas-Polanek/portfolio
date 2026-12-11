@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ExternalIcon, ForkIcon, GitHubIcon, ProjectGlyph } from "@/components/icons";
+import { ExternalIcon, ForkIcon, GitHubIcon, LockIcon, ProjectGlyph } from "@/components/icons";
 import { ScreenshotDialog } from "@/components/projects/screenshot-dialog";
 import type { Dictionary } from "@/content/cs";
 import { site } from "@/content/site";
@@ -47,6 +47,11 @@ export function Projects({
                 )}
                 <span className="absolute top-4 left-4 flex flex-wrap gap-1.5">
                   {project.inProgress && <span className="v2-pill v2-pillGlass">{t.wip}</span>}
+                  {project.private && (
+                    <span className="v2-pill v2-pillGlass inline-flex items-center gap-1.5">
+                      <LockIcon width={12} height={12} /> {t.privateRepo}
+                    </span>
+                  )}
                   {info?.language && <span className="v2-pill v2-pillGlass font-mono">{info.language}</span>}
                 </span>
               </div>
@@ -75,9 +80,11 @@ export function Projects({
                     <a href={`/${locale}/projects/${projectSlug(project)}`} className="v2-btn v2-btnSm v2-btnSolid">
                       {t.detail} <span aria-hidden="true">→</span>
                     </a>
-                    <a href={codeUrl} target="_blank" rel="noopener noreferrer" className="v2-btn v2-btnSm">
-                      <GitHubIcon width={14} height={14} /> {t.code}
-                    </a>
+                    {!project.private && (
+                      <a href={codeUrl} target="_blank" rel="noopener noreferrer" className="v2-btn v2-btnSm">
+                        <GitHubIcon width={14} height={14} /> {t.code}
+                      </a>
+                    )}
                     {info?.homepage && (
                       <a
                         href={info.homepage}

@@ -1,4 +1,4 @@
-import type { ProjectRepo } from "./projects";
+import type { ProjectLanding, ProjectRepo } from "./projects";
 
 export type HomelabIcon =
   | "pi"
@@ -94,7 +94,21 @@ export const cs = {
     stack: "Stack",
     language: "Jazyk",
     repository: "Repozitář",
+    privateRepo: "Soukromý repozitář",
+    why: "Proč jsem to postavil",
+    how: "Jak to funguje",
+    role: "Moje role",
     items: {
+      "my-everything-dashboard": {
+        title: "My Everything Dashboard (MED)",
+        description:
+          "Můj osobní přehled všeho, co provozuji: homelab na Raspberry Pi, nasazené projekty, zařízení a spotřeba AI nástrojů na jedné stránce. Next.js na Vercelu, data v Supabase a stav domácích služeb posílá Pi zevnitř sítě, takže z domova nic nevystavuji do internetu.",
+      },
+      subly: {
+        title: "Subly",
+        description:
+          "Přehled předplatných, který si je umí najít sám: po připojení Gmailu projde účtenky, navrhne předplatná k potvrzení a před platbou pošle upozornění do telefonu. Next.js a TypeScript nad Postgresem, nasazené na Vercelu se Supabase.",
+      },
       "Sport-slot": {
         title: "SportSlot",
         description:
@@ -126,6 +140,32 @@ export const cs = {
           "MCP server, který spravuje domácí zásoby, a k němu agent s vlastní smyčkou nad Gemini function callingem: naplánuje večeře na týden, napíše nákupní seznam jen z chybějících surovin a po uvaření odečte zásoby. Strukturovaný výstup validuje Pydantic proti skutečnému stavu serveru, k tomu testy a PWA rozhraní v Next.js.",
       },
     } satisfies Record<ProjectRepo, { title: string; description: string }>,
+    landing: {
+      "my-everything-dashboard": {
+        why: "Mám homelab, několik nasazených aplikací a víc AI nástrojů a stav každé věci jsem hledal jinde. Chtěl jsem jednu stránku, kde na první pohled vidím, co běží, co potřebuje pozornost a kolik jsem spotřeboval. MED je průsečík toho, co mě baví: Linux a homelab, webový vývoj a AI.",
+        how: [
+          "Hlavní instance běží na Vercelu, data drží Supabase.",
+          "Raspberry Pi sbírá stav domácích služeb (Uptime Kuma, AdGuard, Jellyfin, kontejnery, Watchtower) a každou minutu ho pošle na web. Domácí síť zůstává zavřená.",
+          "Sběrač na PC posílá spotřebu a limity AI nástrojů.",
+          "Docker čte jen přes read-only proxy, aplikace nikdy nedostane přímý přístup k Dockeru.",
+          "Černobílé rozhraní: stav se čte tvarem a výplní, ne barvou. Funguje i jako aplikace na ploše telefonu.",
+        ],
+        role: "Celý projekt dělám sám: návrh, frontend i backend, nasazení a provoz na vlastním homelabu.",
+        privateNote: "Repozitář je soukromý, protože popisuje moji domácí síť a zařízení. Rád ho ukážu při pohovoru.",
+      },
+      subly: {
+        why: "Předplatná se snadno rozutečou a o platbě se člověk dozví až z výpisu. Chtěl jsem je mít pohromadě i s měsíčním součtem a nepřepisovat je ručně, tak jsem nechal aplikaci číst účtenky. Spojuje to, co mě baví: web, automatizaci a práci s cizími API.",
+        how: [
+          "Ruční přidání funguje i bez Google účtu, Gmail je volitelný.",
+          "K Gmailu má aplikace přes OAuth jen čtecí přístup a přístupové tokeny ukládá šifrovaně.",
+          "Plánovaný denní sken najde nové účtenky, předplatné se přidá až po mém potvrzení.",
+          "Před platbou přijde Web Push upozornění, i na iPhonu jako aplikace na ploše.",
+          "Přehled se součty, filtry a exportem do CSV, světlý i tmavý vzhled.",
+        ],
+        role: "Sám od nápadu po nasazení: datový model, napojení na Gmail API, upozornění a rozhraní.",
+        privateNote: "Repozitář je soukromý, protože pracuje s e-maily a platbami. Rád ho ukážu při pohovoru.",
+      },
+    } satisfies Partial<Record<ProjectRepo, ProjectLanding>>,
   },
   homelab: {
     title: "Linux & Homelab",

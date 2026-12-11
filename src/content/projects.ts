@@ -11,7 +11,12 @@ type ProjectEntry = {
   owner?: string;
   /** Team project still in development: "Work in progress" badge + "team school project" line. */
   teamInProgress?: boolean;
+  /** Private repository: no code link, no GitHub stats, "Private repository" badge and a landing page. */
+  private?: boolean;
 };
+
+/** Landing-page texts of a private project (per language in cs.ts / en.ts under `projects.landing`). */
+export type ProjectLanding = { why: string; how: readonly string[]; role: string; privateNote: string };
 
 /**
  * Curated GitHub repositories, in display order (shown before repositories opted in with the
@@ -29,6 +34,18 @@ const list = [
     repo: "knihoteka",
     icon: "code",
     tags: ["Next.js", "TypeScript", "Supabase", "PWA", "Knihovny.cz API", "Barcode scan"],
+  },
+  {
+    repo: "my-everything-dashboard",
+    icon: "code",
+    private: true,
+    tags: ["Next.js", "TypeScript", "Supabase", "Vercel", "Docker", "Raspberry Pi", "Tailscale"],
+  },
+  {
+    repo: "subly",
+    icon: "calendar",
+    private: true,
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Gmail API", "OAuth 2.0", "Web Push", "PWA"],
   },
   { repo: "ask-your-pdfs", icon: "pdf", tags: ["Python", "RAG", "ChromaDB", "Gemini", "Streamlit"] },
   {
@@ -52,7 +69,7 @@ const list = [
 
 export type ProjectRepo = (typeof list)[number]["repo"];
 
-/** Widened so optional fields (owner, teamInProgress) can be read on every entry. */
+/** Widened so optional fields (owner, teamInProgress, private) can be read on every entry. */
 export const projects: readonly (ProjectEntry & { repo: ProjectRepo })[] = list;
 
 /** Screenshots in public/projects/, opened from the card's "Preview" button. */

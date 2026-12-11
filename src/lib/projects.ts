@@ -1,6 +1,13 @@
 import { cacheLife, cacheTag } from "next/cache";
 import type { Dictionary } from "@/content/cs";
-import { type ProjectIcon, projectIcons, projectImages, projects as listed } from "@/content/projects";
+import {
+  type ProjectIcon,
+  type ProjectLanding,
+  type ProjectRepo,
+  projectIcons,
+  projectImages,
+  projects as listed,
+} from "@/content/projects";
 import { site } from "@/content/site";
 import type { Locale } from "@/lib/locales";
 
@@ -18,12 +25,15 @@ export type Project = {
   inProgress: boolean;
   /** "Team school project" line. */
   team: boolean;
+  /** Private repository: no code link or GitHub stats; `landing` fills its detail page. */
+  private: boolean;
+  landing?: ProjectLanding;
 };
 
 type Text = { title: string; description: string };
 
 /** A repository opted in with the `portfolio` topic and a valid portfolio.json (README documents it). */
-type TaggedProject = Omit<Project, "title" | "description"> & { text: Record<Locale, Text>; pushedAt: string };
+type TaggedProject = Omit<Project, "title" | "description" | "private" | "landing"> & { text: Record<Locale, Text>; pushedAt: string };
 
 const TOPIC = "portfolio";
 const MAX_TAGS = 8;
@@ -141,6 +151,8 @@ export async function getProjects(locale: Locale, t: Dictionary["projects"]): Pr
     image: projectImages[p.repo],
     inProgress: p.teamInProgress === true,
     team: p.teamInProgress === true,
+    private: p.private === true,
+    landing: (t.landing as Partial<Record<ProjectRepo, ProjectLanding>>)[p.repo],
   }));
   const known = new Set(curated.map((p) => `${p.owner}/${p.repo}`.toLowerCase()));
   const tagged: Project[] = (await getTaggedProjects())
@@ -154,6 +166,7 @@ export async function getProjects(locale: Locale, t: Dictionary["projects"]): Pr
       image: p.image,
       inProgress: p.inProgress,
       team: p.team,
+      private: false,
     }));
   return [...curated, ...tagged];
 }
