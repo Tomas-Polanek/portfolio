@@ -26,6 +26,10 @@ export function History({ t }: { t: Dictionary["history"] }) {
               </p>
               <h2 className="mt-3 text-2xl font-semibold tracking-tight">{v.title}</h2>
               <p className="v2-muted mt-3 text-[0.95rem] leading-relaxed">{v.text}</p>
+              <div className="mt-4">
+                <p className="v2-label">{t.learnedLabel}</p>
+                <p className="mt-1.5 text-[0.95rem] leading-relaxed">{v.learned}</p>
+              </div>
               <ul className="mt-5 flex flex-wrap gap-1.5">
                 {v.stack.map((tag) => (
                   <li key={tag} className="v2-tag">
