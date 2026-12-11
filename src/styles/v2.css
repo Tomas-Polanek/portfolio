@@ -1,0 +1,19 @@
+/* ============================================================
+   Experimental redesign (branch experiment/new-design). Classes prefixed v2-.
+   Colour tokens come from tiles.css (--page, --fg, --muted, --line …).
+   ============================================================ */
+
+/* Waves (React Bits) */
+.waves {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.waves__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
