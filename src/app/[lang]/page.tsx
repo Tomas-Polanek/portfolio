@@ -1,55 +1,30 @@
 import { About } from "@/components/v2/about";
 import { Contact } from "@/components/v2/contact";
 import { Education } from "@/components/v2/education";
-import { Footer } from "@/components/v2/footer";
 import { Hero } from "@/components/v2/hero";
-import { Homelab } from "@/components/v2/homelab";
-import { Nav } from "@/components/v2/nav";
+import { HomelabTeaser } from "@/components/v2/homelab";
 import { Projects } from "@/components/v2/projects";
+import { Shell } from "@/components/v2/shell";
 import { getRepoInfo } from "@/lib/github";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { getProjects } from "@/lib/projects";
 
-const END_ID = "page-end";
-
-/** Experimental redesign: pill nav, Waves hero, one column of sections, framed viewport. */
+/** One-scroll CV; projects and the homelab link to their own pages for the details. */
 export default async function Home() {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
   const projects = await getProjects(locale, t.projects);
   const infos = await Promise.all(projects.map((p) => getRepoInfo(p.repo, p.owner)));
-  const nav = [
-    { id: "about", label: t.nav.about },
-    { id: "projects", label: t.nav.projects },
-    { id: "homelab", label: t.nav.homelab },
-    { id: "education", label: t.nav.education },
-    { id: "contact", label: t.nav.contact },
-  ];
 
   return (
-    <div className="bn-root v2-root" id="top">
-      <div className="v2-frame" aria-hidden="true" />
-      <Nav
-        items={nav}
-        label={t.nav.sections}
-        themeLabel={t.theme.toggle}
-        menuLabels={{ open: t.nav.openMenu, close: t.nav.closeMenu }}
-        cta={t.contact.email.cta}
-        language={{ target: locale === "cs" ? "en" : "cs", label: t.language.switchLabel, short: t.language.switchShort }}
-        endId={END_ID}
-      />
-      <main>
-        <Hero t={t} projectCount={projects.length} />
-        <div className="v2-container">
-          <About t={t} />
-          <Projects t={t.projects} nav={t.nav.projects} locale={locale} projects={projects} infos={infos} />
-          <Homelab t={t.homelab} nav={t.nav.homelab} explodeLabel={t.overview.explodeBuild} />
-          <Education t={t.education} nav={t.nav.education} />
-          <Contact t={t.contact} nav={t.nav.contact} locale={locale} />
-        </div>
-      </main>
+    <Shell t={t} locale={locale}>
+      <Hero t={t} projectCount={projects.length} />
       <div className="v2-container">
-        <Footer t={t.footer} id={END_ID} />
+        <About t={t} />
+        <Projects t={t.projects} nav={t.nav.projects} locale={locale} projects={projects} infos={infos} />
+        <HomelabTeaser t={t.homelab} nav={t.nav.homelab} locale={locale} />
+        <Education t={t.education} nav={t.nav.education} />
+        <Contact t={t.contact} nav={t.nav.contact} locale={locale} />
       </div>
-    </div>
+    </Shell>
   );
 }

@@ -6,16 +6,19 @@ export function LanguageSwitch({
   target,
   label,
   short,
+  path = "",
   className,
 }: {
   target: Locale;
   label: string;
   short: string;
+  /** Rest of the URL after the locale, so a subpage switches to the same subpage. */
+  path?: string;
   className?: string;
 }) {
   return (
     <a
-      href={`/${target}`}
+      href={`/${target}${path}`}
       hrefLang={target}
       lang={target}
       aria-label={label}

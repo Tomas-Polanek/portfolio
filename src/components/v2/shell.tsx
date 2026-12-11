@@ -1,0 +1,60 @@
+import type { ReactNode } from "react";
+import type { Dictionary } from "@/content/cs";
+import type { Locale } from "@/lib/locales";
+import { Footer } from "./footer";
+import { Nav } from "./nav";
+
+const END_ID = "page-end";
+
+/**
+ * Frame, nav and footer around every v2 page. The nav always lists the home page's sections; on a
+ * subpage (`path` set) they link back to /<locale>#section and `page` marks the one it belongs to.
+ */
+export function Shell({
+  t,
+  locale,
+  path,
+  page,
+  children,
+}: {
+  t: Dictionary;
+  locale: Locale;
+  /** Subpage path after the locale, e.g. "/homelab". Leave out on the home page. */
+  path?: string;
+  page?: string;
+  children: ReactNode;
+}) {
+  const nav = [
+    { id: "about", label: t.nav.about },
+    { id: "projects", label: t.nav.projects },
+    { id: "homelab", label: t.nav.homelab },
+    { id: "education", label: t.nav.education },
+    { id: "contact", label: t.nav.contact },
+  ];
+
+  return (
+    <div className="bn-root v2-root" id="top">
+      <div className="v2-frame" aria-hidden="true" />
+      <Nav
+        items={nav}
+        label={t.nav.sections}
+        themeLabel={t.theme.toggle}
+        menuLabels={{ open: t.nav.openMenu, close: t.nav.closeMenu }}
+        cta={t.contact.email.cta}
+        language={{
+          target: locale === "cs" ? "en" : "cs",
+          label: t.language.switchLabel,
+          short: t.language.switchShort,
+          path,
+        }}
+        endId={END_ID}
+        base={path ? `/${locale}` : ""}
+        page={page}
+      />
+      <main>{children}</main>
+      <div className="v2-container">
+        <Footer t={t.footer} id={END_ID} />
+      </div>
+    </div>
+  );
+}

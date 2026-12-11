@@ -21,16 +21,24 @@ export function Nav({
   cta,
   language,
   endId,
+  base = "",
+  page,
 }: {
   items: NavItem[];
   label: string;
   themeLabel: string;
   menuLabels: { open: string; close: string };
   cta: string;
-  language: { target: Locale; label: string; short: string };
+  language: { target: Locale; label: string; short: string; path?: string };
   endId: string;
+  /** Prefix for the section anchors: "" on the home page, "/cs" or "/en" on a subpage. */
+  base?: string;
+  /** On a subpage: the nav item it belongs to, shown as the current page. */
+  page?: string;
 }) {
-  const active = useScrollspy(items, endId);
+  const spied = useScrollspy(items, endId);
+  const active = page ?? spied;
+  const ariaCurrent = page ? "page" : "location";
   const [condensed, setCondensed] = useState(false);
   const [open, setOpen] = useState(false);
   const initials = site.name
@@ -57,7 +65,7 @@ export function Nav({
   return (
     <header className="v2-nav" data-condensed={condensed || open || undefined}>
       <div className="v2-navBar">
-        <a href="#top" className="v2-navBrand">
+        <a href={`${base}#top`} className="v2-navBrand">
           <span className="v2-navLogo" aria-hidden="true">
             {initials}
           </span>
@@ -68,9 +76,9 @@ export function Nav({
           {items.map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
+              href={page === item.id ? "#top" : `${base}#${item.id}`}
               className="v2-navLink"
-              aria-current={active === item.id ? "location" : undefined}
+              aria-current={active === item.id ? ariaCurrent : undefined}
             >
               {item.label}
             </a>
@@ -84,7 +92,7 @@ export function Nav({
         <div className="v2-navEnd">
           <ThemeButton label={themeLabel} className="v2-navIcon" />
           <LanguageSwitch {...language} className="v2-navIcon font-mono text-xs font-semibold" />
-          <a href="#contact" className="v2-btn v2-btnSolid v2-btnSm v2-navCta">
+          <a href={`${base}#contact`} className="v2-btn v2-btnSolid v2-btnSm v2-navCta">
             {cta} <span aria-hidden="true">→</span>
           </a>
           <button
@@ -105,9 +113,9 @@ export function Nav({
           {items.map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
+              href={page === item.id ? "#top" : `${base}#${item.id}`}
               className="v2-navMenuLink"
-              aria-current={active === item.id ? "location" : undefined}
+              aria-current={active === item.id ? ariaCurrent : undefined}
               onClick={() => setOpen(false)}
             >
               {item.label}

@@ -26,6 +26,7 @@ export const cs = {
     homelab: "Homelab",
     education: "Vzdělání a praxe",
     contact: "Kontakt",
+    home: "Domů",
     openMenu: "Otevřít menu",
     closeMenu: "Zavřít menu",
   },
@@ -92,6 +93,12 @@ export const cs = {
     closeShot: "Zavřít",
     wip: "Work in progress",
     teamProject: "Týmový školní projekt",
+    detail: "Detail projektu",
+    allProjects: "Všechny projekty",
+    next: "Další projekt",
+    stack: "Stack",
+    language: "Jazyk",
+    repository: "Repozitář",
     items: {
       "Sport-slot": {
         title: "SportSlot",
@@ -127,6 +134,7 @@ export const cs = {
   },
   homelab: {
     title: "Linux & Homelab",
+    more: "Celý homelab",
     intro:
       "Doma provozuji vlastní homelab na Raspberry Pi 5. Spravuji ho čistě z terminálu přes SSH, bez grafického rozhraní – je to moje hřiště pro Linux, sítě a provoz služeb v kontejnerech.",
     specsTitle: "Sestava",

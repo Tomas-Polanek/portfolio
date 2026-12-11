@@ -13,6 +13,7 @@ export const en: Dictionary = {
     homelab: "Homelab",
     education: "Education & experience",
     contact: "Contact",
+    home: "Home",
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },
@@ -77,6 +78,12 @@ export const en: Dictionary = {
     closeShot: "Close",
     wip: "Work in progress",
     teamProject: "Team school project",
+    detail: "Project details",
+    allProjects: "All projects",
+    next: "Next project",
+    stack: "Stack",
+    language: "Language",
+    repository: "Repository",
     items: {
       "Sport-slot": {
         title: "SportSlot",
@@ -112,6 +119,7 @@ export const en: Dictionary = {
   },
   homelab: {
     title: "Linux & Homelab",
+    more: "See the whole homelab",
     intro:
       "I run my own homelab on a Raspberry Pi 5 at home. I manage it purely from the terminal over SSH, with no GUI – it's my playground for Linux, networking and running containerised services.",
     specsTitle: "Setup",
