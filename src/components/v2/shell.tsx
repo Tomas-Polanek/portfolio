@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Dictionary } from "@/content/cs";
 import type { Locale } from "@/lib/locales";
 import { Footer } from "./footer";
+import { HeroWaves } from "./hero-waves";
 import { Nav } from "./nav";
 
 const END_ID = "page-end";
@@ -35,7 +36,7 @@ export function Shell({
   return (
     <div className="bn-root v2-root" id="top">
       <div className="v2-frame" aria-hidden="true" />
-      {!path && <div className="v2-lines" aria-hidden="true" />}
+      {!path && <HeroWaves />}
       <Nav
         items={nav}
         label={t.nav.sections}

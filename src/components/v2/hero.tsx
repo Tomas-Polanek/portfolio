@@ -3,7 +3,6 @@ import { CountUp } from "@/components/count-up";
 import type { Dictionary } from "@/content/cs";
 import { site } from "@/content/site";
 import { countTexts } from "@/lib/count-texts";
-import { HeroWaves } from "./hero-waves";
 
 /** Full-height intro over the Waves background: name, role in the serif, short line, CTAs, numbers. */
 export function Hero({
@@ -21,7 +20,6 @@ export function Hero({
 
   return (
     <section id="intro" className="v2-hero" aria-labelledby="hero-title">
-      <HeroWaves />
       <div className="v2-heroInner">
         <h1 id="hero-title" className="v2-h1">
           <span className="v2-rise block" style={{ "--d": "0.15s" } as CSSProperties}>

@@ -334,20 +334,23 @@
   }
 }
 
-/* ---------- Background below the hero ---------- */
-/* Static wavy lines that pick up where the Waves hero fades out: one tiled SVG used as a mask over
-   the text colour, so it follows the theme and costs nothing while scrolling. */
-.v2-lines {
-  position: absolute;
-  inset: 80svh 0 0;
+/* ---------- Waves behind the whole home page ---------- */
+/* One fixed layer: full strength over the hero, eased down behind the sections as you scroll
+   (scroll timeline on opacity, which the compositor handles). */
+.v2-wavesBg {
+  position: fixed;
+  inset: 0;
   z-index: -1;
-  background: var(--fg);
-  opacity: 0.07;
   pointer-events: none;
-  mask:
-    linear-gradient(transparent, #000 40rem, #000 calc(100% - 30rem), transparent),
-    url("/lines.svg") top center / 480px 720px repeat;
-  mask-composite: intersect;
+  animation: v2-wavesDim linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0 100svh;
+}
+
+@keyframes v2-wavesDim {
+  to {
+    opacity: 0.45;
+  }
 }
 
 /* ---------- Hero ---------- */
@@ -357,9 +360,6 @@
   min-height: 100svh;
   align-items: center;
   overflow: hidden;
-  /* Lines fade out towards the bottom so the hero melts into the page. */
-  -webkit-mask-image: linear-gradient(#000 70%, transparent);
-  mask-image: linear-gradient(#000 70%, transparent);
 }
 
 /* Soft scrim behind the text so the lines never fight the headline. */
