@@ -4,6 +4,7 @@ import { GlassLayer } from "@/components/glass-layer";
 import { ArrowIcon, GitHubIcon, HomelabGlyph, StarIcon } from "@/components/icons";
 import { PiModel } from "@/components/pi-model/pi-model";
 import { TileHeading } from "@/components/tile-heading";
+import { LogoLoop } from "@/components/logo-loop";
 import type { Dictionary } from "@/content/cs";
 import { getProjects } from "@/lib/projects";
 import { site } from "@/content/site";
@@ -12,14 +13,19 @@ import { getRepoInfo } from "@/lib/github";
 import { countTexts } from "@/lib/count-texts";
 import type { Locale } from "@/lib/locales";
 
+/** Splits into words (spaces kept) so each word fades in on its own scroll timeline (bn-reveal). */
+function revealWords(text: string) {
+  return text.split(/(\s+)/).map((w, i) => (/\s/.test(w) || !w ? w : <span key={i} className={s.reveal}>{w}</span>));
+}
+
 function emphasize(text: string) {
   return text.split(/\*\*(.+?)\*\*/).map((part, i) =>
     i % 2 ? (
       <strong key={i} className="font-semibold text-[color:var(--fg)]">
-        {part}
+        {revealWords(part)}
       </strong>
     ) : (
-      part
+      revealWords(part)
     ),
   );
 }
@@ -83,6 +89,7 @@ export async function Overview({ t, locale }: { t: Dictionary; locale: Locale })
             </li>
           ))}
         </ul>
+        <LogoLoop />
       </section>
 
       {/* Homelab teaser: the model is its own button, the text is a stretched link. */}

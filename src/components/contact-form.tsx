@@ -153,7 +153,7 @@ export function ContactForm({ t, locale }: { t: Dictionary["contact"]["form"]; l
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          className={`${s.btn} disabled:opacity-60`}
+          className={`${s.btn} ${s.star} disabled:opacity-60`}
           disabled={status === "sending" || !token}
         >
           {status === "sending" ? t.sending : t.submit}

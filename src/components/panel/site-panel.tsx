@@ -70,7 +70,7 @@ export function SitePanel({
           className={`${s.roleText} ${s.introFade} mt-3 text-lg font-semibold tracking-tight sm:text-xl`}
           style={{ "--delay": "0.55s" } as CSSProperties}
         >
-          {t.hero.role}
+          <span className={s.shiny}>{t.hero.role}</span>
         </p>
         <div className={`${s.introFade} mt-4 max-w-sm space-y-2`} style={{ "--delay": "0.7s" } as CSSProperties}>
           {t.hero.lines.map((line) => (

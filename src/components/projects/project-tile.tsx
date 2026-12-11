@@ -73,7 +73,7 @@ export function ProjectTile({
               <GitHubIcon width={14} height={14} /> {t.code}
             </a>
             {info?.homepage && (
-              <a href={info.homepage} target="_blank" rel="noopener noreferrer" className={`${s.chip} font-medium`}>
+              <a href={info.homepage} target="_blank" rel="noopener noreferrer" className={`${s.chip} ${s.star} font-medium`}>
                 {t.live} <ExternalIcon width={13} height={13} />
               </a>
             )}

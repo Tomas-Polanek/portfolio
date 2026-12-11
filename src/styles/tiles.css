@@ -473,3 +473,108 @@ a.bn-chip:hover {
 .bn-field:focus-visible {
   border-color: var(--brand-a);
 }
+
+/* ---- React Bits inspired effects, CSS only. Reduced motion: the rules above stop every animation. ---- */
+
+/* Scroll Reveal (About): each word goes from dim to full as it scrolls in. Words already in view on
+   load sit past the range, so they render fully. No support → plain text. */
+@supports (animation-timeline: view()) {
+  .bn-reveal {
+    animation: bn-reveal linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 35%;
+  }
+}
+
+@keyframes bn-reveal {
+  from {
+    opacity: 0.15;
+  }
+}
+
+/* Shiny Text (side panel role): a light band sweeps across the gradient text of the parent. */
+.bn-shiny {
+  background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.75) 50%, transparent 60%) 150% 0 / 250% 100%
+    no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: bn-shiny 4s linear 1.4s infinite;
+}
+
+[data-theme="light"] .bn-shiny {
+  background-image: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.9) 50%, transparent 60%);
+}
+
+@keyframes bn-shiny {
+  to {
+    background-position: -150% 0;
+  }
+}
+
+/* Star Border (contact submit, Live link): a short brand arc runs around the border. */
+@property --bn-star {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.bn-star {
+  position: relative;
+}
+
+.bn-star::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--bn-star), transparent 0 70%, var(--brand-b) 85%, var(--brand-a) 95%, transparent);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: bn-star 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes bn-star {
+  to {
+    --bn-star: 360deg;
+  }
+}
+
+/* Logo Loop (Skills): two copies of the row slide left by half; hover pauses, edges fade out. */
+.bn-logoLoop {
+  margin-top: 1.25rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.bn-logoTrack {
+  display: flex;
+  width: max-content;
+  animation: bn-logo-loop 40s linear infinite;
+}
+
+.bn-logoLoop:hover .bn-logoTrack {
+  animation-play-state: paused;
+}
+
+.bn-logo {
+  flex: none;
+  padding-right: 1.75rem;
+  color: var(--faint);
+  transition: color 0.2s ease;
+}
+
+.bn-logo:hover {
+  color: var(--logo);
+}
+
+@keyframes bn-logo-loop {
+  to {
+    transform: translateX(-50%);
+  }
+}
