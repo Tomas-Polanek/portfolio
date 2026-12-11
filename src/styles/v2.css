@@ -551,26 +551,112 @@
   background: var(--v2-card);
 }
 
-.v2-timelineItem {
+/* Timeline (after React Bits Pro "Timeline 1", rebuilt) */
+.v2-tl {
   position: relative;
-  padding: 0 0 1.75rem 1.5rem;
-  border-left: 1px solid var(--line-strong);
+  padding-block: 1rem;
 }
 
-.v2-timelineItem::before {
+.v2-tlSpine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.1rem;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+/* The bright part of the spine grows with the scroll position through the list. */
+.v2-tlSpine::after {
   content: "";
   position: absolute;
-  top: 0.3rem;
-  left: -0.3rem;
-  width: 0.6rem;
-  height: 0.6rem;
-  border: 1px solid var(--fg);
-  border-radius: 999px;
-  background: var(--page);
+  inset: 0;
+  background: linear-gradient(var(--fg), color-mix(in srgb, var(--fg) 40%, transparent));
+  transform-origin: top;
 }
 
-.v2-timelineItem:last-child {
-  padding-bottom: 0;
+@supports (animation-timeline: view()) {
+  .v2-tlSpine::after {
+    animation: v2-spine linear both;
+    animation-timeline: view();
+    animation-range: cover 10% cover 60%;
+  }
+
+  .v2-tlCard {
+    animation: v2-tl-in linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
+}
+
+@keyframes v2-spine {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes v2-tl-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+.v2-tlItem {
+  position: relative;
+  padding-left: 3.5rem;
+}
+
+.v2-tlDot {
+  position: absolute;
+  top: 1.1rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--page);
+  color: var(--fg);
+}
+
+.v2-tlCard {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--v2-card);
+}
+
+/* From md the spine moves to the centre and entries alternate sides. */
+@media (min-width: 768px) {
+  .v2-tlSpine {
+    left: 50%;
+  }
+
+  .v2-tlItem {
+    width: 50%;
+    padding: 0 3rem 0 0;
+  }
+
+  .v2-tlItem:nth-of-type(even) {
+    margin-left: 50%;
+    padding: 0 0 0 3rem;
+  }
+
+  .v2-tlDot {
+    left: auto;
+    right: -1.1rem;
+  }
+
+  .v2-tlItem:nth-of-type(even) .v2-tlDot {
+    right: auto;
+    left: -1.1rem;
+  }
+
+  .v2-tlItem:nth-of-type(odd) .v2-tlCard {
+    text-align: right;
+  }
 }
 
 /* ---------- Contact ---------- */
