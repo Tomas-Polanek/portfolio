@@ -1,3 +1,6 @@
+/* eslint-disable */
+// React Bits BlurText, kept as published apart from the `as`/`id` props; not linted.
+
 'use client';
 
 import { motion, MotionConfig } from 'motion/react';
