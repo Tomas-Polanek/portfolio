@@ -33,7 +33,7 @@ export function HeroWaves() {
         lineColor={light ? "#b45309" : "#d97706"}
         accentColor={light ? "#1d4ed8" : "#3b6ff0"}
         lightMode={light}
-        spacing={12}
+        spacing={9}
         amplitude={40}
         twist={1.5}
         speed={1.6}
