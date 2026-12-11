@@ -349,12 +349,9 @@
 }
 
 /* ---------- Waves behind the whole home page ---------- */
-/* Page-coloured halo so section text stays readable over the waves at full strength. */
+/* Light page-coloured halo so section text stays readable over the waves (one small shadow: more layers cost ~40% fps). */
 .v2-section {
-  text-shadow:
-    0 0 3px var(--page),
-    0 0 10px var(--page),
-    0 0 22px var(--page);
+  text-shadow: 0 0 6px var(--page);
 }
 
 /* One fixed layer, same strength over the whole page. */
