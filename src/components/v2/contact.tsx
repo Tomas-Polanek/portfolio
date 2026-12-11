@@ -9,7 +9,7 @@ const reveal = (text: string) =>
   text.split(/(\s+)/).map((w, i) => (/\s/.test(w) || !w ? w : <span key={i} className="bn-reveal">{w}</span>));
 
 /** Two columns: a pitch with who and where on the left, a large heading and a bare-line form on the right. */
-export function Contact({ t, nav, locale }: { t: Dictionary["contact"]; nav: string; locale: Locale }) {
+export function Contact({ t, locale }: { t: Dictionary["contact"]; locale: Locale }) {
   const initials = site.name
     .split(" ")
     .map((part) => part[0])
@@ -22,9 +22,6 @@ export function Contact({ t, nav, locale }: { t: Dictionary["contact"]; nav: str
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="v2-section">
-      <p className="v2-label mb-10 sm:mb-14">
-        <span>05</span> {nav}
-      </p>
       <div className="grid gap-16 lg:grid-cols-2 lg:gap-20">
         <div className="flex flex-col">
           <p className="v2-pitch">{reveal(t.pitch)}</p>

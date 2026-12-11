@@ -12,20 +12,18 @@ import { SectionTitle } from "./section-title";
 /** Project grid: screenshot (or glyph) on top, text below, links and repo stats at the bottom. */
 export function Projects({
   t,
-  nav,
   locale,
   projects,
   infos,
 }: {
   t: Dictionary["projects"];
-  nav: string;
   locale: Locale;
   projects: Project[];
   infos: (RepoInfo | null)[];
 }) {
   return (
     <section id="projects" aria-labelledby="projects-title" className="v2-section">
-      <SectionTitle index="02" label={nav} title={t.title} id="projects-title" />
+      <SectionTitle title={t.title} id="projects-title" />
       <p className="v2-muted -mt-6 mb-10 max-w-xl sm:-mt-8">{t.subtitle}</p>
       <ul className="grid gap-5 md:grid-cols-2">
         {projects.map((project, i) => {

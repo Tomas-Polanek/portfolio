@@ -10,7 +10,7 @@ const startYear = (period: string) => Number(period.match(/\d{4}/)?.[0] ?? 0);
  * Education and work on one timeline (after React Bits Pro "Timeline 1", rebuilt): a centre spine
  * that draws itself as the section scrolls, entries alternating sides, newest first.
  */
-export function Education({ t, nav }: { t: Dictionary["education"]; nav: string }) {
+export function Education({ t }: { t: Dictionary["education"] }) {
   const entries: Entry[] = [
     ...t.items.map((item) => ({ ...item, kind: "school" as const })),
     ...t.experience.map((item) => ({ ...item, kind: "work" as const })),
@@ -18,7 +18,7 @@ export function Education({ t, nav }: { t: Dictionary["education"]; nav: string 
 
   return (
     <section id="education" aria-labelledby="education-title" className="v2-section">
-      <SectionTitle index="04" label={nav} title={t.title} id="education-title" />
+      <SectionTitle title={t.title} id="education-title" />
       <div className="v2-tl">
         <span className="v2-tlSpine" aria-hidden="true" />
         <ol className="grid gap-10">

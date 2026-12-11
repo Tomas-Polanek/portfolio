@@ -25,7 +25,7 @@ export function About({ t }: { t: Dictionary }) {
   const [lead, ...rest] = t.about.paragraphs;
   return (
     <section id="about" aria-labelledby="about-title" className="v2-section">
-      <SectionTitle index="01" label={t.nav.about} title={t.about.title} id="about-title" />
+      <SectionTitle title={t.about.title} id="about-title" />
       <p className="v2-bigText">{emphasize(lead)}</p>
       <div className="mt-10 grid gap-6 sm:mt-14 md:grid-cols-3 md:gap-10">
         {rest.map((p) => (

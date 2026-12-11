@@ -20,10 +20,10 @@ export default async function Home() {
       <Hero t={t} projectCount={projects.length} />
       <div className="v2-container">
         <About t={t} />
-        <Projects t={t.projects} nav={t.nav.projects} locale={locale} projects={projects} infos={infos} />
-        <Homelab t={t.homelab} nav={t.nav.homelab} explodeLabel={t.overview.explodeBuild} locale={locale} />
-        <Education t={t.education} nav={t.nav.education} />
-        <Contact t={t.contact} nav={t.nav.contact} locale={locale} />
+        <Projects t={t.projects} locale={locale} projects={projects} infos={infos} />
+        <Homelab t={t.homelab} explodeLabel={t.overview.explodeBuild} locale={locale} />
+        <Education t={t.education} />
+        <Contact t={t.contact} locale={locale} />
       </div>
     </Shell>
   );

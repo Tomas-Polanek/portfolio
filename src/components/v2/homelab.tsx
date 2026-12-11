@@ -7,18 +7,16 @@ import { SectionTitle } from "./section-title";
 
 export function Homelab({
   t,
-  nav,
   explodeLabel,
   locale,
 }: {
   t: Dictionary["homelab"];
-  nav: string;
   explodeLabel: string;
   locale: Locale;
 }) {
   return (
     <section id="homelab" aria-labelledby="homelab-title" className="v2-section">
-      <SectionTitle index="03" label={nav} title={t.title} id="homelab-title" />
+      <SectionTitle title={t.title} id="homelab-title" />
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="v2-card flex flex-col p-6 sm:p-8">
           <p className="v2-muted leading-relaxed">{t.intro}</p>
