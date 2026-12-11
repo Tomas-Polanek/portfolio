@@ -14,7 +14,7 @@ export async function Footer({ t, id }: { t: Dictionary["footer"]; id: string })
       </p>
       <div className="v2-faint flex flex-col gap-3 text-sm sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © {new Date().getFullYear()} {site.name}. {t.rights}
+          © {site.name} {new Date().getFullYear()}
         </p>
         <p>{t.builtWith}</p>
         <a href="#top" className="v2-btn v2-btnSm self-start sm:self-auto">

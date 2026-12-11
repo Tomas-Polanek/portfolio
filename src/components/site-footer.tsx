@@ -16,7 +16,7 @@ export async function SiteFooter({ t, id }: { t: Dictionary["footer"]; id: strin
       >
         <GlassLayer />
         <p className="font-medium">
-          © {new Date().getFullYear()} {site.name}. {t.rights}
+          © {site.name} {new Date().getFullYear()}
         </p>
         <p className={s.muted}>{t.builtWith}</p>
         <a href="#top" className={`${s.chip} self-start sm:self-auto`}>
