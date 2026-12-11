@@ -25,7 +25,7 @@ export function Hero({
           <span className="v2-rise block" style={{ "--d": "0.15s" } as CSSProperties}>
             {first}
           </span>
-          <span className="v2-rise block" style={{ "--d": "0.25s" } as CSSProperties}>
+          <span className="v2-rise v2-amberName block" style={{ "--d": "0.25s" } as CSSProperties}>
             {rest.join(" ")}
           </span>
         </h1>
