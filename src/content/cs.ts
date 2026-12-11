@@ -166,6 +166,71 @@ export const cs = {
         role: "Sám od nápadu po nasazení: datový model, napojení na Gmail API, upozornění a rozhraní.",
         privateNote: "Repozitář je soukromý, protože pracuje s e-maily a platbami. Rád ho ukážu při pohovoru.",
       },
+      filmoteka: {
+        why: "Chtěl jsem mít přehled, co jsem kdy viděl, kolikrát a jak se mi to líbilo, a nechtěl jsem ho svěřit cizí službě. Filmotéka je můj deník, který používám každý den, a zároveň projekt, na kterém jsem se naučil Supabase a PWA.",
+        how: [
+          "Deník jako mřížka plakátů nebo seznam, s počtem zhlédnutí a průměrným hodnocením u každého titulu.",
+          "Zhlédnutí s přesností na den, měsíc nebo rok, s místem, hodnocením 1–10 a poznámkou, k tomu kalendář a seznam „Chci vidět“.",
+          "Data o filmech z TMDB přes Edge Function, takže klíč není v aplikaci.",
+          "Každý uživatel vidí jen svá data díky Row Level Security, dokoukané tituly z Jellyfinu se zapíšou samy.",
+          "Na iPhonu běží jako aplikace na ploše, bez App Storu.",
+        ],
+        role: "Celou aplikaci jsem navrhl a napsal sám, včetně databáze, migrací a nasazení na Vercel.",
+      },
+      knihoteka: {
+        why: "Po Filmotéce jsem chtěl stejný deník i pro knihy. Navázal jsem na její základ a naučil se pracovat s více knižními API, kamerou v prohlížeči a offline režimem.",
+        how: [
+          "Knihu přidám vyhledáním v Knihovnách.cz, Apple Books, Google Books nebo Open Library, případně naskenuji čárový kód kamerou.",
+          "Průběh čtení ve stranách i procentech, hodnocení, místo čtení a datum dočtení.",
+          "Kalendář, časová osa a roční statistiky přečtených knih a stran.",
+          "Import z Goodreads a Kindle s rozpoznáním duplicit.",
+          "Funguje offline díky Service Workeru a může sdílet Supabase projekt s Filmotékou.",
+        ],
+        role: "Sám od průzkumu zdrojů přes návrh až po nasazení, včetně 113 offline testů.",
+      },
+      "ask-your-pdfs": {
+        why: "Chtěl jsem pochopit, jak RAG funguje uvnitř, a ne jen zavolat hotovou knihovnu. Cílem byly odpovědi, kterým jde věřit, protože každá cituje konkrétní stranu.",
+        how: [
+          "PDF se čte po stránkách a dělí na úryvky, které nikdy nepřekročí hranici strany, takže citace sedí přesně.",
+          "Embeddingy ze sentence-transformers se ukládají do Chroma, vyhledává se podle kosinové podobnosti.",
+          "Gemini odpovídá jen z nalezených úryvků a cituje ve tvaru [soubor, s. N].",
+          "Když odpověď v dokumentech není, aplikace řekne, že neví, a Gemini se při nízké podobnosti vůbec nevolá.",
+          "Rozhraní ve Streamlitu.",
+        ],
+        role: "Samostatný projekt: zpracování dokumentů, vyhledávání, práce s modelem i rozhraní.",
+      },
+      "Sport-slot": {
+        why: "Školní týmový projekt, na kterém si zkoušíme vývoj jako ve firmě: zadání, rozdělení práce, code review a průběžné nasazování.",
+        how: [
+          "Frontend v Next.js, za ním API gateway a pět mikroslužeb: přihlášení, sportoviště, rezervace, hodnocení a audit.",
+          "Data v PostgreSQL na Supabase, frontend na Vercelu, backend na Renderu.",
+          "Každý pull request musí projít CI v GitHub Actions (lint, testy, build) a schválením dalšího člena týmu.",
+          "API je popsané v OpenAPI a dostupné jako Swagger dokumentace.",
+        ],
+        role: "Frontend developer v týmu, podílím se i na analýze, plánování a testování.",
+      },
+      "The-Fridge-Notebook": {
+        why: "Často nevím, co uvařit z toho, co zrovna mám. Zároveň jsem si chtěl vyzkoušet, jak spolehlivě dostat z modelu strukturovaná data.",
+        how: [
+          "Napíšu suroviny a případná omezení (dieta, kuchyně, čas, porce) a Gemini navrhne tři recepty.",
+          "Odpověď je strukturovaný JSON validovaný Pydanticem, chybějící suroviny se ještě kontrolují lokálně.",
+          "Chybějící suroviny ze všech receptů se spojí do jednoho nákupního seznamu.",
+          "Při výpadku nebo chybném JSONu se dotaz zopakuje s rostoucí prodlevou.",
+          "CLI i webové rozhraní na FastAPI, oblíbené a historie v SQLite, 27 offline testů a Docker.",
+        ],
+        role: "Samostatný projekt od návrhu po testy a Docker.",
+      },
+      "hw3-pantry-agent": {
+        why: "Domácí úkol z předmětu AI pro vývojáře, ve kterém jsem si chtěl postavit agenta od základu, bez hotového frameworku, abych viděl, jak smyčka agenta opravdu funguje.",
+        how: [
+          "MCP server spravuje zásoby: výpis, přidání, odečtení a kontrola množství.",
+          "Agent má vlastní smyčku nad Gemini function callingem a nástroje si zjišťuje ze serveru za běhu.",
+          "Naplánuje večeře, napíše nákupní seznam jen z chybějících surovin a po uvaření odečte zásoby.",
+          "Výsledný plán validuje Pydantic a agent ho ověří proti skutečnému stavu serveru, kterému věří víc než modelu.",
+          "Chyby nástrojů vrací modelu k opravě, každý běh zapíše záznam postupu.",
+        ],
+        role: "Samostatný školní projekt: server, agent, testy i záznamy běhů.",
+      },
     } satisfies Partial<Record<ProjectRepo, ProjectLanding>>,
   },
   homelab: {

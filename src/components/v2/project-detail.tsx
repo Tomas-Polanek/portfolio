@@ -23,7 +23,7 @@ export async function loadProject(slug: string) {
 
 type Detail = Awaited<ReturnType<typeof loadProject>>;
 
-/** Code / live buttons, or the private badge. */
+/** Code / live buttons (or the private badge) with the stack in the same row. */
 export function ProjectLinks({ project, info, t }: { project: Project; info: RepoInfo | null; t: Dictionary }) {
   const p = t.projects;
   const codeUrl = info?.url ?? `https://github.com/${project.owner}/${project.repo}`;
@@ -43,6 +43,15 @@ export function ProjectLinks({ project, info, t }: { project: Project; info: Rep
           {p.live} <ExternalIcon width={14} height={14} />
         </a>
       )}
+      <ul className="v2-detailStack" aria-label={p.stack}>
+        {project.inProgress && <li className="v2-pill">{p.wip}</li>}
+        {project.team && <li className="v2-pill">{p.teamProject}</li>}
+        {project.tags.map((tag) => (
+          <li key={tag} className="v2-tag">
+            {tag}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -128,26 +137,7 @@ export function ProjectBody({
         </div>
       )}
 
-      <div className="mt-5 grid gap-5 md:grid-cols-[1.4fr_1fr]">
-        <section className="v2-card p-6 sm:p-8" aria-labelledby="stack-title">
-          <h2 id="stack-title" className="v2-label">
-            {p.stack}
-          </h2>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <li key={tag} className="v2-pill">
-                {tag}
-              </li>
-            ))}
-          </ul>
-          {(project.team || project.inProgress) && (
-            <p className="v2-muted mt-6 flex flex-wrap gap-2 text-sm">
-              {project.inProgress && <span className="v2-pill">{p.wip}</span>}
-              {project.team && <span className="v2-pill">{p.teamProject}</span>}
-            </p>
-          )}
-        </section>
-
+      <div className="mt-5">
         <section className="v2-card p-6 sm:p-8" aria-labelledby="repo-title">
           <h2 id="repo-title" className="v2-label">
             {p.repository}

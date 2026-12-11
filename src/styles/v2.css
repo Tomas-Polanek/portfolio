@@ -19,14 +19,17 @@
 }
 
 /* ---------- Page ---------- */
-.v2-root {
+/* The project popup renders outside .v2-root (its own route slot), so it needs the tokens too. */
+.v2-root,
+.v2-projectModal {
   --v2-gap: clamp(0.5rem, 1.2vw, 0.9rem);
   --v2-card: color-mix(in srgb, var(--fg) 3%, var(--page));
   --v2-radius: 1.125rem;
   --v2-r-sm: 0.75rem;
 }
 /* Light: cards are warm paper lifted off the sand page. */
-[data-theme="light"] .v2-root {
+[data-theme="light"] .v2-root,
+[data-theme="light"] .v2-projectModal {
   --v2-card: var(--tile-2);
 }
 
@@ -74,12 +77,12 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1.5px #1d4ed8;
+  -webkit-text-stroke: 1.5px #3b6ff0;
   padding-bottom: 0.06em;
 }
 [data-theme="light"] .v2-amberName {
   background-image: linear-gradient(100deg, #1e40af, #1e40af);
-  -webkit-text-stroke-color: #1e3a8a;
+  -webkit-text-stroke-color: #1e40af;
 }
 
 .v2-h2 {
@@ -1396,4 +1399,24 @@ html:has(.v2-projectModal[open]) {
     opacity: 0;
     transform: translateY(12px);
   }
+}
+
+/* Stack chips beside the project's GitHub / live buttons. */
+.v2-detailStack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: 0.25rem;
+}
+
+/* Popup: softer, rounder frame and screenshots. */
+.v2-projectModal {
+  border-radius: 1.75rem;
+}
+
+.v2-projectModal .v2-card,
+.v2-projectModal .v2-detailShot {
+  border-radius: 1.25rem;
+  overflow: hidden;
 }

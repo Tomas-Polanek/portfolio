@@ -16,7 +16,8 @@ type ProjectEntry = {
 };
 
 /** Landing-page texts of a private project (per language in cs.ts / en.ts under `projects.landing`). */
-export type ProjectLanding = { why: string; how: readonly string[]; role: string; privateNote: string };
+/** Landing texts of a project's detail (why / how / role); `privateNote` only for a private one. */
+export type ProjectLanding = { why: string; how: readonly string[]; role: string; privateNote?: string };
 
 /**
  * Curated GitHub repositories, in display order (shown before repositories opted in with the

@@ -151,6 +151,71 @@ export const en: Dictionary = {
         role: "Solo from idea to deployment: data model, Gmail API integration, notifications and interface.",
         privateNote: "The repository is private because it works with e-mails and payments. Happy to walk through it in an interview.",
       },
+      filmoteka: {
+        why: "I wanted to know what I had watched, how many times and how I liked it, without handing that to someone else's service. Filmotéka is the diary I use every day and the project where I learned Supabase and PWAs.",
+        how: [
+          "The diary as a poster grid or a list, with the number of views and the average rating for every title.",
+          "Views dated to the day, month or year, with place, a 1–10 rating and a note, plus a calendar and a watchlist.",
+          "Title data from TMDB through an Edge Function, so the key is not in the app.",
+          "Every user sees only their own data thanks to Row Level Security; titles finished in Jellyfin are logged automatically.",
+          "On an iPhone it runs as a home-screen app, without the App Store.",
+        ],
+        role: "I designed and built the whole app myself, including the database, migrations and deployment to Vercel.",
+      },
+      knihoteka: {
+        why: "After Filmotéka I wanted the same diary for books. I built on its base and learned to work with several book APIs, the camera in the browser and offline mode.",
+        how: [
+          "I add a book by searching Knihovny.cz, Apple Books, Google Books or Open Library, or by scanning its barcode with the camera.",
+          "Reading progress in pages and percent, rating, place and the date I finished it.",
+          "A calendar, a timeline and yearly statistics of books and pages read.",
+          "Import from Goodreads and Kindle with duplicate detection.",
+          "Works offline thanks to a Service Worker and can share a Supabase project with Filmotéka.",
+        ],
+        role: "On my own from researching the sources through design to deployment, including 113 offline tests.",
+      },
+      "ask-your-pdfs": {
+        why: "I wanted to understand how RAG works inside rather than just call a ready-made library. The goal was answers you can trust because each one cites a specific page.",
+        how: [
+          "PDFs are read page by page and split into chunks that never cross a page boundary, so citations are exact.",
+          "Embeddings from sentence-transformers are stored in Chroma and searched by cosine similarity.",
+          "Gemini answers only from the retrieved chunks and cites them as [file, p. N].",
+          "When the answer is not in the documents the app says it does not know, and with low similarity Gemini is not called at all.",
+          "A Streamlit interface.",
+        ],
+        role: "A solo project: document processing, retrieval, working with the model and the interface.",
+      },
+      "Sport-slot": {
+        why: "A school team project where we practise development the way a company does it: requirements, splitting the work, code review and continuous deployment.",
+        how: [
+          "A Next.js frontend in front of an API gateway and five microservices: auth, venues, reservations, reviews and audit.",
+          "Data in PostgreSQL on Supabase, the frontend on Vercel and the backend on Render.",
+          "Every pull request has to pass CI in GitHub Actions (lint, tests, build) and be approved by another team member.",
+          "The API is described in OpenAPI and served as Swagger docs.",
+        ],
+        role: "Frontend developer in the team; I also take part in analysis, planning and testing.",
+      },
+      "The-Fridge-Notebook": {
+        why: "I often don't know what to cook from what I have. I also wanted to see how reliably I can get structured data out of a model.",
+        how: [
+          "I enter ingredients and optional constraints (diet, cuisine, time, servings) and Gemini suggests three recipes.",
+          "The answer is structured JSON validated with Pydantic, and missing ingredients are double-checked locally.",
+          "Missing ingredients from all three recipes are merged into one shopping list.",
+          "On a failure or malformed JSON the request is retried with growing back-off.",
+          "A CLI and a FastAPI web interface, favourites and history in SQLite, 27 offline tests and Docker.",
+        ],
+        role: "A solo project from design to tests and Docker.",
+      },
+      "hw3-pantry-agent": {
+        why: "Homework for the AI for Software Developers course, where I wanted to build an agent from scratch, without a framework, to see how an agent loop really works.",
+        how: [
+          "An MCP server manages the pantry: list, add, deduct and check quantity.",
+          "The agent runs its own loop over Gemini function calling and discovers the tools from the server at runtime.",
+          "It plans dinners, writes a shopping list of only the missing items and deducts the stock after cooking.",
+          "Pydantic validates the final plan and the agent checks it against the real server state, which it trusts over the model.",
+          "Tool errors go back to the model to fix, and every run writes a trace.",
+        ],
+        role: "A solo school project: server, agent, tests and run traces.",
+      },
     },
   },
   homelab: {
