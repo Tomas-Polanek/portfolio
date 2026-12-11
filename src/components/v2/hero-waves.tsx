@@ -30,8 +30,8 @@ export function HeroWaves() {
   return (
     <div className="v2-wavesBg" aria-hidden="true">
       <Waves
-        lineColor={light ? "#92400e" : "#d97706"}
-        accentColor={light ? "#78350f" : "#b45309"}
+        lineColor={light ? "#b45309" : "#d97706"}
+        accentColor={light ? "#92400e" : "#b45309"}
         lightMode={light}
         spacing={6}
         amplitude={40}
@@ -41,7 +41,7 @@ export function HeroWaves() {
         bounce={0.65}
         scale={1.1}
         fade={0}
-        opacity={light ? 0.8 : 0.75}
+        opacity={light ? 0.3 : 0.75}
         dpr={below ? 1 : 1.5}
       />
     </div>
