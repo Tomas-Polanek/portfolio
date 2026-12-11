@@ -7,7 +7,7 @@ import { site } from "./site";
  */
 export const skillLinks: Record<string, { project: ProjectRepo } | { page: "homelab" | "history" } | { url: string }> = {
   JavaScript: { project: "filmoteka" },
-  TypeScript: { project: "filmoteka" },
+  TypeScript: { project: "subly" },
   React: { project: "filmoteka" },
   "Node.js": { project: "Sport-slot" },
   Express: { project: "Sport-slot" },
@@ -17,7 +17,7 @@ export const skillLinks: Record<string, { project: ProjectRepo } | { page: "home
   HTML5: { page: "history" },
   CSS: { page: "history" },
   "Tailwind CSS": { project: "Sport-slot" },
-  Docker: { page: "homelab" },
+  Docker: { project: "my-everything-dashboard" },
   Linux: { page: "homelab" },
   Git: { project: "Sport-slot" },
   GitHub: { url: site.links.github },
