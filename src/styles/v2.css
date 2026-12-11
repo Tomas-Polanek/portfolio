@@ -211,15 +211,6 @@
   letter-spacing: -0.01em;
 }
 
-.v2-navLogo {
-  flex: none;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: var(--v2-r-sm);
-  /* Hairline so the white tile still has an edge on the light sand page. */
-  box-shadow: 0 0 0 1px var(--line-strong);
-}
-
 .v2-navLinks {
   display: flex;
   flex: 1;
@@ -308,15 +299,11 @@
   color: var(--fg);
 }
 
-/* The condensed pill hides the name; below 900 px the links give way to the current section and a menu. */
-.v2-nav[data-condensed] .v2-navName {
-  display: none;
-}
+/* Below 900 px the links give way to the current section and a menu; the name stays. */
 
 @media (max-width: 899px) {
   .v2-navLinks,
-  .v2-nav .v2-navCta,
-  .v2-navName {
+  .v2-nav .v2-navCta {
     display: none;
   }
 

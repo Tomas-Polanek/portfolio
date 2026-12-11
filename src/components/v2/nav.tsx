@@ -62,30 +62,6 @@ export function Nav({
     <header className="v2-nav" data-condensed={condensed || open || undefined}>
       <div className="v2-navBar">
         <a href={`${base}#top`} className="v2-navBrand">
-          {/* Site icon (src/app/icon.svg) inverted: white tile, amber TP. */}
-          <svg className="v2-navLogo" viewBox="0 0 1024 1024" aria-hidden="true">
-            <defs>
-              <linearGradient id="v2-navLogoGrad" x1="0" y1="812" x2="0" y2="212" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#b45309" />
-                <stop offset="1" stopColor="#d97706" />
-              </linearGradient>
-            </defs>
-            <rect width="1024" height="1024" fill="#fff" />
-            <path
-              d="M128 0V1024M256 0V1024M384 0V1024M512 0V1024M640 0V1024M768 0V1024M896 0V1024M0 128H1024M0 256H1024M0 384H1024M0 512H1024M0 640H1024M0 768H1024M0 896H1024"
-              stroke="#b45309"
-              strokeOpacity="0.08"
-              strokeWidth="6"
-            />
-            <path
-              d="M202 212H482M482 212V572M482 212H642C741.4 212 822 292.6 822 392C822 491.4 741.4 572 642 572H482M482 572V812"
-              fill="none"
-              stroke="url(#v2-navLogoGrad)"
-              strokeWidth="104"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
           <span className="v2-navName">{site.name}</span>
         </a>
 
