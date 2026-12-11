@@ -349,22 +349,20 @@
 }
 
 /* ---------- Waves behind the whole home page ---------- */
-/* One fixed layer: full strength over the hero, eased down behind the sections as you scroll
-   (scroll timeline on opacity, which the compositor handles). */
+/* Page-coloured halo so section text stays readable over the waves at full strength. */
+.v2-section {
+  text-shadow:
+    0 0 3px var(--page),
+    0 0 10px var(--page),
+    0 0 22px var(--page);
+}
+
+/* One fixed layer, same strength over the whole page. */
 .v2-wavesBg {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  animation: v2-wavesDim linear both;
-  animation-timeline: scroll(root);
-  animation-range: 0 100svh;
-}
-
-@keyframes v2-wavesDim {
-  to {
-    opacity: 0.45;
-  }
 }
 
 /* ---------- Hero ---------- */
