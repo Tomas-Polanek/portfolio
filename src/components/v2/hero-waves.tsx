@@ -6,7 +6,7 @@ import { Waves } from "./waves";
 /**
  * Waves as one fixed layer behind the whole home page. Full strength in the hero, then CSS
  * (.v2-wavesBg) fades it to a quieter level behind the sections. Below the hero it renders at
- * 1x pixel ratio to save GPU. Follows <html data-theme> so the lines stay visible in light mode.
+ * 1x pixel ratio to save GPU. Deep amber lines; follows <html data-theme>.
  */
 export function HeroWaves() {
   const [light, setLight] = useState(false);
@@ -30,8 +30,8 @@ export function HeroWaves() {
   return (
     <div className="v2-wavesBg" aria-hidden="true">
       <Waves
-        lineColor={light ? "#18181b" : "#ffffff"}
-        accentColor={light ? "#b45309" : "#f59e0b"}
+        lineColor={light ? "#92400e" : "#d97706"}
+        accentColor={light ? "#78350f" : "#b45309"}
         lightMode={light}
         spacing={12}
         amplitude={40}
@@ -43,8 +43,6 @@ export function HeroWaves() {
         fade={0.35}
         opacity={light ? 0.55 : 0.4}
         dpr={below ? 1 : 1.5}
-        mouseInteraction={false}
-        clickRipple={false}
       />
     </div>
   );
