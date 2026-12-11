@@ -81,7 +81,7 @@ export const projectImages: Partial<Record<ProjectRepo, string>> = {
   "Sport-slot": "/projects/Sport-slot-window.webp",
   "The-Fridge-Notebook": "/projects/The-Fridge-Notebook-window.webp",
   // Private projects: screenshots of a local copy with made-up demo data.
-  "my-everything-dashboard": "/projects/my-everything-dashboard-mac.webp",
+  "my-everything-dashboard": "/projects/my-everything-dashboard-mac2x.webp",
   subly: "/projects/subly-window.webp",
 };
 
