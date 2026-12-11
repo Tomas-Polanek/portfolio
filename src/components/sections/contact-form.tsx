@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { s } from "@/components/classes";
 import type { Dictionary } from "@/content/cs";
 import { CONTACT_LIMITS } from "@/lib/contact";
 import { sendContactMessage } from "@/lib/contact-action";
@@ -121,31 +120,31 @@ export function ContactForm({ t, locale }: { t: Dictionary["contact"]["form"]; l
     <form onSubmit={onSubmit} className="relative mt-6 grid gap-3">
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm">
-          <span className={s.muted}>{t.name}</span>
+          <span className="v2-muted">{t.name}</span>
           <input
             name="name"
             type="text"
             required
             maxLength={CONTACT_LIMITS.name}
             autoComplete="name"
-            className="bn-field"
+            className="v2-field"
           />
         </label>
         <label className="grid gap-1.5 text-sm">
-          <span className={s.muted}>{t.email}</span>
+          <span className="v2-muted">{t.email}</span>
           <input
             name="email"
             type="email"
             required
             maxLength={CONTACT_LIMITS.email}
             autoComplete="email"
-            className="bn-field"
+            className="v2-field"
           />
         </label>
       </div>
       <label className="grid gap-1.5 text-sm">
-        <span className={s.muted}>{t.message}</span>
-        <textarea name="message" rows={4} required maxLength={CONTACT_LIMITS.message} className="bn-field" />
+        <span className="v2-muted">{t.message}</span>
+        <textarea name="message" rows={4} required maxLength={CONTACT_LIMITS.message} className="v2-field" />
       </label>
       <input type="hidden" name="lang" value={locale} />
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
@@ -153,12 +152,12 @@ export function ContactForm({ t, locale }: { t: Dictionary["contact"]["form"]; l
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          className={`${s.btn} ${s.star} disabled:opacity-60`}
+          className={`v2-formBtn v2-star disabled:opacity-60`}
           disabled={status === "sending" || !token}
         >
           {status === "sending" ? t.sending : t.submit}
         </button>
-        <p role="status" className={`${s.muted} text-sm`}>
+        <p role="status" className={`v2-muted text-sm`}>
           {status === "sent" ? t.sent : status === "error" ? t.error : ""}
         </p>
       </div>

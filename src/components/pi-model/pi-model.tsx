@@ -67,12 +67,12 @@ export function PiModel({ label }: { label: string }) {
   }, []);
 
   return (
-    <div className="bs-pi3d" data-ready={ready || undefined}>
+    <div className="v2-pi3d" data-ready={ready || undefined}>
       <Pi5Sketch />
-      <div ref={hostRef} className="bs-pi3dCanvas" />
+      <div ref={hostRef} className="v2-pi3dCanvas" />
       <button
         type="button"
-        className="bs-pi3dBtn"
+        className="v2-pi3dBtn"
         aria-pressed={open}
         aria-label={label}
         onPointerEnter={(e) => {

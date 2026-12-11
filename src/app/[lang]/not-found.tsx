@@ -24,7 +24,7 @@ const CARDS = [
 export default async function NotFound() {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
   return (
-    <div className="bn-root v2-root">
+    <div className="v2-root">
       <main className="v2-404">
         <div className="v2-404Cards" aria-hidden="true">
           {CARDS.map((card, i) => (

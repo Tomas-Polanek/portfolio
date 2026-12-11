@@ -1,4 +1,3 @@
-import { bs } from "@/components/classes";
 
 /*
  * Blueprint-style top view of a Raspberry Pi 5 (85 × 56 mm, 1 unit = 1 mm). Positions are
@@ -34,7 +33,7 @@ function Label({
     <text
       x={x}
       y={y}
-      className={bs.piLabel}
+      className="v2-piLabel"
       transform={rotate ? `rotate(-90 ${x} ${y})` : undefined}
     >
       {children}
@@ -44,25 +43,25 @@ function Label({
 
 export function Pi5Sketch() {
   return (
-    <div className={bs.pi} aria-hidden="true">
-      <div className={bs.piStage}>
-        <span className={bs.piShadow} />
+    <div className="v2-pi" aria-hidden="true">
+      <div className="v2-piStage">
+        <span className="v2-piShadow" />
         {/* Board edge, offset below the top layer for thickness */}
-        <svg viewBox={viewBox} className={bs.piBase}>
+        <svg viewBox={viewBox} className="v2-piBase">
           <path d={board} />
         </svg>
-        <svg viewBox={viewBox} className={bs.piTop}>
+        <svg viewBox={viewBox} className="v2-piTop">
           <defs>
-            <linearGradient id="bs-pi-grad" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id="v2-pi-grad" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#e8c48a" />
               <stop offset="1" stopColor="#d97706" />
             </linearGradient>
           </defs>
-          <path d={board} className={bs.piBoard} />
+          <path d={board} className="v2-piBoard" />
 
           {holes.map(([cx, cy]) => (
             <g key={`${cx}-${cy}`}>
-              <circle cx={cx} cy={cy} r={2.8} className={bs.piFaint} />
+              <circle cx={cx} cy={cy} r={2.8} className="v2-piFaint" />
               <circle cx={cx} cy={cy} r={1.35} />
             </g>
           ))}
@@ -76,7 +75,7 @@ export function Pi5Sketch() {
               y={pin.y - 0.45}
               width={0.9}
               height={0.9}
-              className={bs.piFill}
+              className="v2-piFill"
             />
           ))}
           <Label x={7} y={9.6}>
@@ -128,7 +127,7 @@ export function Pi5Sketch() {
                 width={16}
                 height={3.6}
                 rx={0.3}
-                className={bs.piFaint}
+                className="v2-piFaint"
               />
               <rect
                 x={70}
@@ -136,7 +135,7 @@ export function Pi5Sketch() {
                 width={16}
                 height={3.6}
                 rx={0.3}
-                className={bs.piFaint}
+                className="v2-piFaint"
               />
               <Label x={67.4} y={y + h - 0.6}>
                 {label}
@@ -150,9 +149,9 @@ export function Pi5Sketch() {
             width={16}
             height={10}
             rx={0.4}
-            className={bs.piFaint}
+            className="v2-piFaint"
           />
-          <path d="M86 42.5h-2.5v4H86" className={bs.piFaint} />
+          <path d="M86 42.5h-2.5v4H86" className="v2-piFaint" />
           <Label x={71} y={45.6}>
             ETH
           </Label>
@@ -180,7 +179,7 @@ export function Pi5Sketch() {
                 y1={42.5}
                 x2={x + 1.1}
                 y2={51.5}
-                className={bs.piFaint}
+                className="v2-piFaint"
               />
             </g>
           ))}
@@ -195,9 +194,9 @@ export function Pi5Sketch() {
             width={3.4}
             height={17}
             rx={0.3}
-            className={bs.piAccent}
+            className="v2-piAccent"
           />
-          <line x1={2.9} y1={18.2} x2={2.9} y2={32.8} className={bs.piFaint} />
+          <line x1={2.9} y1={18.2} x2={2.9} y2={32.8} className="v2-piFaint" />
           <Label x={7.6} y={31.5} rotate>
             PCIe
           </Label>

@@ -1,4 +1,4 @@
-/** Glyphs for the top-left corner of a project card (drawn in src/components/icons.tsx). */
+/** Glyphs for the top-left corner of a project card (drawn in src/components/ui/icons.tsx). */
 export const projectIcons = ["pdf", "calendar", "fridge", "moon", "map", "qr", "game", "code"] as const;
 
 export type ProjectIcon = (typeof projectIcons)[number];

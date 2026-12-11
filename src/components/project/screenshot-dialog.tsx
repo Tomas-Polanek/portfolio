@@ -57,24 +57,24 @@ export function ScreenshotDialog({
       </button>
       <dialog
         ref={dialogRef}
-        className="bn-shot"
+        className="v2-lightbox"
         aria-labelledby={titleId}
         onClick={(e) => {
           if (e.target === e.currentTarget) e.currentTarget.close();
         }}
       >
-        <div className="bn-shotInner">
-          <div className="bn-shotImage">
+        <div className="v2-lightboxInner">
+          <div className="v2-lightboxImage">
             <Image src={image} alt={alt} fill quality={90} sizes="(min-width: 1180px) 1100px, 94vw" />
           </div>
-          <div className="bn-shotText">
+          <div className="v2-lightboxText">
             <h3 id={titleId} className="text-lg font-semibold tracking-tight">
               {title}
             </h3>
-            <p className="bn-muted mt-1.5 text-[0.93rem] leading-relaxed">{description}</p>
+            <p className="v2-muted mt-1.5 text-[0.93rem] leading-relaxed">{description}</p>
           </div>
           <form method="dialog">
-            <button type="submit" className="bn-iconBtn bn-shotClose" aria-label={closeLabel}>
+            <button type="submit" className="v2-iconBtn v2-lightboxClose" aria-label={closeLabel}>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                 <path
                   d="M6 6l12 12M18 6L6 18"

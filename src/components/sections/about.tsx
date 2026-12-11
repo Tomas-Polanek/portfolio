@@ -3,11 +3,11 @@ import type { Locale } from "@/lib/locales";
 import { SectionTitle } from "@/components/ui/section-title";
 import { SkillsLoop } from "@/components/sections/skills-loop";
 
-/** Words fade in one by one on their own scroll timeline (.bn-reveal in tiles.css). */
+/** Words fade in one by one on their own scroll timeline (.v2-reveal in tiles.css). */
 function revealWords(text: string) {
   return text
     .split(/(\s+)/)
-    .map((w, i) => (/\s/.test(w) || !w ? w : <span key={i} className="bn-reveal">{w}</span>));
+    .map((w, i) => (/\s/.test(w) || !w ? w : <span key={i} className="v2-reveal">{w}</span>));
 }
 
 function emphasize(text: string) {

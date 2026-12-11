@@ -4,9 +4,9 @@ import { site } from "@/content/site";
 import type { Locale } from "@/lib/locales";
 import { CopyEmail } from "@/components/ui/copy-email";
 
-/** Words that brighten as they scroll in (.bn-reveal in tiles.css). */
+/** Words that brighten as they scroll in (.v2-reveal in tiles.css). */
 const reveal = (text: string) =>
-  text.split(/(\s+)/).map((w, i) => (/\s/.test(w) || !w ? w : <span key={i} className="bn-reveal">{w}</span>));
+  text.split(/(\s+)/).map((w, i) => (/\s/.test(w) || !w ? w : <span key={i} className="v2-reveal">{w}</span>));
 
 /** Two columns: a pitch with who and where on the left, a large heading and a bare-line form on the right. */
 export function Contact({ t, locale }: { t: Dictionary["contact"]; locale: Locale }) {

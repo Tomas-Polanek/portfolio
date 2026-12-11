@@ -715,12 +715,12 @@
   white-space: nowrap;
 }
 /* The pill logo loop inside the skills card sits a little lower. */
-.v2-card .bn-logoLoop {
+.v2-card .v2-logoLoop {
   margin-top: 2rem;
 }
 
 /* ---------- Homelab 3D model ---------- */
-.v2-card .bs-pi3d {
+.v2-card .v2-pi3d {
   flex: none;
   height: clamp(18rem, 42vw, 28rem);
   min-height: 0;
@@ -869,7 +869,7 @@
   color: var(--faint);
 }
 
-.v2-form .bn-field {
+.v2-form .v2-field {
   padding: 0.5rem 0 0.7rem;
   border: 0;
   border-bottom: 1px solid var(--line-strong);
@@ -879,23 +879,23 @@
   transition: border-color 0.2s ease;
 }
 
-.v2-form .bn-field:focus-visible {
+.v2-form .v2-field:focus-visible {
   outline: none;
   border-color: var(--fg);
 }
 
-.v2-form .bn-btn {
+.v2-form .v2-formBtn {
   padding: 0.8rem 1.6rem;
   border-color: var(--fg);
   background: var(--fg);
   color: var(--page);
 }
 
-.v2-form .bn-btn:hover {
+.v2-form .v2-formBtn:hover {
   box-shadow: none;
 }
 
-.v2-form .bn-star::before {
+.v2-form .v2-star::before {
   display: none;
 }
 
@@ -982,13 +982,9 @@
 
 /* ---------- Shared pieces (contact form, screenshot dialog, Pi sketch) ---------- */
 
-.bn-muted {
-  color: var(--muted);
-}
-
 /* Buttons */
-.bn-btn,
-.bn-iconBtn {
+.v2-formBtn,
+.v2-iconBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1003,7 +999,7 @@
 }
 
 /* Text button in the icon-well style: brand tint over the raised tile colour, hairline border. */
-.bn-btn {
+.v2-formBtn {
   border: 1px solid var(--line-strong);
   background:
     linear-gradient(135deg, rgb(30 64 175 / 0.16), rgb(37 99 235 / 0.16)),
@@ -1012,7 +1008,7 @@
   padding: 0.7rem 1.25rem;
 }
 
-.bn-btn:hover {
+.v2-formBtn:hover {
   transform: translateY(-1px);
   background:
     linear-gradient(135deg, rgb(30 64 175 / 0.26), rgb(37 99 235 / 0.26)),
@@ -1020,12 +1016,12 @@
   box-shadow: 0 0 0 4px rgb(37 99 235 / 0.2);
 }
 
-.bn-iconBtn:hover,
-a.bn-chip:hover {
+.v2-iconBtn:hover,
+a.v2-chip:hover {
   background: var(--chip-hover);
 }
 
-.bn-iconBtn {
+.v2-iconBtn {
   width: 2.5rem;
   height: 2.5rem;
   border: 1px solid var(--line-strong);
@@ -1036,7 +1032,7 @@ a.bn-chip:hover {
 }
 
 /* Screenshot dialog */
-.bn-shot {
+.v2-lightbox {
   width: min(94vw, 1100px);
   max-width: none;
   max-height: 92dvh;
@@ -1050,30 +1046,30 @@ a.bn-chip:hover {
   overflow: hidden;
 }
 
-.bn-shot::backdrop {
+.v2-lightbox::backdrop {
   background: rgb(5 5 12 / 0.7);
   backdrop-filter: blur(6px);
 }
 
-.bn-shot[open] {
-  animation: bn-shot-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+.v2-lightbox[open] {
+  animation: v2-lightbox-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@keyframes bn-shot-in {
+@keyframes v2-lightbox-in {
   from {
     opacity: 0;
     transform: translateY(12px) scale(0.98);
   }
 }
 
-.bn-shotInner {
+.v2-lightboxInner {
   position: relative;
   display: flex;
   flex-direction: column;
   max-height: 92dvh;
 }
 
-.bn-shotImage {
+.v2-lightboxImage {
   position: relative;
   flex: 0 1 auto;
   aspect-ratio: 16 / 10;
@@ -1082,16 +1078,16 @@ a.bn-chip:hover {
   border-bottom: 1px solid var(--line);
 }
 
-.bn-shotImage img {
+.v2-lightboxImage img {
   object-fit: contain;
 }
 
-.bn-shotText {
+.v2-lightboxText {
   padding: 1.1rem 1.4rem 1.3rem;
   overflow-y: auto;
 }
 
-.bn-shotClose {
+.v2-lightboxClose {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
@@ -1102,7 +1098,7 @@ a.bn-chip:hover {
    Homelab
 
 /* Contact form fields: hairline border, faint tint that follows the theme. */
-.bn-field {
+.v2-field {
   width: 100%;
   border: 1px solid var(--line-strong);
   border-radius: 12px;
@@ -1114,7 +1110,7 @@ a.bn-chip:hover {
   resize: vertical;
   outline: none;
 }
-.bn-field:focus-visible {
+.v2-field:focus-visible {
   border-color: var(--brand-a);
 }
 
@@ -1123,14 +1119,14 @@ a.bn-chip:hover {
 /* Scroll Reveal (About): each word goes from dim to full as it scrolls in. Words already in view on
    load sit past the range, so they render fully. No support → plain text. */
 @supports (animation-timeline: view()) {
-  .bn-reveal {
-    animation: bn-reveal linear both;
+  .v2-reveal {
+    animation: v2-reveal linear both;
     animation-timeline: view();
     animation-range: cover 0% cover 35%;
   }
 }
 
-@keyframes bn-reveal {
+@keyframes v2-reveal {
   from {
     opacity: 0.15;
   }
@@ -1138,39 +1134,39 @@ a.bn-chip:hover {
 
 
 /* Star Border (contact submit, Live link): a short brand arc runs around the border. */
-@property --bn-star {
+@property --v2-star {
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
 }
 
-.bn-star {
+.v2-star {
   position: relative;
 }
 
-.bn-star::before {
+.v2-star::before {
   content: "";
   position: absolute;
   inset: -1px;
   padding: 1px;
   border-radius: inherit;
-  background: conic-gradient(from var(--bn-star), transparent 0 70%, var(--brand-b) 85%, var(--brand-a) 95%, transparent);
+  background: conic-gradient(from var(--v2-star), transparent 0 70%, var(--brand-b) 85%, var(--brand-a) 95%, transparent);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: bn-star 4s linear infinite;
+  animation: v2-star 4s linear infinite;
   pointer-events: none;
 }
 
-@keyframes bn-star {
+@keyframes v2-star {
   to {
-    --bn-star: 360deg;
+    --v2-star: 360deg;
   }
 }
 
-.bs-pi {
+.v2-pi {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1179,7 +1175,7 @@ a.bn-chip:hover {
   perspective: 900px;
 }
 
-.bs-piStage {
+.v2-piStage {
   position: relative;
   width: min(88%, 250px);
   aspect-ratio: 92 / 62;
@@ -1188,8 +1184,8 @@ a.bn-chip:hover {
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.bs-piStage > svg,
-.bs-piShadow {
+.v2-piStage > svg,
+.v2-piShadow {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1197,55 +1193,55 @@ a.bn-chip:hover {
   overflow: visible;
 }
 
-.bs-piShadow {
+.v2-piShadow {
   border-radius: 12px;
   background: rgb(0 0 0 / 0.55);
   filter: blur(14px);
   transform: translateZ(-24px);
 }
 
-.bs-piBase {
+.v2-piBase {
   transform: translateZ(-4px);
 }
 
-.bs-piBase path {
+.v2-piBase path {
   fill: var(--line-strong);
   stroke: var(--line-strong);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 
-.bs-piTop {
+.v2-piTop {
   color: color-mix(in srgb, var(--fg) 72%, transparent);
 }
 
-.bs-piTop :is(rect, circle, path, line) {
+.v2-piTop :is(rect, circle, path, line) {
   fill: none;
   stroke: currentColor;
   stroke-width: 0.8;
   vector-effect: non-scaling-stroke;
 }
 
-.bs-piTop .bs-piBoard {
+.v2-piTop .v2-piBoard {
   fill: var(--tile-2);
-  stroke: url(#bs-pi-grad);
+  stroke: url(#v2-pi-grad);
   stroke-width: 1.3;
 }
 
-.bs-piTop .bs-piFaint {
+.v2-piTop .v2-piFaint {
   opacity: 0.5;
 }
 
-.bs-piTop .bs-piFill {
+.v2-piTop .v2-piFill {
   fill: currentColor;
   stroke: none;
 }
 
-.bs-piTop .bs-piAccent {
-  stroke: url(#bs-pi-grad);
+.v2-piTop .v2-piAccent {
+  stroke: url(#v2-pi-grad);
 }
 
-.bs-piLabel {
+.v2-piLabel {
   fill: var(--faint);
   font-family: var(--font-geist-mono);
   font-size: 2.1px;
@@ -1254,7 +1250,7 @@ a.bn-chip:hover {
 
 /* ---------- Homelab teaser: interactive wireframe model (three.js, lazy) ---------- */
 
-.bs-pi3d {
+.v2-pi3d {
   position: relative;
   z-index: 1;
   flex: 1.4 1 0;
@@ -1263,7 +1259,7 @@ a.bn-chip:hover {
   margin-top: -0.25rem;
 }
 
-.bs-pi3d > .bs-pi {
+.v2-pi3d > .v2-pi {
   position: absolute;
   inset: 0;
   height: auto;
@@ -1271,32 +1267,32 @@ a.bn-chip:hover {
   transition: opacity 0.5s ease;
 }
 
-.bs-pi3dCanvas {
+.v2-pi3dCanvas {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-.bs-pi3dCanvas {
+.v2-pi3dCanvas {
   opacity: 0;
   transition: opacity 0.5s ease;
 }
 
-.bs-pi3dCanvas > canvas {
+.v2-pi3dCanvas > canvas {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.bs-pi3d[data-ready] > .bs-pi {
+.v2-pi3d[data-ready] > .v2-pi {
   opacity: 0;
 }
 
-.bs-pi3d[data-ready] > .bs-pi3dCanvas {
+.v2-pi3d[data-ready] > .v2-pi3dCanvas {
   opacity: 1;
 }
 
-.bs-pi3dBtn {
+.v2-pi3dBtn {
   position: absolute;
   inset: 0;
   border-radius: 0.75rem;
