@@ -8,7 +8,16 @@ import { REDUCED_MOTION_QUERY } from "@/lib/media";
  * random grey pixels stretched over the viewport and redrawn every few frames. Still with reduced
  * motion, paused while the tab is hidden.
  */
-export function Noise({ alpha = 18, refresh = 3 }: { alpha?: number; refresh?: number }) {
+export function Noise({
+  alpha = 18,
+  refresh = 3,
+  tint = [1, 1, 1],
+}: {
+  alpha?: number;
+  refresh?: number;
+  /** Multiplier per channel (r, g, b), e.g. green for the no-signal TV look. */
+  tint?: readonly [number, number, number];
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -19,10 +28,13 @@ export function Noise({ alpha = 18, refresh = 3 }: { alpha?: number; refresh?: n
     canvas.width = canvas.height = size;
     const image = ctx.createImageData(size, size);
     const data = image.data;
+    const [r, g, b] = tint;
     const draw = () => {
       for (let i = 0; i < data.length; i += 4) {
         const v = Math.random() * 255;
-        data[i] = data[i + 1] = data[i + 2] = v;
+        data[i] = v * r;
+        data[i + 1] = v * g;
+        data[i + 2] = v * b;
         data[i + 3] = alpha;
       }
       ctx.putImageData(image, 0, 0);
@@ -37,7 +49,7 @@ export function Noise({ alpha = 18, refresh = 3 }: { alpha?: number; refresh?: n
     };
     id = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(id);
-  }, [alpha, refresh]);
+  }, [alpha, refresh, tint]);
 
   return <canvas ref={ref} className="v2-noise" aria-hidden="true" />;
 }

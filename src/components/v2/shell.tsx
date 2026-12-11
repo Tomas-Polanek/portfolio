@@ -8,6 +8,8 @@ import { Nav } from "./nav";
 import { Noise } from "./noise";
 
 const END_ID = "page-end";
+// Site history: greenish grain like a TV with no signal.
+const TV_GREEN = [0.55, 1, 0.6] as const;
 
 /**
  * Frame, nav and footer around every v2 page. The nav always lists the home page's sections; on a
@@ -40,7 +42,7 @@ export function Shell({
       <div className="v2-frame" aria-hidden="true" />
       {!path && <HeroWaves />}
       {!path && <CursorSplash />}
-      {path && <Noise />}
+      {path && (path === "/history" ? <Noise alpha={26} tint={TV_GREEN} /> : <Noise />)}
       <Nav
         items={nav}
         label={t.nav.sections}
