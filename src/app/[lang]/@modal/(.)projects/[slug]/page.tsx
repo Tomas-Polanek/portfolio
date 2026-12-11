@@ -1,5 +1,5 @@
-import { loadProject, ProjectBody, ProjectLinks } from "@/components/v2/project-detail";
-import { ProjectModal } from "@/components/v2/project-modal";
+import { loadProject, ProjectBody, ProjectLinks } from "@/components/project/project-detail";
+import { ProjectModal } from "@/components/project/project-modal";
 import { projects as listed } from "@/content/projects";
 import { projectSlug } from "@/lib/projects";
 

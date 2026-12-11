@@ -1,6 +1,6 @@
-import { BriefcaseIcon, CapIcon } from "@/components/icons";
+import { BriefcaseIcon, CapIcon } from "@/components/ui/icons";
 import type { Dictionary } from "@/content/cs";
-import { SectionTitle } from "./section-title";
+import { SectionTitle } from "@/components/ui/section-title";
 
 type Entry = { period: string; title: string; place: string; status?: string; kind: "school" | "work" };
 

@@ -1,7 +1,7 @@
 import type { Dictionary } from "@/content/cs";
 import type { Locale } from "@/lib/locales";
-import { SectionTitle } from "./section-title";
-import { SkillsLoop } from "./skills-loop";
+import { SectionTitle } from "@/components/ui/section-title";
+import { SkillsLoop } from "@/components/sections/skills-loop";
 
 /** Words fade in one by one on their own scroll timeline (.bn-reveal in tiles.css). */
 function revealWords(text: string) {

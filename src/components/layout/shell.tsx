@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import type { Dictionary } from "@/content/cs";
 import type { Locale } from "@/lib/locales";
-import { Footer } from "./footer";
-import { CursorSplash } from "./cursor-splash";
-import { HeroWaves } from "./hero-waves";
-import { Nav } from "./nav";
-import { Noise } from "./noise";
+import { Footer } from "@/components/layout/footer";
+import { CursorSplash } from "@/components/ui/cursor-splash";
+import { HeroWaves } from "@/components/ui/hero-waves";
+import { Nav } from "@/components/layout/nav";
+import { Noise } from "@/components/ui/noise";
 
 const END_ID = "page-end";
 // Site history: greenish grain like a TV with no signal.

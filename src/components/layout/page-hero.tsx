@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { BlurTitle } from "./blur-title";
+import { BlurTitle } from "@/components/ui/blur-title";
 
 /** Top of a subpage: back link, big title that blurs in (last word in mono), lead line, extra content. */
 export function PageHero({

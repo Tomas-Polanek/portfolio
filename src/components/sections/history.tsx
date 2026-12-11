@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ExternalIcon, GitHubIcon } from "@/components/icons";
+import { ExternalIcon, GitHubIcon } from "@/components/ui/icons";
 import type { Dictionary } from "@/content/cs";
 import { site } from "@/content/site";
 

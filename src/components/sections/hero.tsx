@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { CountUp } from "@/components/count-up";
+import { CountUp } from "@/components/ui/count-up";
 import type { Dictionary } from "@/content/cs";
 import { site } from "@/content/site";
 import { countTexts } from "@/lib/count-texts";

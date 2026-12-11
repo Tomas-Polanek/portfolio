@@ -1,4 +1,4 @@
-import { BlurTitle } from "./blur-title";
+import { BlurTitle } from "@/components/ui/blur-title";
 
 /** Section heading: a large title that blurs in; last word in mono. */
 export function SectionTitle({ title, id }: { title: string; id: string }) {

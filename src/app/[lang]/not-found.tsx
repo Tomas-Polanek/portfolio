@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { HomelabGlyph, ProjectGlyph } from "@/components/icons";
+import { HomelabGlyph, ProjectGlyph } from "@/components/ui/icons";
 import { getDictionary, getLocale } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {

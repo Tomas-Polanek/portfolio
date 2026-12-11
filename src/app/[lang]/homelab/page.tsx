@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { HomelabDeep } from "@/components/v2/homelab";
-import { PageHero } from "@/components/v2/page-hero";
-import { Shell } from "@/components/v2/shell";
+import { HomelabDeep } from "@/components/sections/homelab";
+import { PageHero } from "@/components/layout/page-hero";
+import { Shell } from "@/components/layout/shell";
 import { site } from "@/content/site";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { locales } from "@/lib/locales";

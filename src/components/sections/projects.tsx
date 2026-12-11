@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalIcon, ForkIcon, GitHubIcon, LockIcon, ProjectGlyph } from "@/components/icons";
-import { ScreenshotDialog } from "@/components/projects/screenshot-dialog";
+import { ExternalIcon, ForkIcon, GitHubIcon, LockIcon, ProjectGlyph } from "@/components/ui/icons";
+import { ScreenshotDialog } from "@/components/project/screenshot-dialog";
 import type { Dictionary } from "@/content/cs";
 import { site } from "@/content/site";
 import { formatMonthYear } from "@/lib/dates";
 import type { RepoInfo } from "@/lib/github";
 import type { Locale } from "@/lib/locales";
 import { type Project, projectSlug } from "@/lib/projects";
-import { SectionTitle } from "./section-title";
+import { SectionTitle } from "@/components/ui/section-title";
 
 /** Project grid: screenshot (or glyph) on top, text below, links and repo stats at the bottom. */
 export function Projects({

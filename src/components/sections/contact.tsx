@@ -1,8 +1,8 @@
-import { ContactForm } from "@/components/contact-form";
+import { ContactForm } from "@/components/sections/contact-form";
 import type { Dictionary } from "@/content/cs";
 import { site } from "@/content/site";
 import type { Locale } from "@/lib/locales";
-import { CopyEmail } from "./copy-email";
+import { CopyEmail } from "@/components/ui/copy-email";
 
 /** Words that brighten as they scroll in (.bn-reveal in tiles.css). */
 const reveal = (text: string) =>

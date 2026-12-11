@@ -1,10 +1,10 @@
-import { CtaCard } from "./cta-card";
-import { CheckIcon, HomelabGlyph } from "@/components/icons";
+import { CtaCard } from "@/components/ui/cta-card";
+import { CheckIcon, HomelabGlyph } from "@/components/ui/icons";
 import { PiModel } from "@/components/pi-model/pi-model";
 import type { Dictionary } from "@/content/cs";
 import { site } from "@/content/site";
 import type { Locale } from "@/lib/locales";
-import { SectionTitle } from "./section-title";
+import { SectionTitle } from "@/components/ui/section-title";
 
 export function Homelab({
   t,

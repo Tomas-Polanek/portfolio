@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { History } from "@/components/v2/history";
-import { PageHero } from "@/components/v2/page-hero";
-import { Shell } from "@/components/v2/shell";
+import { History } from "@/components/sections/history";
+import { PageHero } from "@/components/layout/page-hero";
+import { Shell } from "@/components/layout/shell";
 import { site } from "@/content/site";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { locales } from "@/lib/locales";

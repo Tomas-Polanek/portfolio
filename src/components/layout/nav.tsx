@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CloseIcon, MenuIcon } from "@/components/icons";
-import { LanguageSwitch } from "@/components/language-switch";
-import { type NavItem, useScrollspy } from "@/components/panel/use-scrollspy";
+import { CloseIcon, MenuIcon } from "@/components/ui/icons";
+import { LanguageSwitch } from "@/components/layout/language-switch";
+import { type NavItem, useScrollspy } from "@/lib/use-scrollspy";
 import { site } from "@/content/site";
 import type { Locale } from "@/lib/locales";
 

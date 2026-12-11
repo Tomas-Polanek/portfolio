@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/v2/page-hero";
-import { loadProject, ProjectBody, ProjectLinks } from "@/components/v2/project-detail";
-import { Shell } from "@/components/v2/shell";
+import { PageHero } from "@/components/layout/page-hero";
+import { loadProject, ProjectBody, ProjectLinks } from "@/components/project/project-detail";
+import { Shell } from "@/components/layout/shell";
 import { projects as listed } from "@/content/projects";
 import { site } from "@/content/site";
 import { locales } from "@/lib/locales";

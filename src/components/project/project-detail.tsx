@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
-import { ExternalIcon, ForkIcon, GitHubIcon, LockIcon, ProjectGlyph } from "@/components/icons";
+import { ExternalIcon, ForkIcon, GitHubIcon, LockIcon, ProjectGlyph } from "@/components/ui/icons";
 import type { Dictionary } from "@/content/cs";
 import { formatMonthYear } from "@/lib/dates";
 import { getRepoInfo, type RepoInfo } from "@/lib/github";
