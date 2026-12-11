@@ -5,6 +5,7 @@ import { Footer } from "./footer";
 import { CursorSplash } from "./cursor-splash";
 import { HeroWaves } from "./hero-waves";
 import { Nav } from "./nav";
+import { Noise } from "./noise";
 
 const END_ID = "page-end";
 
@@ -39,6 +40,7 @@ export function Shell({
       <div className="v2-frame" aria-hidden="true" />
       {!path && <HeroWaves />}
       {!path && <CursorSplash />}
+      {path && <Noise />}
       <Nav
         items={nav}
         label={t.nav.sections}
