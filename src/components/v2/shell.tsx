@@ -35,6 +35,7 @@ export function Shell({
   return (
     <div className="bn-root v2-root" id="top">
       <div className="v2-frame" aria-hidden="true" />
+      {!path && <div className="v2-lines" aria-hidden="true" />}
       <Nav
         items={nav}
         label={t.nav.sections}
