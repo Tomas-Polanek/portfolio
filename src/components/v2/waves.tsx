@@ -255,7 +255,6 @@ export type WavesProps = {
   intro?: boolean;
   fade?: number;
   opacity?: number;
-  lightMode?: boolean;
   paused?: boolean;
   dpr?: number;
   className?: string;
@@ -284,7 +283,6 @@ export function Waves({
   intro = true,
   fade = 0,
   opacity = 1,
-  lightMode = false,
   paused = false,
   dpr,
   className = "",
@@ -314,7 +312,6 @@ export function Waves({
     intro,
     fade: clamp(fade, 0, 1),
     opacity: clamp(opacity, 0, 1),
-    lightMode,
     paused,
     dpr,
   };
@@ -366,12 +363,6 @@ export function Waves({
       }
       colors.set(value, rgb);
       return rgb;
-    };
-    const ink = (rgb: RGB): RGB => {
-      const linear = rgb.map((v) => Math.pow(v, 2.2));
-      const tone = 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
-      const depth = Math.min(1, 0.045 / Math.max(tone, 0.0001));
-      return linear.map((v) => Math.pow(v * depth, 1 / 2.2)) as RGB;
     };
 
     const view = { width: 1, height: 1, ratio: 1 };
@@ -562,7 +553,7 @@ export function Waves({
       const reveal = s.intro && !reduce ? (1 - Math.pow(1 - clamp(progress / 0.7, 0, 1), 3)) * reachU * 1.3 : 1e6;
       const swell = s.intro && !reduce ? smootherstep((progress - 0.1) / 0.9) : 1;
       const base = parse(s.lineColor);
-      const tone = s.lightMode ? ink(base) : base;
+      const tone = base;
       const accent = s.accentColor ? parse(s.accentColor) : tone;
       const flowTime = state.flow + s.variation * 37.1;
 

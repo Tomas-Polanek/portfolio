@@ -19,7 +19,6 @@ export function CursorSplash() {
   return (
     <SplashCursor
       colors={["#2563eb", "#1d4ed8"]}
-      theme="dark"
       rainbow={false}
       intensity={0.35}
       size={0.5}
