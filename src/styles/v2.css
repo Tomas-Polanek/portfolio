@@ -25,6 +25,10 @@
   --v2-radius: 1.125rem;
   --v2-r-sm: 0.75rem;
 }
+/* Light: cards are warm paper lifted off the sand page. */
+[data-theme="light"] .v2-root {
+  --v2-card: var(--tile-2);
+}
 
 /* Rounded frame around the viewport: a ring of page colour drawn over the scrolling content. */
 .v2-frame {
@@ -764,6 +768,10 @@
   color: color-mix(in srgb, var(--fg) 50%, transparent);
   -webkit-text-stroke: 2px var(--fg);
   white-space: nowrap;
+}
+/* Light: grey fill looks muddy on sand, so the letters fill with a wash of the dune amber. */
+[data-theme="light"] .v2-footName {
+  color: rgb(180 83 9 / 0.22);
 }
 
 /* The pill logo loop inside the skills card sits a little lower. */
