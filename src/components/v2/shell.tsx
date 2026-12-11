@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Dictionary } from "@/content/cs";
 import type { Locale } from "@/lib/locales";
 import { Footer } from "./footer";
+import { CursorSplash } from "./cursor-splash";
 import { HeroWaves } from "./hero-waves";
 import { Nav } from "./nav";
 
@@ -37,6 +38,7 @@ export function Shell({
     <div className="bn-root v2-root" id="top">
       <div className="v2-frame" aria-hidden="true" />
       {!path && <HeroWaves />}
+      {!path && <CursorSplash />}
       <Nav
         items={nav}
         label={t.nav.sections}

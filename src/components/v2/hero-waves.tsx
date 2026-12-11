@@ -43,6 +43,8 @@ export function HeroWaves() {
         fade={0.35}
         opacity={light ? 0.55 : 0.4}
         dpr={below ? 1 : 1.5}
+        mouseInteraction={false}
+        clickRipple={false}
       />
     </div>
   );
