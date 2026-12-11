@@ -1350,3 +1350,50 @@ a.bn-chip:hover {
   pointer-events: none;
   image-rendering: pixelated;
 }
+
+/* Project popup (intercepted /projects/[slug]); the page underneath does not scroll while it is open. */
+html:has(.v2-projectModal[open]) {
+  overflow: hidden;
+}
+
+.v2-projectModal {
+  width: min(94vw, 1100px);
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 1.25rem;
+  background: var(--page);
+  color: var(--fg);
+  overscroll-behavior: contain;
+}
+
+.v2-projectModal::backdrop {
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.v2-projectModalInner {
+  position: relative;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.v2-projectModalClose {
+  position: absolute;
+  top: clamp(1rem, 3vw, 2rem);
+  right: clamp(1rem, 3vw, 2rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v2-projectModal[open] {
+    animation: v2-modalIn 0.25s ease-out;
+  }
+}
+
+@keyframes v2-modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

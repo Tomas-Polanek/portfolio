@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ExternalIcon, ForkIcon, GitHubIcon, LockIcon, ProjectGlyph } from "@/components/icons";
 import { ScreenshotDialog } from "@/components/projects/screenshot-dialog";
 import type { Dictionary } from "@/content/cs";
@@ -57,9 +58,9 @@ export function Projects({
               </div>
               <article className="flex flex-1 flex-col p-6 sm:p-7">
                 <h3 className="text-xl font-semibold tracking-tight">
-                  <a href={`/${locale}/projects/${projectSlug(project)}`} className="v2-projectLink">
+                  <Link href={`/${locale}/projects/${projectSlug(project)}`} className="v2-projectLink">
                     {project.title}
-                  </a>
+                  </Link>
                 </h3>
                 {project.team && <p className="v2-faint mt-1 text-xs">{t.teamProject}</p>}
                 {info?.forkOf && (
@@ -77,9 +78,9 @@ export function Projects({
                 </ul>
                 <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 pt-6">
                   <div className="relative z-10 flex flex-wrap gap-2">
-                    <a href={`/${locale}/projects/${projectSlug(project)}`} className="v2-btn v2-btnSm v2-btnSolid">
+                    <Link href={`/${locale}/projects/${projectSlug(project)}`} className="v2-btn v2-btnSm v2-btnSolid">
                       {t.detail} <span aria-hidden="true">→</span>
-                    </a>
+                    </Link>
                     {!project.private && (
                       <a href={codeUrl} target="_blank" rel="noopener noreferrer" className="v2-btn v2-btnSm">
                         <GitHubIcon width={14} height={14} /> {t.code}

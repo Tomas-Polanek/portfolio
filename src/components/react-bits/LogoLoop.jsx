@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './LogoLoop.css';
 
@@ -1017,7 +1018,8 @@ export const LogoLoop = memo(
                     style={item.hoverColor ? { '--logoloop-item-color': item.hoverColor } : undefined}
                   >
                     {item.href ? (
-                      <a
+                      // next/link for site pages, so a project link opens the project popup.
+                      <Link
                         className="logoloop__content"
                         href={item.href}
                         aria-label={name || 'logo link'}
@@ -1026,7 +1028,7 @@ export const LogoLoop = memo(
                         tabIndex={isPrimary ? undefined : -1}
                       >
                         {inner}
-                      </a>
+                      </Link>
                     ) : (
                       <div className="logoloop__content">{inner}</div>
                     )}

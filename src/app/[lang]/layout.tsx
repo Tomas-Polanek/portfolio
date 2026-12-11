@@ -64,7 +64,7 @@ export const viewport: Viewport = {
   themeColor: "#050506",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
+export default async function RootLayout({ children, modal }: LayoutProps<"/[lang]">) {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
   return (
     <html
@@ -83,6 +83,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       <body className="font-sans">
         <ThemeSync />
         {children}
+        {modal}
         {/* Cookieless page-view counter; the homelab dashboard reads it through the GoatCounter API. */}
         <Script data-goatcounter="https://tpolanek.goatcounter.com/count" src="https://gc.zgo.at/count.js" strategy="afterInteractive" />
       </body>
