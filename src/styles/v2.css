@@ -22,8 +22,8 @@
 .v2-root {
   --v2-gap: clamp(0.5rem, 1.2vw, 0.9rem);
   --v2-card: color-mix(in srgb, var(--fg) 3%, var(--page));
-  --v2-radius: 0.5rem;
-  --v2-r-sm: 0.25rem;
+  --v2-radius: 1.125rem;
+  --v2-r-sm: 0.75rem;
 }
 
 /* Rounded frame around the viewport: a ring of page colour drawn over the scrolling content. */

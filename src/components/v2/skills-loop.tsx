@@ -30,8 +30,9 @@ export function SkillsLoop({ title }: { title: string }) {
       <LogoLoop
         logos={logos}
         speed={60}
-        logoHeight={34}
-        gap={56}
+        logoHeight={46}
+        gap={64}
+        fadeOutWidth={0.05}
         hoverSpeed={0}
         scaleOnHover
         labels="below"
