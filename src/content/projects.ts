@@ -82,3 +82,11 @@ export const projectImages: Partial<Record<ProjectRepo, string>> = {
   "my-everything-dashboard": "/projects/my-everything-dashboard.webp",
   subly: "/projects/subly.webp",
 };
+
+/** More screenshots shown as a gallery under the main one on the project's page. */
+export const projectGallery: Partial<Record<ProjectRepo, readonly string[]>> = {
+  "my-everything-dashboard": [
+    "/projects/my-everything-dashboard-homelab.webp",
+    "/projects/my-everything-dashboard-usage.webp",
+  ],
+};
