@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Waves } from "@/components/ui/waves";
+import { Waves } from "@/components/react-bits/Waves";
 
 /**
  * Waves as one fixed layer behind the whole home page. Full strength in the hero, then CSS

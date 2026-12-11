@@ -30,10 +30,8 @@ export type PiScene = {
   dispose: () => void;
 };
 
-const PALETTES = {
-  // Warm "old terminal" lines, cream into amber; the BCM2712 SoC picks up the brightest amber.
-  dark: { a: "#f5e6c8", b: "#d97706", accent: "#fbbf24" },
-} as const;
+// Warm "old terminal" lines, cream into amber; the BCM2712 SoC picks up the brightest amber.
+const PALETTE = { a: "#f5e6c8", b: "#d97706", accent: "#fbbf24" } as const;
 
 const DURATION = 600;
 const BASE_YAW = 0.12;
@@ -126,7 +124,11 @@ export function createPiScene({ host, open, onReady, ambient = true, turn = 0 }:
   ribbonLines.frustumCulled = false;
   root.add(ribbonMesh, ribbonLines);
 
-  const palette: Palette = { a: new THREE.Color(), b: new THREE.Color(), accent: new THREE.Color() };
+  const palette: Palette = {
+    a: new THREE.Color(PALETTE.a),
+    b: new THREE.Color(PALETTE.b),
+    accent: new THREE.Color(PALETTE.accent),
+  };
   const half = FFC.width / 2;
 
   function updateRibbon(hatLift: number) {
@@ -166,15 +168,6 @@ export function createPiScene({ host, open, onReady, ambient = true, turn = 0 }:
       col.setXYZ(i, tmpColor.r, tmpColor.g, tmpColor.b);
     }
     col.needsUpdate = true;
-  }
-
-  function applyTheme() {
-    const p = PALETTES.dark;
-    palette.a.set(p.a);
-    palette.b.set(p.b);
-    palette.accent.set(p.accent);
-    for (const { geometry, accent } of painted) paintEdges(geometry, accent, palette);
-    paintRibbon();
   }
 
   // --- state ---------------------------------------------------------------------------------
@@ -339,7 +332,8 @@ export function createPiScene({ host, open, onReady, ambient = true, turn = 0 }:
   };
   reducedQuery.addEventListener("change", onReducedChange);
 
-  applyTheme();
+  for (const { geometry, accent } of painted) paintEdges(geometry, accent, palette);
+  paintRibbon();
   measure();
 
   return {

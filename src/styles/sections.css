@@ -109,10 +109,6 @@
 }
 
 /* ---------- Contact ---------- */
-.v2-contact {
-  background-image: radial-gradient(var(--line) 1px, transparent 1px);
-  background-size: 16px 16px;
-}
 
 .v2-email {
   display: block;
@@ -146,14 +142,10 @@
   font-weight: 600;
   line-height: 0.85;
   letter-spacing: -0.06em;
-  /* Half-filled letters with a strong edge; --fg flips with the theme. */
+  /* Half-filled letters with a strong edge. */
   color: color-mix(in srgb, var(--fg) 50%, transparent);
   -webkit-text-stroke: 2px var(--fg);
   white-space: nowrap;
-}
-/* The pill logo loop inside the skills card sits a little lower. */
-.v2-card .v2-logoLoop {
-  margin-top: 2rem;
 }
 
 /* ---------- Homelab 3D model ---------- */

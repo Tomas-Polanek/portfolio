@@ -1,6 +1,6 @@
 import { CtaCard } from "@/components/ui/cta-card";
 import { CheckIcon, HomelabGlyph } from "@/components/ui/icons";
-import { PiModel } from "@/components/pi-model/pi-model";
+import { PiModel } from "@/components/ui/pi-model/pi-model";
 import type { Dictionary } from "@/content/cs";
 import { site } from "@/content/site";
 import type { Locale } from "@/lib/locales";

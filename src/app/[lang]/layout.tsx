@@ -73,7 +73,6 @@ export default async function RootLayout({ children, modal }: LayoutProps<"/[lan
   return (
     <html
       lang={locale}
-      data-theme="dark"
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <head>

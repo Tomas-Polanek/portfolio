@@ -36,8 +36,7 @@
   box-shadow: 0 0 0 4px rgb(37 99 235 / 0.2);
 }
 
-.v2-iconBtn:hover,
-a.v2-chip:hover {
+.v2-iconBtn:hover {
   background: var(--chip-hover);
 }
 
@@ -114,7 +113,7 @@ a.v2-chip:hover {
   background: color-mix(in srgb, var(--tile) 88%, transparent);
 }
 
-/* Contact form fields: hairline border, faint tint that follows the theme. */
+/* Contact form fields: hairline border and faint tint. */
 .v2-field {
   width: 100%;
   border: 1px solid var(--line-strong);

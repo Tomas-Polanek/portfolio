@@ -8,7 +8,7 @@ Personal portfolio of a Software Development student in Prague: projects pulled 
 
 **Live:** [tomaspolanek.dev](https://tomaspolanek.dev)
 
-![Portfolio, dark theme](docs/screenshots/hero-dark.webp)
+![Portfolio](docs/screenshots/hero.webp)
 
 ## Features
 
@@ -117,9 +117,9 @@ One-time setup: run `claude setup-token` locally and save the printed token as t
 - **GitHub data** – `src/lib/github.ts` fetches stars, language, last push, fork origin and homepage URL per repo, cached for a day (`cacheLife("days")`). A homepage URL set on the GitHub repo shows up as a "Live" button.
 - **Contact form** – `src/components/sections/contact-form.tsx` calls the server action `sendContactMessage` (`src/lib/contact-action.ts`), which validates the fields (limits in `src/lib/contact.ts`, mirrored as `maxLength` in the form), verifies the Cloudflare Turnstile token and sends a plain-text e-mail to `site.email` through Resend with the visitor's address as Reply-To and the page language in the body. The Turnstile widget loads only when the form nears the viewport and shows itself only when Cloudflare wants an interaction. The sender (`site.contactFrom`) must be on a domain verified in Resend. A hidden `botcheck` field catches simple bots. For local testing use Cloudflare's [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) (`1x00000000000000000000AA` / `1x0000000000000000000000000000000AA`).
 - **Project popup** – `src/app/[lang]/@modal/(.)projects/[slug]` intercepts in-site navigation to a project and renders the shared `ProjectBody` (`src/components/project/project-detail.tsx`) inside a native `<dialog>` (`project-modal.tsx`: focus stays inside, Esc and the backdrop close it via `router.back()`). `src/app/[lang]/projects/[slug]` renders the same body as a full page for direct visits.
-- **Layout and styles** – `src/app/[lang]/page.tsx` composes the sections from `src/components/sections` inside `Shell` (`src/components/layout`: frame, nav, footer). The project popup and page live in `src/components/project`, small shared pieces and effects (waves, grain, cursor trail, icons) in `src/components/ui`. Design tokens are in `src/app/globals.css`, everything else in `src/styles/*.css` (base, nav, hero, ui, sections, shared, pages; imported in that order in the layout) as plain CSS with `v2-*` class names. CSS modules are not used.
-- **React Bits** – vendored as source in `src/components/react-bits` (Waves lives in `src/components/ui/waves.tsx`); they are not linted.
-- **3D model** – `src/components/pi-model` draws the Raspberry Pi 5 + Active Cooler + Geekworm X1001 + Samsung 990 PRO build as a wireframe with [three.js](https://threejs.org). It is loaded lazily, renders only while visible, explodes into layers as its tile scrolls up and on hover, tap or Enter/Space, and falls back to an SVG sketch without WebGL.
+- **Layout and styles** – `src/app/[lang]/page.tsx` composes the sections from `src/components/sections` inside `Shell` (`src/components/layout`: frame, nav, footer). The project popup and page live in `src/components/project`, small shared pieces and effects (3D model, grain, cursor trail, icons) in `src/components/ui`. Design tokens are in `src/app/globals.css`, everything else in `src/styles/*.css` (base, nav, hero, ui, sections, shared, pages; imported in that order in the layout) as plain CSS with `v2-*` class names. CSS modules are not used.
+- **React Bits** – vendored as source in `src/components/react-bits`.
+- **3D model** – `src/components/ui/pi-model` draws the Raspberry Pi 5 + Active Cooler + Geekworm X1001 + Samsung 990 PRO build as a wireframe with [three.js](https://threejs.org). It is loaded lazily, renders only while visible, explodes into layers as its tile scrolls up and on hover, tap or Enter/Space, and falls back to an SVG sketch without WebGL.
 
 ## License
 

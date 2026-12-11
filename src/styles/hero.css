@@ -57,30 +57,6 @@
   max-width: 40rem;
 }
 
-.v2-pulse {
-  position: relative;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: #22c55e;
-}
-
-.v2-pulse::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  animation: v2-pulse 2s ease-out infinite;
-}
-
-@keyframes v2-pulse {
-  to {
-    transform: scale(3);
-    opacity: 0;
-  }
-}
-
 .v2-rise {
   animation: v2-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: var(--d, 0s);
