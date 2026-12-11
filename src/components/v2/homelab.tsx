@@ -56,7 +56,7 @@ export function Homelab({
       </div>
 
       <h3 className="v2-label mt-12">{t.servicesTitle}</h3>
-      <ul className="mt-5 grid gap-px overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-5 grid gap-px overflow-hidden rounded-[var(--v2-radius)] border border-[var(--line-strong)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
         {t.services.map((svc) => (
           <li key={svc.name} className="v2-service">
             <HomelabGlyph name={svc.icon} width={20} height={20} aria-hidden="true" />

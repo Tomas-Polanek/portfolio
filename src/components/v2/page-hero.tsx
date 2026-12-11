@@ -21,7 +21,7 @@ export function PageHero({
       </a>
       <h1 className="v2-pageTitle v2-rise mt-6" style={{ "--d": "0.1s" } as CSSProperties}>
         {words.length > 0 && `${words.join(" ")} `}
-        <em className="v2-serif">{last}</em>
+        <em className="v2-mono">{last}</em>
       </h1>
       {lead && (
         <p className="v2-lead v2-rise mt-6 max-w-2xl" style={{ "--d": "0.2s" } as CSSProperties}>

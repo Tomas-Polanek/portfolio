@@ -32,7 +32,13 @@ export function Hero({
           </span>
         </h1>
         <p className="v2-role v2-rise mt-4" style={{ "--d": "0.4s" } as CSSProperties}>
-          <em className="v2-serif">{t.hero.role}</em>
+          <span className="v2-mono">
+            <span className="v2-faint" aria-hidden="true">
+              &gt;{" "}
+            </span>
+            {t.hero.role}
+            <span className="v2-caret" aria-hidden="true" />
+          </span>
         </p>
         {t.hero.lines.map((line) => (
           <p
