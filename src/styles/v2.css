@@ -587,3 +587,92 @@
     height: 21rem;
   }
 }
+
+/* ---------- Contact (after React Bits Pro "Contact 2", rebuilt) ---------- */
+.v2-pitch {
+  font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.v2-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fg) 10%, var(--page));
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.v2-link {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+
+.v2-link:hover {
+  color: var(--fg);
+  text-decoration-color: currentColor;
+}
+
+.v2-contactTitle {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+/* The shared form, restyled: bare underline fields, white pill button, no star border. */
+.v2-form form {
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.v2-form form > div:first-child {
+  gap: 1.75rem;
+}
+
+.v2-form label > span {
+  font-size: 0.78rem;
+  color: var(--faint);
+}
+
+.v2-form .bn-field {
+  padding: 0.5rem 0 0.7rem;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  font-size: 1.05rem;
+  transition: border-color 0.2s ease;
+}
+
+.v2-form .bn-field:focus-visible {
+  outline: none;
+  border-color: var(--fg);
+}
+
+.v2-form .bn-btn {
+  padding: 0.8rem 1.6rem;
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--page);
+}
+
+.v2-form .bn-btn:hover {
+  box-shadow: none;
+}
+
+.v2-form .bn-star::before {
+  display: none;
+}

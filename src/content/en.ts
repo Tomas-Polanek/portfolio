@@ -206,6 +206,7 @@ export const en: Dictionary = {
     ],
   },
   contact: {
+    pitch: "Looking for a junior for an internship, a part-time job or a project? Let's talk.",
     title: "Let's connect",
     subtitle: "Send me an email or find me on social media.",
     email: { title: "Email", eyebrow: "Easiest way to reach me", cta: "Write to me by email" },

@@ -225,6 +225,7 @@ export const cs = {
     ],
   },
   contact: {
+    pitch: "Hledáte juniora na stáž, brigádu nebo part-time? Pojďme to probrat.",
     title: "Pojďme se spojit",
     subtitle: "Napiš mi e-mail nebo mě najdi na sítích.",
     email: { title: "E-mail", eyebrow: "Nejlepší cesta", cta: "Napiš mi e-mail" },
