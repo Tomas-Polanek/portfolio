@@ -2,7 +2,15 @@ import { cacheLife } from "next/cache";
 import type { Dictionary } from "@/content/cs";
 import { site } from "@/content/site";
 
-export async function Footer({ t, id }: { t: Dictionary["footer"]; id: string }) {
+export async function Footer({
+  t,
+  history,
+  id,
+}: {
+  t: Dictionary["footer"];
+  history: { href: string; label: string };
+  id: string;
+}) {
   // Cached so reading the current year doesn't make the page dynamic under Cache Components.
   "use cache";
   cacheLife("days");
@@ -16,7 +24,12 @@ export async function Footer({ t, id }: { t: Dictionary["footer"]; id: string })
         <p>
           © {site.name} {new Date().getFullYear()}
         </p>
-        <p>{t.builtWith}</p>
+        <p>
+          {t.builtWith} ·{" "}
+          <a href={history.href} className="underline underline-offset-4 hover:text-[var(--fg)]">
+            {history.label}
+          </a>
+        </p>
         <a href="#top" className="v2-btn v2-btnSm self-start sm:self-auto">
           ↑ {t.backToTop}
         </a>

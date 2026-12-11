@@ -57,7 +57,7 @@ export function Shell({
       />
       <main>{children}</main>
       <div className="v2-container">
-        <Footer t={t.footer} id={END_ID} />
+        <Footer t={t.footer} history={{ href: `/${locale}/history`, label: t.history.link }} id={END_ID} />
       </div>
     </div>
   );

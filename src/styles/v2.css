@@ -1332,3 +1332,23 @@ a.bn-chip:hover {
   border-radius: 0.75rem;
   cursor: pointer;
 }
+
+/* ---------- Site history (/history) ---------- */
+.v2-histCard {
+  display: grid;
+  overflow: hidden;
+}
+
+.v2-histCard .v2-shot {
+  margin: 0.6rem 0.6rem 0;
+}
+
+@media (min-width: 768px) {
+  .v2-histCard {
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
+  }
+  .v2-histCard .v2-shot {
+    margin: 0.6rem;
+  }
+}
