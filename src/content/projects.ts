@@ -88,5 +88,6 @@ export const projectGallery: Partial<Record<ProjectRepo, readonly string[]>> = {
   "my-everything-dashboard": [
     "/projects/my-everything-dashboard-homelab.webp",
     "/projects/my-everything-dashboard-usage.webp",
+    "/projects/my-everything-dashboard-phone.webp",
   ],
 };
