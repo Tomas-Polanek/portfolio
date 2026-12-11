@@ -1,6 +1,6 @@
 import type { Dictionary } from "@/content/cs";
 import { SectionTitle } from "./section-title";
-import { SkillStack } from "./skill-stack";
+import { SkillsLoop } from "./skills-loop";
 
 /** Words fade in one by one on their own scroll timeline (.bn-reveal in tiles.css). */
 function revealWords(text: string) {
@@ -36,7 +36,7 @@ export function About({ t }: { t: Dictionary }) {
       </div>
 
       <div className="v2-card mt-14 p-5 sm:mt-20 sm:p-7">
-        <SkillStack title={t.about.skillsTitle} resetLabel={t.about.skillsReset} />
+        <SkillsLoop title={t.about.skillsTitle} />
       </div>
     </section>
   );

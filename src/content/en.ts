@@ -38,7 +38,6 @@ export const en: Dictionary = {
       "I'm looking for opportunities where I can **keep learning**, grow and gradually take on more responsibility.",
     ],
     skillsTitle: "Skills",
-    skillsReset: "Drop them again",
     skills: [
       "JavaScript",
       "TypeScript",
