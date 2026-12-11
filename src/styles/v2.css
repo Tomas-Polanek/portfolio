@@ -779,3 +779,84 @@
 .v2-form .bn-star::before {
   display: none;
 }
+
+/* ---------- 404 (after React Bits Pro "404 5", rebuilt) ---------- */
+.v2-404 {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+}
+
+.v2-404Cards {
+  position: absolute;
+  inset: 0;
+}
+
+.v2-404Title {
+  max-width: 16ch;
+  margin-inline: auto;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.v2-404Card {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  place-items: center;
+  width: var(--s);
+  aspect-ratio: 1;
+  border-radius: 1.5rem;
+  transform: translate(-50%, -50%) rotate(var(--r));
+  animation:
+    v2-404-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    v2-404-float 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 70ms), calc(var(--i) * -0.8s);
+}
+
+.v2-404Card svg {
+  width: 38%;
+  height: 38%;
+}
+
+.v2-404Card[data-tone="light"] {
+  background: var(--fg);
+  color: var(--page);
+}
+
+.v2-404Card[data-tone="dark"] {
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--fg) 12%, var(--page));
+  color: var(--fg);
+}
+
+.v2-404Card[data-tone="brand"] {
+  background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
+  color: #fff;
+}
+
+@keyframes v2-404-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 40%) rotate(0deg) scale(0.6);
+  }
+}
+
+@keyframes v2-404-float {
+  50% {
+    transform: translate(-50%, calc(-50% - 10px)) rotate(calc(var(--r) * 0.8));
+  }
+}
+
+@media (max-width: 639px) {
+  .v2-404Card {
+    width: calc(var(--s) * 0.6);
+    border-radius: 1rem;
+  }
+}
