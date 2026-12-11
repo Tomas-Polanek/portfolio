@@ -1,3 +1,4 @@
+import { CtaCard } from "./cta-card";
 import { CheckIcon, HomelabGlyph } from "@/components/icons";
 import { PiModel } from "@/components/pi-model/pi-model";
 import type { Dictionary } from "@/content/cs";
@@ -63,9 +64,7 @@ export function Homelab({
           </li>
         ))}
       </ul>
-      <a href={`/${locale}/homelab`} className="v2-btn mx-auto mt-10 flex w-fit">
-        {t.more} <span aria-hidden="true">→</span>
-      </a>
+      <CtaCard href={`/${locale}/homelab`} label={t.title} title={t.more} className="mt-5" />
     </section>
   );
 }

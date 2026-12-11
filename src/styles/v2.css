@@ -1400,3 +1400,35 @@ html:has(.v2-projectModal[open]) {
   border-radius: 1.25rem;
   overflow: hidden;
 }
+
+/* Full-width link card (Celý homelab, Historie webu). */
+.v2-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.v2-cta:hover {
+  border-color: var(--brand-b);
+  background: color-mix(in srgb, var(--brand-b) 8%, var(--v2-card));
+}
+
+.v2-ctaTitle {
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.v2-ctaTitle [aria-hidden] {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.v2-cta:hover .v2-ctaTitle [aria-hidden] {
+  transform: translateX(0.3em);
+}

@@ -488,6 +488,7 @@ export const en: Dictionary = {
   },
   history: {
     title: "Site history",
+    cta: "How this site changed and what I learned along the way",
     lead: "Every version of this site is a step along my way. Less than a year since the first static page, it shows how quickly I pick up new technologies and adapt to what a project needs.",
     learnedLabel: "What I learned",
     back: "Back to the home page",

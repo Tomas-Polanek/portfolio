@@ -1,3 +1,4 @@
+import { CtaCard } from "@/components/v2/cta-card";
 import { About } from "@/components/v2/about";
 import { Contact } from "@/components/v2/contact";
 import { Education } from "@/components/v2/education";
@@ -21,6 +22,7 @@ export default async function Home() {
       <div className="v2-container">
         <About t={t} locale={locale} />
         <Projects t={t.projects} locale={locale} projects={projects} infos={infos} />
+        <CtaCard href={`/${locale}/history`} label={t.history.title} title={t.history.cta} className="mt-6" />
         <Homelab t={t.homelab} explodeLabel={t.overview.explodeBuild} locale={locale} />
         <Education t={t.education} />
         <Contact t={t.contact} locale={locale} />

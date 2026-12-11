@@ -507,6 +507,7 @@ export const cs = {
   },
   history: {
     title: "Historie webu",
+    cta: "Jak se tenhle web měnil a co jsem se při tom naučil",
     lead: "Každá verze tohohle webu je kus mojí cesty. Necelý rok od první statické stránky ukazuje, jak rychle se učím nové technologie a jak se přizpůsobím tomu, co projekt zrovna potřebuje.",
     learnedLabel: "Co jsem se naučil",
     back: "Zpět na hlavní stránku",
