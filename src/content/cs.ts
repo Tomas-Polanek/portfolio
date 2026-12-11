@@ -26,7 +26,6 @@ export const cs = {
     homelab: "Homelab",
     education: "Vzdělání a praxe",
     contact: "Kontakt",
-    home: "Domů",
     openMenu: "Otevřít menu",
     closeMenu: "Zavřít menu",
   },
@@ -135,6 +134,193 @@ export const cs = {
   homelab: {
     title: "Linux & Homelab",
     more: "Celý homelab",
+    page: {
+      "back": "Zpět na hlavní stránku",
+      "stats": [
+        {
+          "value": "14",
+          "label": "kontejnerů"
+        },
+        {
+          "value": "8",
+          "label": "Docker Compose projektů"
+        },
+        {
+          "value": "0",
+          "label": "otevřených portů na routeru"
+        }
+      ],
+      "layersTitle": "Jak je to postavené",
+      "layers": [
+        {
+          "title": "Hostitel",
+          "text": "Raspberry Pi 5 s Debianem 13 na NVMe SSD. Žádné desktopové prostředí, všechno spravuju přes SSH z terminálu.",
+          "tags": [
+            "Debian 13",
+            "ARM64",
+            "NVMe SSD",
+            "SSH"
+          ]
+        },
+        {
+          "title": "Kontejnery",
+          "text": "Každá služba má vlastní složku s compose souborem, takže ji jde nezávisle spustit, aktualizovat nebo smazat. Vybrané kontejnery mají limity paměti a CPU a rotované logy.",
+          "tags": [
+            "Docker",
+            "Docker Compose",
+            "Portainer"
+          ]
+        },
+        {
+          "title": "Síť a přístup",
+          "text": "K homelabu se připojuju přes Tailscale postavený na WireGuardu. AdGuard Home dělá DNS pro celou domácí síť a blokuje reklamy. Na routeru není otevřený žádný port.",
+          "tags": [
+            "Tailscale",
+            "WireGuard",
+            "AdGuard Home",
+            "DNS"
+          ]
+        },
+        {
+          "title": "Zabezpečení",
+          "text": "Služba, která musí být vidět zvenku, jde přes reverzní proxy Caddy a přihlášení Authelia. Dashboard nečte Docker socket napřímo, ale přes docker-socket-proxy.",
+          "tags": [
+            "Caddy",
+            "Authelia",
+            "docker-socket-proxy"
+          ]
+        },
+        {
+          "title": "Provoz",
+          "text": "Uptime Kuma hlídá dostupnost, Watchtower aktualizuje image a malý kontejner s curl každou minutu posílá stav homelabu do mého dashboardu na webu.",
+          "tags": [
+            "Uptime Kuma",
+            "Watchtower",
+            "Vercel"
+          ]
+        }
+      ],
+      "containersTitle": "Co v kontejnerech běží",
+      "containersNote": "Podle docker ps, prosinec 2026.",
+      "own": "vlastní image",
+      "containers": [
+        {
+          "project": "adguard",
+          "items": [
+            {
+              "name": "adguardhome",
+              "image": "adguard/adguardhome",
+              "text": "DNS server pro domácí síť, blokuje reklamy a trackery."
+            }
+          ]
+        },
+        {
+          "project": "jellyfin",
+          "items": [
+            {
+              "name": "jellyfin",
+              "image": "jellyfin/jellyfin",
+              "text": "Media server pro vlastní filmy a seriály."
+            }
+          ]
+        },
+        {
+          "project": "uptime-kuma",
+          "items": [
+            {
+              "name": "uptime-kuma",
+              "image": "louislam/uptime-kuma:2",
+              "text": "Hlídá dostupnost služeb a ukazuje historii výpadků."
+            }
+          ]
+        },
+        {
+          "project": "portainer",
+          "items": [
+            {
+              "name": "portainer",
+              "image": "portainer/portainer-ce:lts",
+              "text": "Webová správa kontejnerů, image a volumes."
+            }
+          ]
+        },
+        {
+          "project": "watchtower",
+          "items": [
+            {
+              "name": "watchtower",
+              "image": "beatkind/watchtower",
+              "text": "Automaticky aktualizuje kontejnery na nové verze image."
+            }
+          ]
+        },
+        {
+          "project": "my-everything-dashboard",
+          "items": [
+            {
+              "name": "my-everything-dashboard",
+              "image": "",
+              "text": "Můj přehled homelabu a AI nástrojů v Next.js."
+            },
+            {
+              "name": "med-claude-collector",
+              "image": "",
+              "text": "Sbírá data o spotřebě AI pro dashboard."
+            },
+            {
+              "name": "med-docker-proxy",
+              "image": "tecnativa/docker-socket-proxy",
+              "text": "Dává dashboardu omezený přístup k Docker API."
+            },
+            {
+              "name": "med-homelab-push",
+              "image": "curlimages/curl",
+              "text": "Každou minutu pošle stav homelabu na webovou verzi dashboardu."
+            }
+          ]
+        },
+        {
+          "project": "usage-dashboard",
+          "items": [
+            {
+              "name": "usage-dashboard",
+              "image": "",
+              "text": "Spotřeba tokenů AI modelů, Next.js a SQLite."
+            }
+          ]
+        },
+        {
+          "project": "paperclip",
+          "items": [
+            {
+              "name": "paperclip",
+              "image": "ghcr.io/paperclipai/paperclip",
+              "text": "Orchestrace mých AI agentů."
+            }
+          ]
+        },
+        {
+          "project": "honor-mirror",
+          "items": [
+            {
+              "name": "honor-caddy",
+              "image": "caddy:2-alpine",
+              "text": "Reverzní proxy s HTTPS."
+            },
+            {
+              "name": "honor-authelia",
+              "image": "authelia/authelia:4.39",
+              "text": "Přihlášení před službou."
+            },
+            {
+              "name": "honor-ws-scrcpy",
+              "image": "",
+              "text": "Zrcadlení starého telefonu Honor 10 do prohlížeče."
+            }
+          ]
+        }
+      ]
+    },
     intro:
       "Doma provozuji vlastní homelab na Raspberry Pi 5. Spravuji ho čistě z terminálu přes SSH, bez grafického rozhraní – je to moje hřiště pro Linux, sítě a provoz služeb v kontejnerech.",
     specsTitle: "Sestava",

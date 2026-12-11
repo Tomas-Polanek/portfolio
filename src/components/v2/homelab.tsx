@@ -5,47 +5,23 @@ import { site } from "@/content/site";
 import type { Locale } from "@/lib/locales";
 import { SectionTitle } from "./section-title";
 
-/** Home page section: intro, the first specs and a link to the homelab page. */
-export function HomelabTeaser({ t, nav, locale }: { t: Dictionary["homelab"]; nav: string; locale: Locale }) {
+export function Homelab({
+  t,
+  nav,
+  explodeLabel,
+  locale,
+}: {
+  t: Dictionary["homelab"];
+  nav: string;
+  explodeLabel: string;
+  locale: Locale;
+}) {
   return (
     <section id="homelab" aria-labelledby="homelab-title" className="v2-section">
       <SectionTitle index="03" label={nav} title={t.title} id="homelab-title" />
-      <div className="v2-card grid gap-8 p-6 sm:p-8 lg:grid-cols-2 lg:gap-12">
-        <div className="flex flex-col">
-          <p className="v2-muted leading-relaxed">{t.intro}</p>
-          <ul className="mt-6 flex flex-wrap gap-1.5">
-            {t.services.map((svc) => (
-              <li key={svc.name} className="v2-tag">
-                {svc.name}
-              </li>
-            ))}
-          </ul>
-          <a href={`/${locale}/homelab`} className="v2-btn v2-btnSolid mt-8 self-start lg:mt-auto">
-            {t.more} <span aria-hidden="true">→</span>
-          </a>
-        </div>
-        <dl>
-          {t.specs.slice(0, 4).map((spec) => (
-            <div key={spec.label} className="v2-row">
-              <dt className="v2-faint flex items-center gap-2.5 text-sm">
-                <HomelabGlyph name={spec.icon} width={16} height={16} aria-hidden="true" />
-                {spec.label}
-              </dt>
-              <dd className="text-[0.95rem] leading-snug sm:text-right">{spec.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-  );
-}
-
-/** Homelab page body: 3D model, full specs, what I learned and every service. */
-export function HomelabDetail({ t, explodeLabel }: { t: Dictionary["homelab"]; explodeLabel: string }) {
-  return (
-    <section aria-label={t.title} className="v2-container pt-6">
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="v2-card flex flex-col p-6 sm:p-8">
+          <p className="v2-muted leading-relaxed">{t.intro}</p>
           <div className="my-auto py-6">
             <PiModel label={explodeLabel} />
           </div>
@@ -89,6 +65,72 @@ export function HomelabDetail({ t, explodeLabel }: { t: Dictionary["homelab"]; e
           </li>
         ))}
       </ul>
+      <a href={`/${locale}/homelab`} className="v2-btn mx-auto mt-10 flex w-fit">
+        {t.more} <span aria-hidden="true">→</span>
+      </a>
     </section>
+  );
+}
+
+/** Homelab page: numbers, how the setup is layered, then every running container by compose project. */
+export function HomelabDeep({ t }: { t: Dictionary["homelab"]["page"] }) {
+  return (
+    <div className="v2-container">
+      <ul className="v2-stats">
+        {t.stats.map((stat) => (
+          <li key={stat.label}>
+            <p className="text-4xl font-semibold tracking-tight">{stat.value}</p>
+            <p className="v2-faint mt-1 text-sm">{stat.label}</p>
+          </li>
+        ))}
+      </ul>
+
+      <section aria-labelledby="layers-title" className="v2-section">
+        <h2 id="layers-title" className="v2-label">
+          {t.layersTitle}
+        </h2>
+        <ol className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {t.layers.map((layer, i) => (
+            <li key={layer.title} className="v2-card flex flex-col p-6 sm:p-7">
+              <p className="v2-faint font-mono text-xs">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-3 text-xl font-semibold tracking-tight">{layer.title}</h3>
+              <p className="v2-muted mt-3 text-[0.95rem] leading-relaxed">{layer.text}</p>
+              <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
+                {layer.tags.map((tag) => (
+                  <li key={tag} className="v2-tag">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="containers-title" className="v2-section">
+        <h2 id="containers-title" className="v2-label">
+          {t.containersTitle}
+        </h2>
+        <p className="v2-faint mt-2 text-sm">{t.containersNote}</p>
+        <div className="mt-6 grid items-start gap-5 md:grid-cols-2">
+          {t.containers.map((group) => (
+            <section key={group.project} className="v2-card p-6 sm:p-7" aria-label={group.project}>
+              <p className="v2-faint font-mono text-xs">{group.project}/compose</p>
+              <ul className="mt-2">
+                {group.items.map((c) => (
+                  <li key={c.name} className="v2-row items-start">
+                    <div>
+                      <p className="font-mono text-sm font-medium">{c.name}</p>
+                      <p className="v2-faint mt-0.5 font-mono text-[0.72rem]">{c.image || t.own}</p>
+                    </div>
+                    <p className="v2-muted text-sm leading-snug sm:ml-auto sm:max-w-[55%] sm:text-right">{c.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }

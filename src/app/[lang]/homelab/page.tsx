@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HomelabDetail } from "@/components/v2/homelab";
+import { HomelabDeep } from "@/components/v2/homelab";
 import { PageHero } from "@/components/v2/page-hero";
 import { Shell } from "@/components/v2/shell";
 import { site } from "@/content/site";
@@ -23,8 +23,8 @@ export default async function HomelabPage() {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
   return (
     <Shell t={t} locale={locale} path="/homelab" page="homelab">
-      <PageHero back={{ href: `/${locale}#homelab`, label: t.nav.home }} title={t.homelab.title} lead={t.homelab.intro} />
-      <HomelabDetail t={t.homelab} explodeLabel={t.overview.explodeBuild} />
+      <PageHero back={{ href: `/${locale}#homelab`, label: t.homelab.page.back }} title={t.homelab.title} lead={t.homelab.intro} />
+      <HomelabDeep t={t.homelab.page} />
     </Shell>
   );
 }

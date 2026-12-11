@@ -13,7 +13,6 @@ export const en: Dictionary = {
     homelab: "Homelab",
     education: "Education & experience",
     contact: "Contact",
-    home: "Home",
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },
@@ -120,6 +119,193 @@ export const en: Dictionary = {
   homelab: {
     title: "Linux & Homelab",
     more: "See the whole homelab",
+    page: {
+      "back": "Back to the home page",
+      "stats": [
+        {
+          "value": "14",
+          "label": "containers"
+        },
+        {
+          "value": "8",
+          "label": "Docker Compose projects"
+        },
+        {
+          "value": "0",
+          "label": "ports open on the router"
+        }
+      ],
+      "layersTitle": "How it is built",
+      "layers": [
+        {
+          "title": "Host",
+          "text": "A Raspberry Pi 5 running Debian 13 from an NVMe SSD. No desktop environment: I manage everything over SSH from the terminal.",
+          "tags": [
+            "Debian 13",
+            "ARM64",
+            "NVMe SSD",
+            "SSH"
+          ]
+        },
+        {
+          "title": "Containers",
+          "text": "Every service has its own folder with a compose file, so I can start, update or remove it on its own. Selected containers have memory and CPU limits and rotated logs.",
+          "tags": [
+            "Docker",
+            "Docker Compose",
+            "Portainer"
+          ]
+        },
+        {
+          "title": "Network and access",
+          "text": "I reach the homelab through Tailscale, which is built on WireGuard. AdGuard Home serves DNS for the whole home network and blocks ads. No port is open on the router.",
+          "tags": [
+            "Tailscale",
+            "WireGuard",
+            "AdGuard Home",
+            "DNS"
+          ]
+        },
+        {
+          "title": "Security",
+          "text": "The one service that has to be reachable from outside goes through a Caddy reverse proxy and an Authelia login. The dashboard reads Docker through docker-socket-proxy instead of the raw socket.",
+          "tags": [
+            "Caddy",
+            "Authelia",
+            "docker-socket-proxy"
+          ]
+        },
+        {
+          "title": "Operations",
+          "text": "Uptime Kuma watches availability, Watchtower updates images, and a small curl container sends the homelab's status to my web dashboard every minute.",
+          "tags": [
+            "Uptime Kuma",
+            "Watchtower",
+            "Vercel"
+          ]
+        }
+      ],
+      "containersTitle": "What runs in the containers",
+      "containersNote": "From docker ps, December 2026.",
+      "own": "own image",
+      "containers": [
+        {
+          "project": "adguard",
+          "items": [
+            {
+              "name": "adguardhome",
+              "image": "adguard/adguardhome",
+              "text": "DNS server for the home network, blocks ads and trackers."
+            }
+          ]
+        },
+        {
+          "project": "jellyfin",
+          "items": [
+            {
+              "name": "jellyfin",
+              "image": "jellyfin/jellyfin",
+              "text": "Media server for my own films and series."
+            }
+          ]
+        },
+        {
+          "project": "uptime-kuma",
+          "items": [
+            {
+              "name": "uptime-kuma",
+              "image": "louislam/uptime-kuma:2",
+              "text": "Watches service availability and keeps an outage history."
+            }
+          ]
+        },
+        {
+          "project": "portainer",
+          "items": [
+            {
+              "name": "portainer",
+              "image": "portainer/portainer-ce:lts",
+              "text": "Web UI for containers, images and volumes."
+            }
+          ]
+        },
+        {
+          "project": "watchtower",
+          "items": [
+            {
+              "name": "watchtower",
+              "image": "beatkind/watchtower",
+              "text": "Updates containers to new image versions automatically."
+            }
+          ]
+        },
+        {
+          "project": "my-everything-dashboard",
+          "items": [
+            {
+              "name": "my-everything-dashboard",
+              "image": "",
+              "text": "My overview of the homelab and AI tools, built in Next.js."
+            },
+            {
+              "name": "med-claude-collector",
+              "image": "",
+              "text": "Collects AI usage data for the dashboard."
+            },
+            {
+              "name": "med-docker-proxy",
+              "image": "tecnativa/docker-socket-proxy",
+              "text": "Gives the dashboard limited access to the Docker API."
+            },
+            {
+              "name": "med-homelab-push",
+              "image": "curlimages/curl",
+              "text": "Sends the homelab's status to the web version of the dashboard every minute."
+            }
+          ]
+        },
+        {
+          "project": "usage-dashboard",
+          "items": [
+            {
+              "name": "usage-dashboard",
+              "image": "",
+              "text": "Token usage of AI models, Next.js and SQLite."
+            }
+          ]
+        },
+        {
+          "project": "paperclip",
+          "items": [
+            {
+              "name": "paperclip",
+              "image": "ghcr.io/paperclipai/paperclip",
+              "text": "Orchestrates my AI agents."
+            }
+          ]
+        },
+        {
+          "project": "honor-mirror",
+          "items": [
+            {
+              "name": "honor-caddy",
+              "image": "caddy:2-alpine",
+              "text": "Reverse proxy with HTTPS."
+            },
+            {
+              "name": "honor-authelia",
+              "image": "authelia/authelia:4.39",
+              "text": "Login in front of the service."
+            },
+            {
+              "name": "honor-ws-scrcpy",
+              "image": "",
+              "text": "Mirrors my old Honor 10 phone into the browser."
+            }
+          ]
+        }
+      ]
+    },
     intro:
       "I run my own homelab on a Raspberry Pi 5 at home. I manage it purely from the terminal over SSH, with no GUI – it's my playground for Linux, networking and running containerised services.",
     specsTitle: "Setup",
