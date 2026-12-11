@@ -25,6 +25,11 @@ const list = [
     icon: "code",
     tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "PWA", "TMDB API"],
   },
+  {
+    repo: "knihoteka",
+    icon: "code",
+    tags: ["Next.js", "TypeScript", "Supabase", "PWA", "Knihovny.cz API", "Barcode scan"],
+  },
   { repo: "ask-your-pdfs", icon: "pdf", tags: ["Python", "RAG", "ChromaDB", "Gemini", "Streamlit"] },
   {
     repo: "Sport-slot",
@@ -38,10 +43,11 @@ const list = [
     icon: "fridge",
     tags: ["Python", "FastAPI", "Pydantic", "Gemini", "SQLite", "Docker"],
   },
-  { repo: "SleepTrack", icon: "moon", tags: ["React", "Vite", "Tailwind CSS", "Node.js", "Express"] },
-  { repo: "Jicin-parcel-map", icon: "map", tags: ["Leaflet", "Open data", "SQLite", "JavaScript", "PHP"] },
-  { repo: "DOD-2026", icon: "qr", tags: ["Node.js", "JavaScript", "SQLite", "QR"] },
-  { repo: "Jumping-game-in-python", icon: "game", tags: ["Python", "pygame-ce"] },
+  {
+    repo: "hw3-pantry-agent",
+    icon: "calendar",
+    tags: ["Python", "MCP", "Gemini", "AI agent", "Pydantic", "Next.js"],
+  },
 ] as const satisfies readonly ProjectEntry[];
 
 export type ProjectRepo = (typeof list)[number]["repo"];
@@ -52,9 +58,7 @@ export const projects: readonly (ProjectEntry & { repo: ProjectRepo })[] = list;
 /** Screenshots in public/projects/, opened from the card's "Preview" button. */
 export const projectImages: Partial<Record<ProjectRepo, string>> = {
   filmoteka: "https://raw.githubusercontent.com/Tomas-Polanek/filmoteka/main/docs/screenshots/desktop-denik.webp",
+  knihoteka: "https://raw.githubusercontent.com/Tomas-Polanek/knihoteka/main/docs/screenshots/desktop-knihovna.webp",
   "Sport-slot": "/projects/Sport-slot.webp",
   "The-Fridge-Notebook": "/projects/The-Fridge-Notebook.webp",
-  SleepTrack: "/projects/SleepTrack.webp",
-  "Jicin-parcel-map": "/projects/Jicin-parcel-map.webp",
-  "DOD-2026": "/projects/DOD-2026.webp",
 };

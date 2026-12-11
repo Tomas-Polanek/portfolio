@@ -108,30 +108,20 @@ export const cs = {
         description:
           "RAG aplikace, která načte složku PDF a odpovídá na otázky s citacemi konkrétních stran. Text dělí po stránkách, ukládá embeddingy do Chroma a odpověď generuje Gemini jen z nalezených úryvků.",
       },
-      "Jicin-parcel-map": {
-        title: "Mapa parcel – Jičín",
-        description:
-          "Webová mapa 17 723 katastrálních parcel z otevřených dat ČÚZK. Data jednorázově importuji do SQLite, tisíce polygonů vykresluje Leaflet do canvasu kvůli plynulosti a každé technické rozhodnutí – včetně volby technologií – je v repozitáři zdokumentované.",
-      },
       "The-Fridge-Notebook": {
         title: "The Fridge Notebook",
         description:
           "Napíšeš, co máš v lednici, a Gemini navrhne tři recepty včetně chybějících surovin. Strukturovaný JSON validovaný Pydanticem, CLI i webové rozhraní na FastAPI, historie v SQLite, testy a Docker.",
       },
-      SleepTrack: {
-        title: "SleepTrack",
+      knihoteka: {
+        title: "Knihotéka",
         description:
-          "Webová aplikace pro sledování spánku – záznamy, kalendář a statistiky. Frontend v Reactu s Vite a Tailwindem, backend v Node.js s Express a validací přes AJV.",
+          "Čtenářský deník a seznam „Chci číst“ jako PWA, knižní obdoba Filmotéky. Přidání knihy přes Knihovny.cz, Apple Books nebo sken čárového kódu kamerou, průběh čtení ve stranách, kalendář a roční statistiky, import z Goodreads a Kindle. Next.js a TypeScript nad Supabase s RLS, funguje i offline.",
       },
-      "DOD-2026": {
-        title: "Den otevřených dveří VŠCHT",
+      "hw3-pantry-agent": {
+        title: "Pantry Agent",
         description:
-          "Mobilní webová hra pro den otevřených dveří: 10 stanovišť s QR kódy, rozhodování ovlivňující skóre, přehled pro organizátory a žebříček na projektor. Body počítá server, takže nejde podvádět.",
-      },
-      "Jumping-game-in-python": {
-        title: "Jumping Game",
-        description:
-          "Můj první krok v Pythonu – jednoduchá skákací hra v pygame-ce s pohybem, gravitací a kolizemi s okraji okna.",
+          "MCP server, který spravuje domácí zásoby, a k němu agent s vlastní smyčkou nad Gemini function callingem: naplánuje večeře na týden, napíše nákupní seznam jen z chybějících surovin a po uvaření odečte zásoby. Strukturovaný výstup validuje Pydantic proti skutečnému stavu serveru, k tomu testy a PWA rozhraní v Next.js.",
       },
     } satisfies Record<ProjectRepo, { title: string; description: string }>,
   },

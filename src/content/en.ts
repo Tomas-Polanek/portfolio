@@ -93,30 +93,20 @@ export const en: Dictionary = {
         description:
           "A RAG app that ingests a folder of PDFs and answers questions with page-level citations. Text is chunked per page, embeddings are stored in Chroma and Gemini answers only from the retrieved passages.",
       },
-      "Jicin-parcel-map": {
-        title: "Jičín Parcel Map",
-        description:
-          "A web map of 17,723 cadastral parcels from Czech open cadastre data (ČÚZK). Data is imported once into SQLite, Leaflet renders thousands of polygons to canvas for smooth panning, and every technical decision – including the choice of stack – is documented in the repo.",
-      },
       "The-Fridge-Notebook": {
         title: "The Fridge Notebook",
         description:
           "Tell it what's in your fridge and Gemini suggests three recipes, including the missing ingredients. Structured JSON validated with Pydantic, a CLI plus a FastAPI web UI, SQLite history, tests and Docker.",
       },
-      SleepTrack: {
-        title: "SleepTrack",
+      knihoteka: {
+        title: "Knihotéka",
         description:
-          "A sleep tracking web app – entries, calendar and statistics. React frontend with Vite and Tailwind, Node.js backend with Express and AJV validation.",
+          "A reading diary and \"Want to read\" list as a PWA, the book counterpart of Filmotéka. Add books via Knihovny.cz, Apple Books or by scanning the barcode with the phone camera, track progress in pages, a calendar and yearly stats, import from Goodreads and Kindle. Next.js and TypeScript on Supabase with RLS, works offline.",
       },
-      "DOD-2026": {
-        title: "UCT Prague Open Day Game",
+      "hw3-pantry-agent": {
+        title: "Pantry Agent",
         description:
-          "A mobile web game for a university open day: 10 stations with QR codes, choices that shape your score, an organiser dashboard and a leaderboard for the projector. Scoring runs on the server, so it can't be cheated.",
-      },
-      "Jumping-game-in-python": {
-        title: "Jumping Game",
-        description:
-          "My first step in Python – a simple jumping game in pygame-ce with movement, gravity and window-border collisions.",
+          "An MCP server that manages a home pantry, plus an agent with its own loop over Gemini function calling: it plans a week of dinners, writes a shopping list of only the missing items and deducts stock once cooked. Pydantic validates the structured output against the real server state; tests and a Next.js PWA included.",
       },
     },
   },
