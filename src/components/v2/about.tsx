@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/content/cs";
+import type { Locale } from "@/lib/locales";
 import { SectionTitle } from "./section-title";
 import { SkillsLoop } from "./skills-loop";
 
@@ -21,7 +22,7 @@ function emphasize(text: string) {
   );
 }
 
-export function About({ t }: { t: Dictionary }) {
+export function About({ t, locale }: { t: Dictionary; locale: Locale }) {
   const [lead, ...rest] = t.about.paragraphs;
   return (
     <section id="about" aria-labelledby="about-title" className="v2-section">
@@ -36,7 +37,7 @@ export function About({ t }: { t: Dictionary }) {
       </div>
 
       <div className="v2-card mt-14 p-5 sm:mt-20 sm:p-7">
-        <SkillsLoop title={t.about.skillsTitle} />
+        <SkillsLoop title={t.about.skillsTitle} t={t} locale={locale} />
       </div>
     </section>
   );

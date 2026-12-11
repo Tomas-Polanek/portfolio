@@ -1,7 +1,7 @@
 // Types for the React Bits LogoLoop source (LogoLoop.jsx, kept as published so it can be updated).
 import type { CSSProperties, Key, ReactNode } from "react";
 
-type Common = { title?: string; href?: string; hoverColor?: string };
+type Common = { title?: string; href?: string; hoverColor?: string; ariaLabel?: string };
 export type LogoItem = (Common & { node: ReactNode }) | (Common & { src: string; alt?: string });
 
 export type LogoLoopProps = {

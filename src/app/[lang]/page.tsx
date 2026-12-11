@@ -19,7 +19,7 @@ export default async function Home() {
     <Shell t={t} locale={locale}>
       <Hero t={t} projectCount={projects.length} />
       <div className="v2-container">
-        <About t={t} />
+        <About t={t} locale={locale} />
         <Projects t={t.projects} locale={locale} projects={projects} infos={infos} />
         <Homelab t={t.homelab} explodeLabel={t.overview.explodeBuild} locale={locale} />
         <Education t={t.education} />
