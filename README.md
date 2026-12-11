@@ -12,11 +12,12 @@ Personal portfolio of a Software Development student in Prague: projects pulled 
 
 ## Features
 
-- **Bento layout** with a sticky frosted-glass side panel, section navigation with reading progress, dark theme by default and a light variant.
+- **One-page CV** with a floating nav pill, dark theme by default and a warm sand light theme.
+- **Amber dune waves** – a WebGL line field ([React Bits](https://reactbits.dev) Waves) fixed behind the home page that bends around the cursor, plus a subtle fluid trail (Splash Cursor). Both switch off with `prefers-reduced-motion` and the trail only runs with a mouse.
 - **Two languages** – `/cs` and `/en`, the root redirects by the saved choice or the browser language.
 - **Projects from GitHub** – curated list plus any repository with the `portfolio` topic; stars, language and last push refresh daily. A daily GitHub Action proposes new projects as a pull request.
-- **Homelab** – a wireframe 3D model of the Raspberry Pi 5 build (three.js) that explodes into layers as you scroll.
-- **Side art on wide screens** – a `git log --graph` of this repository on the left, a large copy of the Pi build on the right.
+- **Skills** – logo loop and blur-in headings, both from React Bits.
+- **Homelab** – a wireframe 3D model of the Raspberry Pi 5 build (three.js) and a subpage with the services by layer.
 - **Contact form** – sent through a Next.js server action and [Resend](https://resend.com), protected by Cloudflare Turnstile.
 - **SEO** – sitemap with hreflang, `robots.txt`, generated Open Graph image per language and `Person` JSON-LD.
 
@@ -26,16 +27,15 @@ Personal portfolio of a Software Development student in Prague: projects pulled 
 |---|---|
 | ![Dark theme](docs/screenshots/hero-dark.webp) | ![Light theme](docs/screenshots/hero-light.webp) |
 | ![Projects](docs/screenshots/projects.webp) | ![Homelab](docs/screenshots/homelab.webp) |
-| ![Education and contact](docs/screenshots/contact.webp) | ![Wide screen with side art](docs/screenshots/wide.webp) |
-
-<p align="center"><img src="docs/screenshots/mobile.webp" alt="Mobile layout" width="400"></p>
+| ![Contact, light theme](docs/screenshots/contact.webp) | <img src="docs/screenshots/mobile.webp" alt="Mobile layout" width="300"> |
 
 ## Tech stack
 
 | | |
 |---|---|
 | Framework | Next.js 16 (App Router, Cache Components), React 19, TypeScript |
-| Styling | Tailwind CSS v4 and plain CSS (`bn-*` / `bs-*` classes) |
+| Styling | Tailwind CSS v4 and plain CSS (`v2-*` classes) |
+| Effects | React Bits components (Waves, Splash Cursor, LogoLoop, BlurText), `motion` |
 | 3D | three.js |
 | E-mail | Resend |
 | Data | GitHub REST API, cached daily |
@@ -71,7 +71,7 @@ Put them in `.env.local` locally and in Vercel → Project → Settings → Envi
 | Curated GitHub repos, their order, card icon and tech tags | `src/content/projects.ts` |
 | Project screenshots (opened by the card's "Preview" button) | `public/projects/*.webp` or a `raw.githubusercontent.com/Tomas-Polanek/…` URL, listed in `projectImages` in `src/content/projects.ts` |
 | E-mail, contact form sender, social links, site URL | `src/content/site.ts` |
-| Colors (dark / light) | CSS variables at the top of `src/styles/tiles.css`; backdrop colour fields in `.bs-backdrop` (`src/styles/layout.css`) |
+| Colors (dark / light) | CSS variables at the top of `src/app/globals.css`; wave colours and density in `src/components/v2/hero-waves.tsx` |
 | README screenshots | `docs/screenshots/*.webp` (1600 px wide desktop, 1440 × 900 viewport) |
 
 ### Adding a project
@@ -109,10 +109,9 @@ One-time setup: run `claude setup-token` locally and save the printed token as t
 - **GitHub data** – `src/lib/github.ts` fetches stars, language, last push, fork origin and homepage URL per repo, cached for a day (`cacheLife("days")`). A homepage URL set on the GitHub repo shows up as a "Live" button.
 - **Contact form** – `src/components/contact-form.tsx` calls the server action `sendContactMessage` (`src/lib/contact-action.ts`), which validates the fields (limits in `src/lib/contact.ts`, mirrored as `maxLength` in the form), verifies the Cloudflare Turnstile token and sends a plain-text e-mail to `site.email` through Resend with the visitor's address as Reply-To and the page language in the body. The Turnstile widget loads only when the form nears the viewport and shows itself only when Cloudflare wants an interaction. The sender (`site.contactFrom`) must be on a domain verified in Resend. A hidden `botcheck` field catches simple bots. For local testing use Cloudflare's [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) (`1x00000000000000000000AA` / `1x0000000000000000000000000000000AA`).
 - **Theme** – an inline script in `src/app/[lang]/layout.tsx` applies the saved theme before first paint; the toggle stores it in `localStorage`.
-- **Layout and styles** – `src/app/[lang]/page.tsx` composes the side panel (`src/components/panel`) and the sections (`src/components/sections`). Styles are plain CSS with prefixed class names (`bn-*` in `src/styles/tiles.css`, `bs-*` in `src/styles/layout.css`), mapped in `src/components/classes.ts`; CSS modules are not used.
-- **Glass** – every tile and the side panel render `GlassLayer` (`src/components/glass-layer.tsx`): a CSS `backdrop-filter` blur over the `.bs-backdrop` colour fields. SVG refraction (liquid-glass-react) was dropped: its displacement filter is recomputed on every frame the backdrop moves under a tile, which made scrolling about 4× slower.
+- **Layout and styles** – `src/app/[lang]/page.tsx` composes the sections from `src/components/v2` inside `Shell` (frame, nav, footer, waves). Design tokens are in `src/app/globals.css`, everything else in `src/styles/v2.css` as plain CSS with prefixed class names (`v2-*`; the few `bn-*` / `bs-*` names left for the contact form and Pi sketch are mapped in `src/components/classes.ts`). CSS modules are not used.
+- **React Bits** – vendored as source in `src/components/react-bits` (Waves lives in `src/components/v2/waves.tsx`); they are not linted.
 - **3D model** – `src/components/pi-model` draws the Raspberry Pi 5 + Active Cooler + Geekworm X1001 + Samsung 990 PRO build as a wireframe with [three.js](https://threejs.org). It is loaded lazily, renders only while visible, explodes into layers as its tile scrolls up and on hover, tap or Enter/Space, and falls back to an SVG sketch without WebGL.
-- **Side art (≥ 1880 px)** – the free page margins show a large copy of the build on the right (`pi-side.tsx`: no ambient animation, it renders only on scroll, exploding towards the middle of the page while it turns) and the latest commits of this repository on the left (`src/components/git-side.tsx`, fetched from the GitHub API and cached daily), drawn as a `git log --graph` whose lanes come from the commits' parents (`src/lib/git-graph.ts`), so a branch merged with a merge commit shows as a side lane. Rows light up one by one with a CSS scroll-driven animation.
 
 ## License
 
