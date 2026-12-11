@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { Dictionary } from "@/content/cs";
 import type { Locale } from "@/lib/locales";
-import { Boot } from "./boot";
 import { Footer } from "./footer";
 import { Nav } from "./nav";
 
@@ -35,7 +34,6 @@ export function Shell({
 
   return (
     <div className="bn-root v2-root" id="top">
-      <Boot t={t.boot} />
       <div className="v2-frame" aria-hidden="true" />
       <Nav
         items={nav}

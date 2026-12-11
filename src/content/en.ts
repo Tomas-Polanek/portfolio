@@ -6,10 +6,6 @@ export const en: Dictionary = {
     description:
       "Software Development student in Prague. Web development, Python, Linux and homelab.",
   },
-  boot: {
-    command: "./portfolio --start",
-    lines: ["loading projects", "starting containers", "ready"],
-  },
   nav: {
     sections: "Page sections",
     about: "About",
