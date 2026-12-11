@@ -51,12 +51,6 @@ jobs:
           node-version: 22
           cache: npm
 
-      # Commits of a proposal are authored by the Actions bot.
-      - if: ${{ steps.window.outcome == 'success' }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
       - name: Claude
         if: ${{ steps.window.outcome == 'success' }}
         uses: anthropics/claude-code-action@v1
@@ -70,3 +64,8 @@ jobs:
           # Window start from the gate; empty on a forced run (the skill then uses 7 days).
           prompt: "/project-watch ${{ steps.window.outputs.since }}"
           claude_args: "--max-turns 60"
+          # Commits and the PR are Tomáš's own: his GitHub identity instead of claude[bot],
+          # and no Co-Authored-By / "Generated with" lines.
+          bot_id: "235690010"
+          bot_name: "Tomas-Polanek"
+          settings: '{"includeCoAuthoredBy": false, "attribution": {"commit": "", "pr": ""}}'

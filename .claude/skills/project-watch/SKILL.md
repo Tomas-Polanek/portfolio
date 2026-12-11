@@ -68,6 +68,8 @@ is **one pull request** (or nothing). Tomáš reviews and merges it; merging dep
      fix your own mistakes until they pass.
    - `git switch -c project-watch/<YYYY-MM-DD>`, commit with a message like
      `Project watch: add <repo>, update <repo>`, `git push -u origin HEAD`.
+   - Commits and the PR body carry no `Co-Authored-By`, "Generated with Claude" or other Claude
+     lines: the site is Tomáš's and so is the history.
    - If `gh label list --search project-watch` shows no such label, create it:
      `gh label create project-watch --color 7c3aed --description "Návrh z denní kontroly projektů"`.
    - `gh pr create --label project-watch --reviewer Tomas-Polanek --title "Portfolio: <shrnutí>" --body-file <file>`
