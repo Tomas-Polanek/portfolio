@@ -1,5 +1,12 @@
 import { loadProject, ProjectBody, ProjectLinks } from "@/components/v2/project-detail";
 import { ProjectModal } from "@/components/v2/project-modal";
+import { projects as listed } from "@/content/projects";
+import { projectSlug } from "@/lib/projects";
+
+// Same prerendered set as the full project page.
+export function generateStaticParams() {
+  return listed.map((p) => ({ slug: projectSlug(p) }));
+}
 
 /** A project link followed inside the site opens here, over the page; the URL still changes. */
 export default async function ProjectPopup({ params }: { params: Promise<{ slug: string }> }) {
