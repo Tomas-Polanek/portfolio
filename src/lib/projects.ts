@@ -5,6 +5,7 @@ import {
   type ProjectLanding,
   type ProjectRepo,
   projectIcons,
+  projectGallery,
   projectImages,
   projects as listed,
 } from "@/content/projects";
@@ -21,6 +22,8 @@ export type Project = {
   description: string;
   /** Screenshot (local path or raw.githubusercontent.com URL) opened by the "Preview" button. */
   image: string | undefined;
+  /** Extra screenshots for the project's page. */
+  gallery?: readonly string[];
   /** "Work in progress" badge. */
   inProgress: boolean;
   /** "Team school project" line. */
@@ -149,6 +152,7 @@ export async function getProjects(locale: Locale, t: Dictionary["projects"]): Pr
     tags: p.tags,
     ...t.items[p.repo],
     image: projectImages[p.repo],
+    gallery: projectGallery[p.repo],
     inProgress: p.teamInProgress === true,
     team: p.teamInProgress === true,
     private: p.private === true,

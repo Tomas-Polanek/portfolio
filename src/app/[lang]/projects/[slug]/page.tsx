@@ -92,6 +92,28 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </div>
         )}
+        {project.gallery && (
+          <ul className="mt-5 grid gap-5 md:grid-cols-2">
+            {project.gallery.map((src, i) => (
+              <li key={src}>
+                <a
+                  href={src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="v2-card relative block aspect-[1440/1000] overflow-hidden"
+                >
+                  <Image
+                    src={src}
+                    alt={`${project.title} – ${p.screenshot} ${i + 2}`}
+                    fill
+                    sizes="(min-width: 768px) 36rem, 94vw"
+                    className="object-cover object-top"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         {project.private && project.image && <p className="v2-faint mt-2 text-xs">{p.demoData}</p>}
 
         {landing && (
