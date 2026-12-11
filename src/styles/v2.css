@@ -446,37 +446,6 @@
   }
 }
 
-.v2-scrollHint {
-  position: absolute;
-  bottom: 2.5rem;
-  left: 50%;
-  display: block;
-  width: 1.5rem;
-  height: 2.4rem;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 999px;
-  transform: translateX(-50%);
-}
-
-.v2-scrollHint span {
-  position: absolute;
-  top: 0.45rem;
-  left: 50%;
-  width: 3px;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: var(--fg);
-  transform: translateX(-50%);
-  animation: v2-hint 1.8s ease-in-out infinite;
-}
-
-@keyframes v2-hint {
-  50% {
-    transform: translate(-50%, 0.7rem);
-    opacity: 0.2;
-  }
-}
-
 /* ---------- Buttons, pills ---------- */
 .v2-btn {
   display: inline-flex;

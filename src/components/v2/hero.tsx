@@ -66,9 +66,6 @@ export function Hero({
           ))}
         </dl>
       </div>
-      <a href="#about" className="v2-scrollHint" aria-label={t.nav.about}>
-        <span aria-hidden="true" />
-      </a>
     </section>
   );
 }
