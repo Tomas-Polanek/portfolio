@@ -54,8 +54,8 @@ export function Pi5Sketch() {
         <svg viewBox={viewBox} className={bs.piTop}>
           <defs>
             <linearGradient id="bs-pi-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" style={{ stopColor: "var(--fg)" }} />
-              <stop offset="1" stopColor="#71717a" />
+              <stop offset="0" stopColor="#e8c48a" />
+              <stop offset="1" stopColor="#d97706" />
             </linearGradient>
           </defs>
           <path d={board} className={bs.piBoard} />
@@ -97,7 +97,7 @@ export function Pi5Sketch() {
             width={12.6}
             height={12.6}
             rx={0.8}
-            style={{ stroke: "#c51a4a" }}
+            style={{ stroke: "#f59e0b" }}
           />
           <Label x={26} y={27.4}>
             BCM2712

@@ -31,9 +31,9 @@ export type PiScene = {
 };
 
 const PALETTES = {
-  // Monochrome lines; only the BCM2712 SoC in Raspberry Pi red.
-  dark: { a: "#fafafa", b: "#71717a", accent: "#c51a4a" },
-  light: { a: "#18181b", b: "#71717a", accent: "#c51a4a" },
+  // Warm "old terminal" lines, cream into amber; the BCM2712 SoC picks up the brightest amber.
+  dark: { a: "#f5e6c8", b: "#d97706", accent: "#fbbf24" },
+  light: { a: "#44260a", b: "#b45309", accent: "#d97706" },
 } as const;
 
 const DURATION = 600;
