@@ -1,0 +1,142 @@
+/* Buttons, pills and cards. Plain CSS, classes prefixed v2-; colour tokens in src/app/globals.css. */
+
+/* ---------- Buttons, pills ---------- */
+.v2-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--v2-r-sm);
+  background: color-mix(in srgb, var(--page) 60%, transparent);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--fg);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.v2-btn:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--fg);
+  box-shadow: 2px 2px 0 var(--fg);
+}
+
+.v2-btnSolid {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--page);
+}
+
+.v2-btnSolid:hover {
+  border-color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 88%, var(--page));
+}
+
+.v2-btnSm {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+.v2-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--v2-r-sm);
+  font-size: 0.85rem;
+}
+
+.v2-pillGlass {
+  padding: 0.25rem 0.65rem;
+  border-color: rgb(255 255 255 / 0.18);
+  background: rgb(10 10 12 / 0.55);
+  color: #fafafa;
+  font-size: 0.72rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.v2-tag {
+  font-family: var(--font-geist-mono);
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+
+.v2-tag:not(:last-child)::after {
+  content: " /";
+  color: var(--line-strong);
+}
+
+/* ---------- Cards ---------- */
+.v2-card {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--v2-radius);
+  background: var(--v2-card);
+}
+
+.v2-project {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.v2-project:hover {
+  transform: translate(-3px, -3px);
+  border-color: var(--fg);
+  box-shadow: 3px 3px 0 var(--fg);
+}
+
+.v2-shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin: 0.6rem 0.6rem 0;
+  overflow: hidden;
+  border-radius: var(--v2-r-sm);
+  background: var(--shot-bg);
+}
+
+.v2-shot img {
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.v2-project:hover .v2-shot img {
+  transform: scale(1.04);
+}
+
+.v2-shotGlyph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--faint);
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.v2-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.v2-row:last-child {
+  border-bottom: 0;
+}
+
+.v2-service {
+  padding: 1.5rem;
+  background: var(--v2-card);
+}

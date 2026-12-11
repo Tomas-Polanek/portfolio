@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Design tokens (dark only). Brand = the cobalt accent. Components and sections: src/styles/v2.css. */
+/* Design tokens (dark only). Brand = the cobalt accent. Components and sections: src/styles/*.css. */
 :root {
   --page: #050506;
   --tile: #111113;

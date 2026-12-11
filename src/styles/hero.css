@@ -1,0 +1,95 @@
+/* Waves behind the home page and the hero. Plain CSS, classes prefixed v2-; colour tokens in src/app/globals.css. */
+
+/* ---------- Waves behind the whole home page ---------- */
+/* Light page-coloured halo so section text stays readable over the waves (one small shadow: more layers cost ~40% fps). */
+.v2-section {
+  text-shadow: 0 0 6px var(--page);
+}
+.v2-section :is(input, textarea) {
+  background-color: color-mix(in srgb, var(--page) 85%, transparent);
+}
+
+/* One fixed layer, same strength over the whole page. */
+.v2-wavesBg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ---------- Hero ---------- */
+.v2-hero {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Soft scrim behind the text so the lines never fight the headline. */
+.v2-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 70% at 18% 50%, color-mix(in srgb, var(--page) 85%, transparent), transparent 75%);
+  pointer-events: none;
+}
+
+.v2-heroInner {
+  position: relative;
+  width: min(100% - 3.5rem, 72rem);
+  margin-inline: auto;
+  padding-block: 8rem 6rem;
+  pointer-events: none;
+}
+
+.v2-heroInner a {
+  pointer-events: auto;
+}
+
+.v2-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  max-width: 40rem;
+}
+
+.v2-pulse {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #22c55e;
+}
+
+.v2-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: v2-pulse 2s ease-out infinite;
+}
+
+@keyframes v2-pulse {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+.v2-rise {
+  animation: v2-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes v2-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+    filter: blur(6px);
+  }
+}

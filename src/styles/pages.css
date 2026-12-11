@@ -1,0 +1,182 @@
+/* Homelab model, site history, grain, project popup, link cards. Plain CSS, classes prefixed v2-; colour tokens in src/app/globals.css. */
+
+/* ---------- Homelab teaser: interactive wireframe model (three.js, lazy) ---------- */
+
+.v2-pi3d {
+  position: relative;
+  z-index: 1;
+  flex: 1.4 1 0;
+  min-height: 10.5rem;
+  max-height: 20rem;
+  margin-top: -0.25rem;
+}
+
+.v2-pi3d > .v2-pi {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  margin: 0;
+  transition: opacity 0.5s ease;
+}
+
+.v2-pi3dCanvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.v2-pi3dCanvas {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.v2-pi3dCanvas > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.v2-pi3d[data-ready] > .v2-pi {
+  opacity: 0;
+}
+
+.v2-pi3d[data-ready] > .v2-pi3dCanvas {
+  opacity: 1;
+}
+
+.v2-pi3dBtn {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+/* ---------- Site history (/history) ---------- */
+.v2-histCard {
+  display: grid;
+  overflow: hidden;
+}
+
+.v2-histCard .v2-shot {
+  margin: 0.6rem 0.6rem 0;
+}
+
+@media (min-width: 768px) {
+  .v2-histCard {
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
+  }
+  .v2-histCard .v2-shot {
+    margin: 0.6rem;
+  }
+}
+
+/* Grain behind subpages (Noise), stretched like the React Bits original. */
+.v2-noise {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+/* Project popup (intercepted /projects/[slug]); the page underneath does not scroll while it is open. */
+html:has(.v2-projectModal[open]) {
+  overflow: hidden;
+}
+
+.v2-projectModal {
+  width: min(94vw, 1100px);
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 1.25rem;
+  background: var(--page);
+  color: var(--fg);
+  overscroll-behavior: contain;
+}
+
+.v2-projectModal::backdrop {
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.v2-projectModalInner {
+  position: relative;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.v2-projectModalClose {
+  position: absolute;
+  top: clamp(1rem, 3vw, 2rem);
+  right: clamp(1rem, 3vw, 2rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v2-projectModal[open] {
+    animation: v2-modalIn 0.25s ease-out;
+  }
+}
+
+@keyframes v2-modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Stack chips beside the project's GitHub / live buttons. */
+.v2-detailStack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: 0.25rem;
+}
+
+/* Popup: softer, rounder frame and screenshots. */
+.v2-projectModal {
+  border-radius: 1.75rem;
+}
+
+.v2-projectModal .v2-card,
+.v2-projectModal .v2-detailShot {
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+/* Full-width link card (Celý homelab, Historie webu). */
+.v2-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.v2-cta:hover {
+  border-color: var(--brand-b);
+  background: color-mix(in srgb, var(--brand-b) 8%, var(--v2-card));
+}
+
+.v2-ctaTitle {
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.v2-ctaTitle [aria-hidden] {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.v2-cta:hover .v2-ctaTitle [aria-hidden] {
+  transform: translateX(0.3em);
+}

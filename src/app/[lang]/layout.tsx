@@ -5,7 +5,13 @@ import { site } from "@/content/site";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { defaultLocale, locales } from "@/lib/locales";
 import "../globals.css";
-import "@/styles/v2.css";
+import "@/styles/base.css";
+import "@/styles/nav.css";
+import "@/styles/hero.css";
+import "@/styles/ui.css";
+import "@/styles/sections.css";
+import "@/styles/shared.css";
+import "@/styles/pages.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "latin-ext"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin", "latin-ext"] });

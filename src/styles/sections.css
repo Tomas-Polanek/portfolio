@@ -1,0 +1,418 @@
+/* Home sections, subpages and the 404. Plain CSS, classes prefixed v2-; colour tokens in src/app/globals.css. */
+
+/* Timeline (after React Bits Pro "Timeline 1", rebuilt) */
+.v2-tl {
+  position: relative;
+  padding-block: 1rem;
+}
+
+.v2-tlSpine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.1rem;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+/* The bright part of the spine grows with the scroll position through the list. */
+.v2-tlSpine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--fg), color-mix(in srgb, var(--fg) 40%, transparent));
+  transform-origin: top;
+}
+
+@supports (animation-timeline: view()) {
+  .v2-tlSpine::after {
+    animation: v2-spine linear both;
+    animation-timeline: view();
+    animation-range: cover 10% cover 60%;
+  }
+
+  .v2-tlCard {
+    animation: v2-tl-in linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
+}
+
+@keyframes v2-spine {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes v2-tl-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+.v2-tlItem {
+  position: relative;
+  padding-left: 3.5rem;
+}
+
+.v2-tlDot {
+  position: absolute;
+  top: 1.1rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--v2-r-sm);
+  background: var(--page);
+  color: var(--fg);
+}
+
+.v2-tlCard {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--v2-radius);
+  background: var(--v2-card);
+}
+
+/* From md the spine moves to the centre and entries alternate sides. */
+@media (min-width: 768px) {
+  .v2-tlSpine {
+    left: 50%;
+  }
+
+  .v2-tlItem {
+    width: 50%;
+    padding: 0 3rem 0 0;
+  }
+
+  .v2-tlItem:nth-of-type(even) {
+    margin-left: 50%;
+    padding: 0 0 0 3rem;
+  }
+
+  .v2-tlDot {
+    left: auto;
+    right: -1.1rem;
+  }
+
+  .v2-tlItem:nth-of-type(even) .v2-tlDot {
+    right: auto;
+    left: -1.1rem;
+  }
+
+  .v2-tlItem:nth-of-type(odd) .v2-tlCard {
+    text-align: right;
+  }
+}
+
+/* ---------- Contact ---------- */
+.v2-contact {
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.v2-email {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: clamp(1.1rem, 2.3vw, 1.8rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: copy;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.v2-email:hover {
+  text-decoration-color: var(--fg);
+}
+
+/* ---------- Footer ---------- */
+.v2-footer {
+  padding: clamp(6rem, 14vw, 10rem) 0 3rem;
+}
+
+.v2-footName {
+  margin-bottom: 2.5rem;
+  font-size: clamp(3rem, 13vw, 10rem);
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  /* Half-filled letters with a strong edge; --fg flips with the theme. */
+  color: color-mix(in srgb, var(--fg) 50%, transparent);
+  -webkit-text-stroke: 2px var(--fg);
+  white-space: nowrap;
+}
+/* The pill logo loop inside the skills card sits a little lower. */
+.v2-card .v2-logoLoop {
+  margin-top: 2rem;
+}
+
+/* ---------- Homelab 3D model ---------- */
+.v2-card .v2-pi3d {
+  flex: none;
+  height: clamp(18rem, 42vw, 28rem);
+  min-height: 0;
+  max-height: none;
+  margin-top: 0;
+}
+
+/* ---------- Subpages ---------- */
+.v2-pageHero {
+  padding-block: clamp(8rem, 16vw, 11rem) clamp(2.5rem, 6vw, 4rem);
+}
+
+.v2-pageTitle {
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.v2-pageTitle .v2-mono,
+.v2-pageTitle.v2-blurTitle > span:last-child {
+  font-size: 0.94em;
+}
+
+.v2-detailShot {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--shot-bg);
+}
+
+/* The project title's link covers the whole card; the buttons sit above it. */
+.v2-project {
+  position: relative;
+}
+
+.v2-projectLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.v2-projectLink:focus-visible {
+  outline: none;
+}
+
+.v2-project:has(.v2-projectLink:focus-visible) {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.v2-nextProject {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  transition: border-color 0.3s ease;
+}
+
+.v2-nextProject:hover {
+  border-color: var(--line-strong);
+}
+
+.v2-nextTitle {
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-project:hover,
+  .v2-btn:hover {
+    transform: none;
+  }
+
+  .v2-caret {
+    animation: none;
+  }
+}
+
+/* ---------- Skills loop ---------- */
+.v2-skillsLoop {
+  color: var(--fg);
+}
+
+/* ---------- Contact (after React Bits Pro "Contact 2", rebuilt) ---------- */
+.v2-pitch {
+  font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.v2-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--v2-r-sm);
+  background: color-mix(in srgb, var(--fg) 10%, var(--page));
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.v2-link {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+
+.v2-link:hover {
+  color: var(--fg);
+  text-decoration-color: currentColor;
+}
+
+.v2-contactTitle {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+/* The shared form, restyled: bare underline fields, white pill button, no star border. */
+.v2-form form {
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.v2-form form > div:first-child {
+  gap: 1.75rem;
+}
+
+.v2-form label > span {
+  font-size: 0.78rem;
+  color: var(--faint);
+}
+
+.v2-form .v2-field {
+  padding: 0.5rem 0 0.7rem;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  font-size: 1.05rem;
+  transition: border-color 0.2s ease;
+}
+
+.v2-form .v2-field:focus-visible {
+  outline: none;
+  border-color: var(--fg);
+}
+
+.v2-form .v2-formBtn {
+  padding: 0.8rem 1.6rem;
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--page);
+}
+
+.v2-form .v2-formBtn:hover {
+  box-shadow: none;
+}
+
+.v2-form .v2-star::before {
+  display: none;
+}
+
+/* ---------- 404 (after React Bits Pro "404 5", rebuilt) ---------- */
+.v2-404 {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+}
+
+.v2-404Cards {
+  position: absolute;
+  inset: 0;
+}
+
+.v2-404Title {
+  max-width: 16ch;
+  margin-inline: auto;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.v2-404Card {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  place-items: center;
+  width: var(--s);
+  aspect-ratio: 1;
+  border-radius: var(--v2-radius);
+  transform: translate(-50%, -50%) rotate(var(--r));
+  animation:
+    v2-404-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    v2-404-float 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 70ms), calc(var(--i) * -0.8s);
+}
+
+.v2-404Card svg {
+  width: 38%;
+  height: 38%;
+}
+
+.v2-404Card[data-tone="light"] {
+  background: var(--fg);
+  color: var(--page);
+}
+
+.v2-404Card[data-tone="dark"] {
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--fg) 12%, var(--page));
+  color: var(--fg);
+}
+
+.v2-404Card[data-tone="brand"] {
+  background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
+  color: #fff;
+}
+
+@keyframes v2-404-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 40%) rotate(0deg) scale(0.6);
+  }
+}
+
+@keyframes v2-404-float {
+  50% {
+    transform: translate(-50%, calc(-50% - 10px)) rotate(calc(var(--r) * 0.8));
+  }
+}
+
+@media (max-width: 639px) {
+  .v2-404Card {
+    width: calc(var(--s) * 0.6);
+    border-radius: var(--v2-r-sm);
+  }
+}
