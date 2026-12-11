@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
-import { ExternalIcon, ForkIcon, GitHubIcon, ProjectGlyph } from "@/components/icons";
+import { ExternalIcon, ForkIcon, GitHubIcon, LockIcon, ProjectGlyph } from "@/components/icons";
 import { PageHero } from "@/components/v2/page-hero";
 import { Shell } from "@/components/v2/shell";
 import { projects as listed } from "@/content/projects";
@@ -45,7 +45,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** One project: hero with links, large screenshot, then stack and repository facts. */
 export default async function ProjectPage({ params }: Props) {
   const { t, locale, all, index, project, slug } = await load(params);
-  const info = await getRepoInfo(project.repo, project.owner);
+  const info = project.private ? null : await getRepoInfo(project.repo, project.owner);
+  const landing = project.landing;
   const codeUrl = info?.url ?? `https://github.com/${project.owner}/${project.repo}`;
   const next = all[(index + 1) % all.length];
   const p = t.projects;
@@ -54,9 +55,15 @@ export default async function ProjectPage({ params }: Props) {
     <Shell t={t} locale={locale} path={`/projects/${slug}`} page="projects">
       <PageHero back={{ href: `/${locale}#projects`, label: p.allProjects }} title={project.title} lead={project.description}>
         <div className="flex flex-wrap gap-2">
-          <a href={codeUrl} target="_blank" rel="noopener noreferrer" className="v2-btn v2-btnSolid">
-            <GitHubIcon width={16} height={16} /> {p.code}
-          </a>
+          {project.private ? (
+            <span className="v2-pill inline-flex items-center gap-1.5">
+              <LockIcon width={14} height={14} /> {p.privateRepo}
+            </span>
+          ) : (
+            <a href={codeUrl} target="_blank" rel="noopener noreferrer" className="v2-btn v2-btnSolid">
+              <GitHubIcon width={16} height={16} /> {p.code}
+            </a>
+          )}
           {info?.homepage && (
             <a href={info.homepage} target="_blank" rel="noopener noreferrer" className="v2-btn">
               {p.live} <ExternalIcon width={14} height={14} />
@@ -66,22 +73,49 @@ export default async function ProjectPage({ params }: Props) {
       </PageHero>
 
       <div className="v2-container">
-        <div className="v2-card v2-detailShot v2-rise" style={{ "--d": "0.4s" } as CSSProperties}>
-          {project.image ? (
-            <Image
-              src={project.image}
-              alt={`${project.title} – ${p.screenshot}`}
-              fill
-              priority
-              sizes="(min-width: 1200px) 72rem, 94vw"
-              className="object-cover object-top"
-            />
-          ) : (
-            <span className="v2-shotGlyph" aria-hidden="true">
-              <ProjectGlyph name={project.icon} width={72} height={72} />
-            </span>
-          )}
-        </div>
+        {/* A private project without a screenshot skips the empty glyph frame. */}
+        {(project.image || !project.private) && (
+          <div className="v2-card v2-detailShot v2-rise" style={{ "--d": "0.4s" } as CSSProperties}>
+            {project.image ? (
+              <Image
+                src={project.image}
+                alt={`${project.title} – ${p.screenshot}`}
+                fill
+                priority
+                sizes="(min-width: 1200px) 72rem, 94vw"
+                className="object-cover object-top"
+              />
+            ) : (
+              <span className="v2-shotGlyph" aria-hidden="true">
+                <ProjectGlyph name={project.icon} width={72} height={72} />
+              </span>
+            )}
+          </div>
+        )}
+        {project.private && project.image && <p className="v2-faint mt-2 text-xs">{p.demoData}</p>}
+
+        {landing && (
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
+            <section className="v2-card p-6 sm:p-8" aria-labelledby="why-title">
+              <h2 id="why-title" className="v2-label">
+                {p.why}
+              </h2>
+              <p className="v2-muted mt-4 leading-relaxed">{landing.why}</p>
+              <h2 className="v2-label mt-8">{p.role}</h2>
+              <p className="v2-muted mt-4 leading-relaxed">{landing.role}</p>
+            </section>
+            <section className="v2-card p-6 sm:p-8" aria-labelledby="how-title">
+              <h2 id="how-title" className="v2-label">
+                {p.how}
+              </h2>
+              <ul className="v2-muted mt-4 list-disc space-y-2 pl-5 leading-relaxed">
+                {landing.how.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        )}
 
         <div className="mt-5 grid gap-5 md:grid-cols-[1.4fr_1fr]">
           <section className="v2-card p-6 sm:p-8" aria-labelledby="stack-title">
@@ -107,34 +141,40 @@ export default async function ProjectPage({ params }: Props) {
             <h2 id="repo-title" className="v2-label">
               {p.repository}
             </h2>
-            <dl className="mt-3">
-              <div className="v2-row">
-                <dt className="v2-faint text-sm">GitHub</dt>
-                <dd className="font-mono text-sm sm:text-right">
-                  {project.owner}/{project.repo}
-                </dd>
-              </div>
-              {info?.language && (
+            {project.private ? (
+              <p className="v2-muted mt-4 flex gap-2 text-sm leading-relaxed">
+                <LockIcon width={16} height={16} className="mt-0.5 shrink-0" /> {landing?.privateNote ?? p.privateRepo}
+              </p>
+            ) : (
+              <dl className="mt-3">
                 <div className="v2-row">
-                  <dt className="v2-faint text-sm">{p.language}</dt>
-                  <dd className="text-sm sm:text-right">{info.language}</dd>
+                  <dt className="v2-faint text-sm">GitHub</dt>
+                  <dd className="font-mono text-sm sm:text-right">
+                    {project.owner}/{project.repo}
+                  </dd>
                 </div>
-              )}
-              {info && (
-                <div className="v2-row">
-                  <dt className="v2-faint text-sm">{p.updated}</dt>
-                  <dd className="text-sm sm:text-right">{formatMonthYear(locale, info.pushedAt)}</dd>
-                </div>
-              )}
-              {info?.forkOf && (
-                <div className="v2-row">
-                  <dt className="v2-faint inline-flex items-center gap-1.5 text-sm">
-                    <ForkIcon width={14} height={14} /> {p.forkOf}
-                  </dt>
-                  <dd className="font-mono text-sm sm:text-right">{info.forkOf}</dd>
-                </div>
-              )}
-            </dl>
+                {info?.language && (
+                  <div className="v2-row">
+                    <dt className="v2-faint text-sm">{p.language}</dt>
+                    <dd className="text-sm sm:text-right">{info.language}</dd>
+                  </div>
+                )}
+                {info && (
+                  <div className="v2-row">
+                    <dt className="v2-faint text-sm">{p.updated}</dt>
+                    <dd className="text-sm sm:text-right">{formatMonthYear(locale, info.pushedAt)}</dd>
+                  </div>
+                )}
+                {info?.forkOf && (
+                  <div className="v2-row">
+                    <dt className="v2-faint inline-flex items-center gap-1.5 text-sm">
+                      <ForkIcon width={14} height={14} /> {p.forkOf}
+                    </dt>
+                    <dd className="font-mono text-sm sm:text-right">{info.forkOf}</dd>
+                  </div>
+                )}
+              </dl>
+            )}
           </section>
         </div>
 

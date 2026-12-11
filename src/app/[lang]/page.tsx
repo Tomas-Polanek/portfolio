@@ -13,7 +13,7 @@ import { getProjects } from "@/lib/projects";
 export default async function Home() {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
   const projects = await getProjects(locale, t.projects);
-  const infos = await Promise.all(projects.map((p) => getRepoInfo(p.repo, p.owner)));
+  const infos = await Promise.all(projects.map((p) => (p.private ? null : getRepoInfo(p.repo, p.owner))));
 
   return (
     <Shell t={t} locale={locale}>
