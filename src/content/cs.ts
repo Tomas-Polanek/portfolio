@@ -68,14 +68,11 @@ export const cs = {
     ],
   },
   overview: {
-    basedIn: "Žiju v",
     explodeBuild: "Rozložit sestavu Raspberry Pi",
     servicesCount: (n: number) =>
       `${n} ${n === 1 ? "služba" : n >= 2 && n <= 4 ? "služby" : "služeb"} v Dockeru`,
     projectsCount: (n: number) =>
       `${n} ${n === 1 ? "projekt" : n >= 2 && n <= 4 ? "projekty" : "projektů"}`,
-    totalStars: "hvězdiček",
-    lastPush: "Poslední push",
   },
   projects: {
     title: "Projekty",

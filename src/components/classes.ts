@@ -1,67 +1,17 @@
 /*
  * Class names of the site's plain CSS (this project's Turbopack CSS rule disables CSS modules, so
- * the files are global and the names prefixed).
+ * the files are global and the names prefixed). Both sets live at the end of src/styles/v2.css.
  */
 
-/** Tokens, tiles, chips, project cards: src/styles/tiles.css (bn-*). */
+/** Text, button and star border used by the contact form (bn-*). */
 export const s = {
-  aAbout: "bn-aAbout",
-  aGh: "bn-aGh",
-  aLab: "bn-aLab",
-  aLoc: "bn-aLoc",
-  aSkills: "bn-aSkills",
   btn: "bn-btn",
-  chip: "bn-chip",
-  chipMono: "bn-chipMono",
-  dot: "bn-dot",
-  eyebrow: "bn-eyebrow",
-  faint: "bn-faint",
-  gradText: "bn-gradText",
-  iconBtn: "bn-iconBtn",
-  iconWell: "bn-iconWell",
-  introFade: "bn-introFade",
-  introLetter: "bn-introLetter",
-  lift: "bn-lift",
-  mapGrid: "bn-mapGrid",
   muted: "bn-muted",
-  orb: "bn-orb",
-  pin: "bn-pin",
-  logoLoop: "bn-logoLoop",
-  logoTrack: "bn-logoTrack",
-  logo: "bn-logo",
-  projAll: "bn-projAll",
-  project: "bn-project",
-  projectInner: "bn-projectInner",
-  prompt: "bn-prompt",
-  reveal: "bn-reveal",
-  roleText: "bn-roleText",
-  shiny: "bn-shiny",
-  root: "bn-root",
   star: "bn-star",
-  specRow: "bn-specRow",
-  terminalBar: "bn-terminalBar",
-  tile: "bn-tile",
-  wipDot: "bn-wipDot",
 } as const;
 
-/** Page layout, side panel, glass layer, homelab teaser and Pi sketch: src/styles/layout.css (bs-*). */
+/** Flat Raspberry Pi sketch shown until the 3D model loads (bs-*). */
 export const bs = {
-  layout: "bs-layout",
-  column: "bs-column",
-  content: "bs-content",
-  navLink: "bs-navLink",
-  navLine: "bs-navLine",
-  navFill: "bs-navFill",
-  bar: "bs-bar",
-  menu: "bs-menu",
-  barBtn: "bs-barBtn",
-  navChip: "bs-navChip",
-  heroGrid: "bs-heroGrid",
-  projGrid: "bs-projGrid",
-  labTile: "bs-labTile",
-  labBody: "bs-labBody",
-  labText: "bs-labText",
-  labLink: "bs-labLink",
   pi: "bs-pi",
   piStage: "bs-piStage",
   piShadow: "bs-piShadow",
@@ -72,15 +22,4 @@ export const bs = {
   piFill: "bs-piFill",
   piAccent: "bs-piAccent",
   piLabel: "bs-piLabel",
-  sideArt: "bs-sideArt",
-  sideLeft: "bs-sideLeft",
-  sideRight: "bs-sideRight",
-  sidePi: "bs-sidePi",
-  git: "bs-git",
-  gitHead: "bs-gitHead",
-  commit: "bs-commit",
-  commitDot: "bs-commitDot",
-  commitHash: "bs-commitHash",
-  commitLanes: "bs-commitLanes",
-  commitMsg: "bs-commitMsg",
 } as const;

@@ -2,11 +2,12 @@ import type { MetadataRoute } from "next";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { defaultLocale, locales } from "@/lib/locales";
-import { projectSlug } from "@/lib/projects";
+import { getTaggedProjects, projectSlug } from "@/lib/projects";
 
-/** Home, homelab and every curated project page, each in both languages. */
-export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/homelab", ...projects.map((p) => `/projects/${projectSlug(p)}`)];
+/** Home, homelab and every project page (curated and GitHub-tagged), each in both languages. */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const slugs = new Set([...projects, ...(await getTaggedProjects())].map(projectSlug));
+  const paths = ["", "/homelab", ...[...slugs].map((slug) => `/projects/${slug}`)];
   return paths.flatMap((path) => {
     const languages = {
       ...Object.fromEntries(locales.map((l) => [l, `${site.url}/${l}${path}`])),

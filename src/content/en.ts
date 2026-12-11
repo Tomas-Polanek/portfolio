@@ -55,12 +55,9 @@ export const en: Dictionary = {
     ],
   },
   overview: {
-    basedIn: "Based in",
     explodeBuild: "Explode the Raspberry Pi build",
     servicesCount: (n: number) => `${n} ${n === 1 ? "service" : "services"} in Docker`,
     projectsCount: (n: number) => `${n} ${n === 1 ? "project" : "projects"}`,
-    totalStars: "stars",
-    lastPush: "Last push",
   },
   projects: {
     title: "Projects",

@@ -1008,3 +1008,330 @@
     border-radius: var(--v2-r-sm);
   }
 }
+
+/* ---------- Shared pieces (contact form, screenshot dialog, Pi sketch) ---------- */
+
+.bn-muted {
+  color: var(--muted);
+}
+
+/* Buttons */
+.bn-btn,
+.bn-iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Text button in the icon-well style: brand tint over the raised tile colour, hairline border. */
+.bn-btn {
+  border: 1px solid var(--line-strong);
+  background:
+    linear-gradient(135deg, rgb(180 83 9 / 0.16), rgb(217 119 6 / 0.16)),
+    var(--tile-2);
+  color: var(--fg);
+  padding: 0.7rem 1.25rem;
+}
+
+.bn-btn:hover {
+  transform: translateY(-1px);
+  background:
+    linear-gradient(135deg, rgb(180 83 9 / 0.26), rgb(217 119 6 / 0.26)),
+    var(--tile-2);
+  box-shadow: 0 0 0 4px rgb(217 119 6 / 0.16);
+}
+
+.bn-iconBtn:hover,
+a.bn-chip:hover {
+  background: var(--chip-hover);
+}
+
+.bn-iconBtn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line-strong);
+  background: var(--chip);
+  color: var(--fg);
+  font-family: var(--font-geist-mono);
+  font-size: 0.8rem;
+}
+
+/* Screenshot dialog */
+.bn-shot {
+  width: min(94vw, 1100px);
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background: var(--tile);
+  color: var(--fg);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
+  overflow: hidden;
+}
+
+.bn-shot::backdrop {
+  background: rgb(5 5 12 / 0.7);
+  backdrop-filter: blur(6px);
+}
+
+.bn-shot[open] {
+  animation: bn-shot-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes bn-shot-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+.bn-shotInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 92dvh;
+}
+
+.bn-shotImage {
+  position: relative;
+  flex: 0 1 auto;
+  aspect-ratio: 16 / 10;
+  max-height: 70dvh;
+  background: var(--shot-bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.bn-shotImage img {
+  object-fit: contain;
+}
+
+.bn-shotText {
+  padding: 1.1rem 1.4rem 1.3rem;
+  overflow-y: auto;
+}
+
+.bn-shotClose {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: color-mix(in srgb, var(--tile) 88%, transparent);
+}
+
+/* ============================================================
+   Homelab
+
+/* Contact form fields: hairline border, faint tint that follows the theme. */
+.bn-field {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+  color: var(--fg);
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  outline: none;
+}
+.bn-field:focus-visible {
+  border-color: var(--brand-a);
+}
+
+/* ---- React Bits inspired effects, CSS only. Reduced motion: the rules above stop every animation. ---- */
+
+/* Scroll Reveal (About): each word goes from dim to full as it scrolls in. Words already in view on
+   load sit past the range, so they render fully. No support → plain text. */
+@supports (animation-timeline: view()) {
+  .bn-reveal {
+    animation: bn-reveal linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 35%;
+  }
+}
+
+@keyframes bn-reveal {
+  from {
+    opacity: 0.15;
+  }
+}
+
+
+/* Star Border (contact submit, Live link): a short brand arc runs around the border. */
+@property --bn-star {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.bn-star {
+  position: relative;
+}
+
+.bn-star::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--bn-star), transparent 0 70%, var(--brand-b) 85%, var(--brand-a) 95%, transparent);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: bn-star 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes bn-star {
+  to {
+    --bn-star: 360deg;
+  }
+}
+
+.bs-pi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 10.5rem;
+  margin-top: -0.25rem;
+  perspective: 900px;
+}
+
+.bs-piStage {
+  position: relative;
+  width: min(88%, 250px);
+  aspect-ratio: 92 / 62;
+  transform-style: preserve-3d;
+  transform: rotateX(54deg) rotateZ(-32deg);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bs-piStage > svg,
+.bs-piShadow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bs-piShadow {
+  border-radius: 12px;
+  background: rgb(0 0 0 / 0.55);
+  filter: blur(14px);
+  transform: translateZ(-24px);
+}
+
+[data-theme="light"] .bs-piShadow {
+  background: rgb(68 40 10 / 0.2);
+}
+
+.bs-piBase {
+  transform: translateZ(-4px);
+}
+
+.bs-piBase path {
+  fill: var(--line-strong);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.bs-piTop {
+  color: color-mix(in srgb, var(--fg) 72%, transparent);
+}
+
+.bs-piTop :is(rect, circle, path, line) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+
+.bs-piTop .bs-piBoard {
+  fill: var(--tile-2);
+  stroke: url(#bs-pi-grad);
+  stroke-width: 1.3;
+}
+
+.bs-piTop .bs-piFaint {
+  opacity: 0.5;
+}
+
+.bs-piTop .bs-piFill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.bs-piTop .bs-piAccent {
+  stroke: url(#bs-pi-grad);
+}
+
+.bs-piLabel {
+  fill: var(--faint);
+  font-family: var(--font-geist-mono);
+  font-size: 2.1px;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Homelab teaser: interactive wireframe model (three.js, lazy) ---------- */
+
+.bs-pi3d {
+  position: relative;
+  z-index: 1;
+  flex: 1.4 1 0;
+  min-height: 10.5rem;
+  max-height: 20rem;
+  margin-top: -0.25rem;
+}
+
+.bs-pi3d > .bs-pi {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  margin: 0;
+  transition: opacity 0.5s ease;
+}
+
+.bs-pi3dCanvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bs-pi3dCanvas {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.bs-pi3dCanvas > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bs-pi3d[data-ready] > .bs-pi {
+  opacity: 0;
+}
+
+.bs-pi3d[data-ready] > .bs-pi3dCanvas {
+  opacity: 1;
+}
+
+.bs-pi3dBtn {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}

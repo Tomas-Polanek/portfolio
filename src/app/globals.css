@@ -1,6 +1,53 @@
 @import "tailwindcss";
 
-/* Design tokens, tiles and layout live in src/styles/tiles.css and src/styles/layout.css. */
+/* Design tokens: dark by default; the inline script in the layout sets <html data-theme="light"> before
+   first paint. Brand = the amber of the dune waves. Components and sections: src/styles/v2.css. */
+:root {
+  --page: #050506;
+  --tile: #111113;
+  --tile-2: #18181b;
+  --line: rgb(255 255 255 / 0.07);
+  --line-strong: rgb(255 255 255 / 0.12);
+  --fg: #fafafa;
+  --muted: #a1a1aa;
+  --faint: #8b8b94;
+  --brand-a: #b45309;
+  --brand-b: #d97706;
+  --chip: rgb(255 255 255 / 0.05);
+  --chip-hover: rgb(255 255 255 / 0.1);
+  --shot-bg: #16161a;
+  color-scheme: dark;
+}
+
+/* Page wrapper (Shell, 404). */
+.bn-root {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--page);
+  color: var(--fg);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+[data-theme="light"] {
+  --page: #f6f1e9;
+  --tile: #fffdf9;
+  --tile-2: #fbf7f0;
+  --line: rgb(68 40 10 / 0.08);
+  --line-strong: rgb(68 40 10 / 0.15);
+  --fg: #1c1917;
+  --muted: #57534e;
+  --faint: #5c554f;
+  --brand-a: #92400e;
+  --brand-b: #b45309;
+  --chip: #efe8dd;
+  --chip-hover: #e7dccd;
+  --shot-bg: #eee6da;
+  color-scheme: light;
+}
 
 @theme inline {
   --font-sans: var(--font-geist-sans);

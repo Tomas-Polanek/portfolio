@@ -7,8 +7,6 @@ import { defaultLocale, locales } from "@/lib/locales";
 import { themeBootScript } from "@/lib/theme";
 import { ThemeSync } from "@/components/theme-sync";
 import "../globals.css";
-import "@/styles/tiles.css";
-import "@/styles/layout.css";
 import "@/styles/v2.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "latin-ext"] });
