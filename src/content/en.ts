@@ -16,9 +16,6 @@ export const en: Dictionary = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },
-  theme: {
-    toggle: "Toggle light / dark mode",
-  },
   language: {
     switchLabel: "Přepnout do češtiny",
     switchShort: "CZ",
@@ -529,7 +526,7 @@ export const en: Dictionary = {
         label: "Version 3",
         date: "December 2026",
         title: "Amber dunes",
-        text: "The current version. A simpler full-width layout, a floating navigation and amber waves in the background that react to the cursor. A sand-toned light theme and separate pages for projects and the homelab.",
+        text: "The current version. A simpler full-width layout, a floating navigation and amber waves in the background that react to the cursor. A cobalt accent, projects in a popup and separate pages for the homelab and this history.",
         stack: ["Next.js", "React Bits", "WebGL", "Tailwind CSS", "Vercel"],
         learned: "WebGL, pulling the design into one style, and care for performance and accessibility: contrast, keyboard use and respecting reduced motion.",
         image: "/history/v3.webp",

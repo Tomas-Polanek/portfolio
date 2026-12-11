@@ -29,9 +29,6 @@ export const cs = {
     openMenu: "Otevřít menu",
     closeMenu: "Zavřít menu",
   },
-  theme: {
-    toggle: "Přepnout světlý / tmavý režim",
-  },
   language: {
     switchLabel: "Switch to English",
     switchShort: "EN",
@@ -548,7 +545,7 @@ export const cs = {
         label: "Verze 3",
         date: "Prosinec 2026",
         title: "Jantarové duny",
-        text: "Současná verze. Jednodušší rozložení na celou šířku, plovoucí navigace a jantarové vlny v pozadí, které reagují na kurzor. Světlý režim v písečných tónech a samostatné stránky pro projekty a homelab.",
+        text: "Současná verze. Jednodušší rozložení na celou šířku, plovoucí navigace a jantarové vlny v pozadí, které reagují na kurzor. Kobaltový akcent, projekty ve vyskakovacím okně a samostatné stránky pro homelab a historii.",
         stack: ["Next.js", "React Bits", "WebGL", "Tailwind CSS", "Vercel"],
         learned: "WebGL, sladění designu do jednoho stylu a práce s výkonem a přístupností: kontrast, ovládání z klávesnice a ohled na omezený pohyb.",
         image: "/history/v3.webp",

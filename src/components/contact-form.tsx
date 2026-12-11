@@ -71,7 +71,7 @@ export function ContactForm({ t, locale }: { t: Dictionary["contact"]["form"]; l
             widgetId.current = turnstile.render(container, {
               sitekey: TURNSTILE_SITE_KEY,
               language: locale,
-              theme: document.documentElement.dataset.theme === "light" ? "light" : "dark",
+              theme: "dark",
               appearance: "interaction-only",
               size: "flexible",
               callback: (value: string) => setToken(value),

@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { CloseIcon, MenuIcon } from "@/components/icons";
 import { LanguageSwitch } from "@/components/language-switch";
 import { type NavItem, useScrollspy } from "@/components/panel/use-scrollspy";
-import { ThemeButton } from "@/components/theme-button";
 import { site } from "@/content/site";
 import type { Locale } from "@/lib/locales";
 
@@ -16,7 +15,6 @@ import type { Locale } from "@/lib/locales";
 export function Nav({
   items,
   label,
-  themeLabel,
   menuLabels,
   cta,
   language,
@@ -26,7 +24,6 @@ export function Nav({
 }: {
   items: NavItem[];
   label: string;
-  themeLabel: string;
   menuLabels: { open: string; close: string };
   cta: string;
   language: { target: Locale; label: string; short: string; path?: string };
@@ -83,7 +80,6 @@ export function Nav({
         </span>
 
         <div className="v2-navEnd">
-          <ThemeButton label={themeLabel} className="v2-navIcon" />
           <LanguageSwitch {...language} className="v2-navIcon font-mono text-xs font-semibold" />
           <a href={`${base}#contact`} className="v2-btn v2-btnSolid v2-btnSm v2-navCta">
             {cta} <span aria-hidden="true">→</span>

@@ -12,7 +12,7 @@ Personal portfolio of a Software Development student in Prague: projects pulled 
 
 ## Features
 
-- **One-page CV** with a floating nav pill, dark theme by default and a warm sand light theme.
+- **One-page CV** with a floating nav pill, in a single dark theme.
 - **Dune waves with a cobalt accent** – an amber WebGL line field ([React Bits](https://reactbits.dev) Waves) fixed behind the home page that turns cobalt around the cursor, a matching fluid trail (Splash Cursor) and a cobalt surname in the hero. Both effects switch off with `prefers-reduced-motion` and the trail only runs with a mouse.
 - **Two languages** – `/cs` and `/en`, the root redirects by the saved choice or the browser language.
 - **Projects from GitHub** – curated list plus any repository with the `portfolio` topic; language, last push and the homepage link refresh daily. A daily GitHub Action proposes new projects as a pull request.
@@ -27,12 +27,11 @@ Personal portfolio of a Software Development student in Prague: projects pulled 
 
 ## Screenshots
 
-| Dark | Light |
+| | |
 |---|---|
-| ![Dark theme](docs/screenshots/hero-dark.webp) | ![Light theme](docs/screenshots/hero-light.webp) |
 | ![Projects](docs/screenshots/projects.webp) | ![Project popup](docs/screenshots/project-modal.webp) |
 | ![Homelab](docs/screenshots/homelab.webp) | ![Site history](docs/screenshots/history.webp) |
-| ![Contact, light theme](docs/screenshots/contact.webp) | <img src="docs/screenshots/mobile.webp" alt="Mobile layout" width="300"> |
+| ![Contact](docs/screenshots/contact.webp) | <img src="docs/screenshots/mobile.webp" alt="Mobile layout" width="300"> |
 
 ## Tech stack
 
@@ -78,7 +77,7 @@ Put them in `.env.local` locally and in Vercel → Project → Settings → Envi
 | Which project a skill links to | `src/content/skill-links.ts` |
 | Site history (versions, texts, screenshots) | `history` in `src/content/cs.ts` / `en.ts`, images in `public/history/` |
 | E-mail, contact form sender, social links, site URL | `src/content/site.ts` |
-| Colors (dark / light) | CSS variables at the top of `src/app/globals.css` (`--brand-a` / `--brand-b` = cobalt accent), the hero surname in `.v2-amberName` in `src/styles/v2.css`; wave colours and density in `src/components/v2/hero-waves.tsx`, trail colours in `src/components/v2/cursor-splash.tsx` |
+| Colors | CSS variables at the top of `src/app/globals.css` (`--brand-a` / `--brand-b` = cobalt accent), the hero surname in `.v2-amberName` in `src/styles/v2.css`; wave colours and density in `src/components/v2/hero-waves.tsx`, trail colours in `src/components/v2/cursor-splash.tsx` |
 | README screenshots | `docs/screenshots/*.webp` (1600 px wide desktop, 1440 × 900 viewport) |
 
 ### Adding a project
@@ -117,7 +116,6 @@ One-time setup: run `claude setup-token` locally and save the printed token as t
 - **SEO** – `src/app/[lang]/layout.tsx` sets title, description, canonical, hreflang alternates (with `x-default` → `/en`), Open Graph, Twitter card and `Person` JSON-LD. `src/app/sitemap.ts` and `src/app/robots.ts` generate `/sitemap.xml` and `/robots.txt`; `src/app/[lang]/opengraph-image.tsx` renders the 1200 × 630 share image per language.
 - **GitHub data** – `src/lib/github.ts` fetches stars, language, last push, fork origin and homepage URL per repo, cached for a day (`cacheLife("days")`). A homepage URL set on the GitHub repo shows up as a "Live" button.
 - **Contact form** – `src/components/contact-form.tsx` calls the server action `sendContactMessage` (`src/lib/contact-action.ts`), which validates the fields (limits in `src/lib/contact.ts`, mirrored as `maxLength` in the form), verifies the Cloudflare Turnstile token and sends a plain-text e-mail to `site.email` through Resend with the visitor's address as Reply-To and the page language in the body. The Turnstile widget loads only when the form nears the viewport and shows itself only when Cloudflare wants an interaction. The sender (`site.contactFrom`) must be on a domain verified in Resend. A hidden `botcheck` field catches simple bots. For local testing use Cloudflare's [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) (`1x00000000000000000000AA` / `1x0000000000000000000000000000000AA`).
-- **Theme** – an inline script in `src/app/[lang]/layout.tsx` applies the saved theme before first paint; the toggle stores it in `localStorage`.
 - **Project popup** – `src/app/[lang]/@modal/(.)projects/[slug]` intercepts in-site navigation to a project and renders the shared `ProjectBody` (`src/components/v2/project-detail.tsx`) inside a native `<dialog>` (`project-modal.tsx`: focus stays inside, Esc and the backdrop close it via `router.back()`). `src/app/[lang]/projects/[slug]` renders the same body as a full page for direct visits.
 - **Layout and styles** – `src/app/[lang]/page.tsx` composes the sections from `src/components/v2` inside `Shell` (frame, nav, footer, waves). Design tokens are in `src/app/globals.css`, everything else in `src/styles/v2.css` as plain CSS with prefixed class names (`v2-*`; the few `bn-*` / `bs-*` names left for the contact form and Pi sketch are mapped in `src/components/classes.ts`). CSS modules are not used.
 - **React Bits** – vendored as source in `src/components/react-bits` (Waves lives in `src/components/v2/waves.tsx`); they are not linted.

@@ -46,7 +46,6 @@ export function Shell({
       <Nav
         items={nav}
         label={t.nav.sections}
-        themeLabel={t.theme.toggle}
         menuLabels={{ open: t.nav.openMenu, close: t.nav.closeMenu }}
         cta={t.contact.email.cta}
         language={{

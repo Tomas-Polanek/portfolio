@@ -33,7 +33,6 @@ export type PiScene = {
 const PALETTES = {
   // Warm "old terminal" lines, cream into amber; the BCM2712 SoC picks up the brightest amber.
   dark: { a: "#f5e6c8", b: "#d97706", accent: "#fbbf24" },
-  light: { a: "#44260a", b: "#b45309", accent: "#d97706" },
 } as const;
 
 const DURATION = 600;
@@ -170,8 +169,7 @@ export function createPiScene({ host, open, onReady, ambient = true, turn = 0 }:
   }
 
   function applyTheme() {
-    const theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-    const p = PALETTES[theme];
+    const p = PALETTES.dark;
     palette.a.set(p.a);
     palette.b.set(p.b);
     palette.accent.set(p.accent);
@@ -327,12 +325,6 @@ export function createPiScene({ host, open, onReady, ambient = true, turn = 0 }:
   });
   intersectionObserver.observe(host);
 
-  const themeObserver = new MutationObserver(() => {
-    applyTheme();
-    kick();
-  });
-  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-
   const onVisibility = () => kick();
   document.addEventListener("visibilitychange", onVisibility);
 
@@ -379,7 +371,6 @@ export function createPiScene({ host, open, onReady, ambient = true, turn = 0 }:
       if (raf) cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      themeObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       reducedQuery.removeEventListener("change", onReducedChange);
       scene.traverse((obj) => {

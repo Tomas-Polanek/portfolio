@@ -4,8 +4,6 @@ import Script from "next/script";
 import { site } from "@/content/site";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { defaultLocale, locales } from "@/lib/locales";
-import { themeBootScript } from "@/lib/theme";
-import { ThemeSync } from "@/components/theme-sync";
 import "../globals.css";
 import "@/styles/v2.css";
 
@@ -70,18 +68,15 @@ export default async function RootLayout({ children, modal }: LayoutProps<"/[lan
     <html
       lang={locale}
       data-theme="dark"
-      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(t.meta.description, locale)).replace(/</g, "\\u003c") }}
         />
       </head>
       <body className="font-sans">
-        <ThemeSync />
         {children}
         {modal}
         {/* Cookieless page-view counter; the homelab dashboard reads it through the GoatCounter API. */}
