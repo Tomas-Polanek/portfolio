@@ -353,6 +353,9 @@
 .v2-section {
   text-shadow: 0 0 6px var(--page);
 }
+.v2-section :is(input, textarea) {
+  background-color: color-mix(in srgb, var(--page) 85%, transparent);
+}
 
 /* One fixed layer, same strength over the whole page. */
 .v2-wavesBg {
