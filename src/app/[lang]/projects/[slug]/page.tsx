@@ -92,6 +92,7 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </div>
         )}
+        {project.private && project.image && <p className="v2-faint mt-2 text-xs">{p.demoData}</p>}
 
         {landing && (
           <div className="mt-5 grid gap-5 md:grid-cols-2">

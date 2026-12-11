@@ -95,6 +95,7 @@ export const cs = {
     language: "Jazyk",
     repository: "Repozitář",
     privateRepo: "Soukromý repozitář",
+    demoData: "Náhled s vymyšlenými ukázkovými daty.",
     why: "Proč jsem to postavil",
     how: "Jak to funguje",
     role: "Moje role",

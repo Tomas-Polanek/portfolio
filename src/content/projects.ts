@@ -78,4 +78,7 @@ export const projectImages: Partial<Record<ProjectRepo, string>> = {
   knihoteka: "https://raw.githubusercontent.com/Tomas-Polanek/knihoteka/main/docs/screenshots/desktop-knihovna.webp",
   "Sport-slot": "/projects/Sport-slot.webp",
   "The-Fridge-Notebook": "/projects/The-Fridge-Notebook.webp",
+  // Private projects: screenshots of a local copy with made-up demo data.
+  "my-everything-dashboard": "/projects/my-everything-dashboard.webp",
+  subly: "/projects/subly.webp",
 };

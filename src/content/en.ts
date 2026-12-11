@@ -80,6 +80,7 @@ export const en: Dictionary = {
     language: "Language",
     repository: "Repository",
     privateRepo: "Private repository",
+    demoData: "Preview with made-up demo data.",
     why: "Why I built it",
     how: "How it works",
     role: "My role",
