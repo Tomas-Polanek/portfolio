@@ -76,6 +76,7 @@ export function ProjectBody({
         <div className="v2-card v2-detailShot v2-rise" style={{ "--d": "0.4s" } as CSSProperties}>
           {project.image ? (
             <Image
+              quality={90}
               src={project.image}
               alt={`${project.title} – ${p.screenshot}`}
               fill
@@ -101,6 +102,7 @@ export function ProjectBody({
                 className="v2-card relative block aspect-[1440/1000] overflow-hidden"
               >
                 <Image
+                  quality={90}
                   src={src}
                   alt={`${project.title} – ${p.screenshot} ${i + 2}`}
                   fill

@@ -75,13 +75,14 @@ export const projects: readonly (ProjectEntry & { repo: ProjectRepo })[] = list;
 
 /** Screenshots in public/projects/, opened from the card's "Preview" button. */
 export const projectImages: Partial<Record<ProjectRepo, string>> = {
-  filmoteka: "https://raw.githubusercontent.com/Tomas-Polanek/filmoteka/main/docs/screenshots/desktop-denik.webp",
-  knihoteka: "https://raw.githubusercontent.com/Tomas-Polanek/knihoteka/main/docs/screenshots/desktop-knihovna.webp",
-  "Sport-slot": "/projects/Sport-slot.webp",
-  "The-Fridge-Notebook": "/projects/The-Fridge-Notebook.webp",
+  // Each in a macOS-style window frame, the app screenshot kept at its native pixels.
+  filmoteka: "/projects/filmoteka-window.webp",
+  knihoteka: "/projects/knihoteka-window.webp",
+  "Sport-slot": "/projects/Sport-slot-window.webp",
+  "The-Fridge-Notebook": "/projects/The-Fridge-Notebook-window.webp",
   // Private projects: screenshots of a local copy with made-up demo data.
-  "my-everything-dashboard": "/projects/my-everything-dashboard-window.webp",
-  subly: "/projects/subly.webp",
+  "my-everything-dashboard": "/projects/my-everything-dashboard-mac.webp",
+  subly: "/projects/subly-window.webp",
 };
 
 /** More screenshots shown as a gallery under the main one on the project's page. */

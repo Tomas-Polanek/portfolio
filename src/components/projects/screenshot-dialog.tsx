@@ -65,7 +65,7 @@ export function ScreenshotDialog({
       >
         <div className="bn-shotInner">
           <div className="bn-shotImage">
-            <Image src={image} alt={alt} fill sizes="(min-width: 1180px) 1100px, 94vw" />
+            <Image src={image} alt={alt} fill quality={90} sizes="(min-width: 1180px) 1100px, 94vw" />
           </div>
           <div className="bn-shotText">
             <h3 id={titleId} className="text-lg font-semibold tracking-tight">

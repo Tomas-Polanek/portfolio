@@ -35,6 +35,7 @@ export function Projects({
               <div className="v2-shot">
                 {project.image ? (
                   <Image
+                    quality={90}
                     src={project.image}
                     alt=""
                     fill
