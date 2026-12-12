@@ -298,19 +298,36 @@
   color: var(--faint);
 }
 
+/* Fields sit on a dark frosted panel so they read over the waves; focus and errors show on the border. */
 .v2-form .v2-field {
-  padding: 0.5rem 0 0.7rem;
-  border: 0;
-  border-bottom: 1px solid var(--line-strong);
-  border-radius: 0;
-  background: transparent;
+  margin-top: 0.4rem;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--v2-r-sm);
+  background: color-mix(in srgb, var(--page) 72%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   font-size: 1.05rem;
-  transition: border-color 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.v2-form .v2-field:hover {
+  border-color: color-mix(in srgb, var(--fg) 30%, transparent);
 }
 
 .v2-form .v2-field:focus-visible {
   outline: none;
-  border-color: var(--fg);
+  border-color: var(--brand-b);
+  background: color-mix(in srgb, var(--page) 85%, var(--brand-b) 8%);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-b) 25%, transparent);
+}
+
+/* Only after the visitor has interacted with the field, never on an empty untouched form. */
+.v2-form .v2-field:user-invalid {
+  border-color: #f87171;
 }
 
 .v2-form .v2-formBtn {
