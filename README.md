@@ -113,6 +113,19 @@ Two ways:
 - **React Bits** – vendored as source in `src/components/react-bits`.
 - **3D model** – `src/components/ui/pi-model` draws the Raspberry Pi 5 + Active Cooler + Geekworm X1001 + Samsung 990 PRO build as a wireframe with [three.js](https://threejs.org). It is loaded lazily, renders only while visible, explodes into layers as its tile scrolls up and on hover, tap or Enter/Space, and falls back to an SVG sketch without WebGL.
 
+## Credits
+
+| Source | Used for | Where | License |
+|---|---|---|---|
+| [React Bits](https://reactbits.dev) by David Haz ([GitHub](https://github.com/DavidHDev/react-bits)) | BlurText, Logo Loop, Splash Cursor and Waves (ported to TypeScript), vendored as source | `src/components/react-bits` | MIT + Commons Clause, see [`LICENSE.md`](src/components/react-bits/LICENSE.md) |
+| React Bits | Noise grain; Scroll Reveal, Star Border and Shiny Text rewritten in CSS | `src/components/ui/noise.tsx`, `src/styles/shared.css` | own code after React Bits |
+| [React Bits Pro](https://pro.reactbits.dev) | Navigation 17, Timeline 1, Contact 2 and 404 5 as design references, rebuilt in this project's own code (no Pro source is included) | `src/components/layout/nav.tsx`, `src/components/sections/education.tsx`, `src/components/sections/contact.tsx`, `src/app/[lang]/not-found.tsx` | own code after React Bits Pro designs |
+| [Simple Icons](https://simpleicons.org) | technology logos | `src/content/tech-logos.ts` | CC0 1.0 |
+| [three.js](https://threejs.org), [Motion](https://motion.dev) | 3D Pi model, BlurText animation | npm dependencies | MIT |
+| [Geist](https://vercel.com/font) | fonts | `next/font/google` | SIL OFL 1.1 |
+
+Brand names and logos belong to their owners.
+
 ## License
 
 © Tomáš Polánek. All rights reserved.
